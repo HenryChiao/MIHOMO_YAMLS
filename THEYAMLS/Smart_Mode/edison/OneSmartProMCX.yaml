@@ -282,6 +282,10 @@ rules:
   - RULE-SET,HTTPDNS-CN,REJECT              
 
 # ==================== 独立/特定分流规则 ====================
+# Bing
+  - DOMAIN,www.bing.com,Bing
+  - DOMAIN,cn.bing.com,Bing
+
 # --- 屏蔽农行VPN检测 ---
   - DOMAIN-SUFFIX,msmp.abchina.com.cn,REJECT
   

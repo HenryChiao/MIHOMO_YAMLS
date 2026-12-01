@@ -65,8 +65,8 @@ proxy-groups:
 
   - { name: 🇹🇼 台湾节点, type: url-test, url: "https://www.gstatic.com/generate_204", interval: 120, tolerance: 50, use: [机场1], filter: "台湾|台|TW|(?i)Taiwan" }
 
-  # 欧洲汇总：包含英国、西班牙、意大利、荷兰、德国
-  - { name: 🇪🇺 欧洲节点, type: url-test, url: "https://www.gstatic.com/generate_204", interval: 120, tolerance: 50, use: [机场1], filter: "英国|UK|西班牙|ES|意大利|IT|荷兰|NL|德国|DE" }
+  # 欧洲汇总：包含英国、西班牙、意大利、荷兰、德国、法国
+  - { name: 🇪🇺 欧洲节点, type: url-test, url: "https://www.gstatic.com/generate_204", interval: 120, tolerance: 50, use: [机场1], filter: "欧洲|EU|(?i:Europe)|英国|UK|(?i:London)|西班牙|(?i:Spain)|意大利|(?i:Italy)|(?:^|[^A-Za-z])(?:IT|ES)(?:[^A-Za-z]|$)|荷兰|NL|(?i:Netherlands)|德国|DE|(?i:Germany)|法国|FR|(?i:France)" }
 
   - { name: 🇹🇷 土耳其节点, type: url-test, url: "https://www.gstatic.com/generate_204", interval: 120, tolerance: 50, use: [机场1], filter: "土耳其|TR|(?i)Turkey" }
 
@@ -79,8 +79,8 @@ proxy-groups:
       name: 🌏 其他地区, 
       type: select,
       use: [机场1], 
-      # 排除正则：将上面所有组用到的关键词放进来，剩下的就是俄罗斯、加拿大、印度、土耳其等
-      exclude-filter: "香港|HK|HKG|HongKong|日本|JP|Japan|韩国|韩|KR|Korea|新加坡|坡|SG|Singapore|美国|美|US|States|台湾|台|TW|Taiwan|英国|UK|西班牙|ES|意大利|IT|荷兰|NL|德国|DE|土耳其|TR|Turkey|印度|IN|India|俄罗斯|RU|Russia"
+      # 排除正则：将上面所有组用到的关键词放进来，剩下的就是加拿大、澳大利亚、阿根廷等
+      exclude-filter: "香港|HK|HKG|(?i:HongKong)|日本|JP|(?i:Japan)|韩国|韩|KR|(?i:Korea)|新加坡|坡|SG|(?i:Singapore)|美国|美|US|(?i:States)|台湾|台|TW|(?i:Taiwan)|欧洲|EU|(?i:Europe)|英国|UK|(?i:London)|西班牙|(?i:Spain)|意大利|(?i:Italy)|(?:^|[^A-Za-z])(?:IT|ES)(?:[^A-Za-z]|$)|荷兰|NL|(?i:Netherlands)|德国|DE|(?i:Germany)|法国|FR|(?i:France)|土耳其|TR|(?i:Turkey)|印度|IN|(?i:India)|俄罗斯|RU|(?i:Russia)"
     }
 
   # 🕹️ PSN 服务：从 🎮 游戏服务 拆出的 PS/PSN 域名；首项 REJECT 即默认断网，
@@ -258,8 +258,8 @@ rule-providers:
     type: http
     behavior: classical
     format: yaml
-    path: ./rule_provider/blackmatrix7-steam.yaml
-    url: "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Steam/Steam.yaml"
+    path: ./rule_provider/blackmatrix7-steam-no-resolve.yaml
+    url: "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Steam/Steam_No_Resolve.yaml"
     interval: 86400
 
   game-nintendo:

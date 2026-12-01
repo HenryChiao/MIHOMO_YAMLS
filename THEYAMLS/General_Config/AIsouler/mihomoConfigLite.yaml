@@ -71,7 +71,7 @@ profile:
 
 # 国内外 DNS 定义
 chinaDNS: &chinaDNS ['223.5.5.5#DIRECT', '119.29.29.29#DIRECT']
-foreignDNS: &foreignDNS ['https://cloudflare-dns.com/dns-query#默认代理', 'https://dns.google/dns-query#默认代理']
+foreignDNS: &foreignDNS ['1.1.1.1#默认代理', 'https://dns.google/dns-query#默认代理']
 defaultDNS: &defaultDNS ['114.114.114.114#DIRECT', 'tls://223.5.5.5#DIRECT', 'https://1.12.12.12/dns-query#DIRECT']
 proxyServerDNS: &proxyServerDNS ['114.114.114.114#DIRECT', 'tls://223.5.5.5#DIRECT', 'https://doh.pub/dns-query#DIRECT']
 
@@ -89,6 +89,7 @@ dns:
   proxy-server-nameserver: *proxyServerDNS
   nameserver: *foreignDNS
   nameserver-policy:
+    '*': 'system'
     'rule-set:private': 'system'
     'rule-set:douyin': ['180.184.1.1#DIRECT', '180.184.2.2#DIRECT']
     'rule-set:cn': *chinaDNS
@@ -97,7 +98,6 @@ dns:
 
 hosts:
   'doh.pub': ['1.12.12.12', '120.53.53.53']
-  'cloudflare-dns.com': ['1.1.1.1', '1.0.0.1']
   'dns.google': ['8.8.8.8', '8.8.4.4']
 
   # 解决谷歌商店无法下载的问题
@@ -114,7 +114,7 @@ ntp:
   write-to-system: false
   server: 'ntp.aliyun.com'
   port: 123
-  interval: 60
+  interval: 360
 
 tun:
   enable: true
@@ -485,8 +485,8 @@ rules:
   - RULE-SET,category-ads,AdBlock
 
   # 私有网络直连
-  - RULE-SET,private,直连
-  - RULE-SET,private_ip,直连,no-resolve
+  - RULE-SET,private,DIRECT
+  - RULE-SET,private_ip,DIRECT,no-resolve
 
   # 国内直连
   - RULE-SET,geolocation-cn,直连
@@ -515,7 +515,7 @@ rules:
 
   # IP规则（直连）
   - RULE-SET,cn_ip,直连
-  - RULE-SET,private_ip,直连
+  - RULE-SET,private_ip,DIRECT
 
   # IP规则（代理）
   - RULE-SET,google_ip,Google
