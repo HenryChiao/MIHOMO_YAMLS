@@ -8,7 +8,7 @@
 
 | 特性 | `config.yaml` | `mihomo.yaml` | `config_lite.yaml` |
 | :--- | :--- | :--- | :--- |
-| **大小** | 8.0 KB | 3.1 KB | 2.9 KB |
+| **大小** | 8.0 KB | 4.1 KB | 2.9 KB |
 | **混合端口** | 7893 | 7893 | 7893 |
 | **面板地址** | - | - | - |
 | **运行模式** | rule | rule | rule |
@@ -46,7 +46,7 @@
 </details>
 
 #### 📝 mihomo.yaml
-- **路径**: `mihomo.yaml` | **大小**: 3.1 KB | [查看源码](https://github.com/HenryChiao/MIHOMO_YAMLS/blob/main/THEYAMLS/General_Config/Repcz/mihomo.yaml)
+- **路径**: `mihomo.yaml` | **大小**: 4.1 KB | [查看源码](https://github.com/HenryChiao/MIHOMO_YAMLS/blob/main/THEYAMLS/General_Config/Repcz/mihomo.yaml)
 - **模式**: rule | **TUN**: ✅ | **IPv6**: 🚫
 <details>
 <summary>🔍 策略组 (5个)</summary>
