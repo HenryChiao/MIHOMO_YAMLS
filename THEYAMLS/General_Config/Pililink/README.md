@@ -8,18 +8,18 @@
 
 | 特性 | `base-clash-ruleset.yaml` | `3-subscription-clash-rule-set.yaml` | `2-subscription-clash-rule-set.yaml` |
 | :--- | :--- | :--- | :--- |
-| **大小** | 25.0 KB | 26.7 KB | 26.2 KB |
+| **大小** | 25.7 KB | 28.4 KB | 27.5 KB |
 | **混合端口** | - | - | - |
 | **面板地址** | - | - | - |
 | **运行模式** | rule | rule | rule |
 | **TUN** | 🚫 | 🚫 | 🚫 |
-| **策略组** | **31** | **41** | **40** |
+| **策略组** | **31** | **42** | **40** |
 | **规则数** | **56** | **56** | **56** |
 
 ## 📄 配置详情
 
 #### 📝 base-clash-ruleset.yaml
-- **路径**: `base-clash-ruleset.yaml` | **大小**: 25.0 KB | [查看源码](https://github.com/HenryChiao/MIHOMO_YAMLS/blob/main/THEYAMLS/General_Config/Pililink/base-clash-ruleset.yaml)
+- **路径**: `base-clash-ruleset.yaml` | **大小**: 25.7 KB | [查看源码](https://github.com/HenryChiao/MIHOMO_YAMLS/blob/main/THEYAMLS/General_Config/Pililink/base-clash-ruleset.yaml)
 - **模式**: rule | **TUN**: 🚫 | **IPv6**: 🚫
 <details>
 <summary>🔍 策略组 (31个)</summary>
@@ -35,25 +35,25 @@
 | 👆 🐟 漏网之鱼 | `select` |
 | 👆 🎯 全球直连 | `select` |
 | 👆 🏠 家庭网络 | `select` |
-| ♻️ 🇭🇰 香港节点 | `url-test` |
-| ♻️ 🇯🇵 日本节点 | `url-test` |
-| ♻️ 🇰🇷 韩国节点 | `url-test` |
-| ♻️ 🇸🇬 新加坡节点 | `url-test` |
-| ♻️ 🇺🇸 美国节点 | `url-test` |
-| ♻️ 🇹🇼 台湾节点 | `url-test` |
-| ♻️ 🇪🇺 欧洲节点 | `url-test` |
-| ♻️ 🇹🇷 土耳其节点 | `url-test` |
-| ♻️ 🇮🇳 印度节点 | `url-test` |
-| ♻️ 🇷🇺 俄罗斯节点 | `url-test` |
+| 🔧 🇭🇰 香港节点 | `fallback` |
+| 🔧 🇯🇵 日本节点 | `fallback` |
+| 🔧 🇰🇷 韩国节点 | `fallback` |
+| 🔧 🇸🇬 新加坡节点 | `fallback` |
+| 🔧 🇺🇸 美国节点 | `fallback` |
+| 🔧 🇹🇼 台湾节点 | `fallback` |
+| 🔧 🇪🇺 欧洲节点 | `fallback` |
+| 🔧 🇹🇷 土耳其节点 | `fallback` |
+| 🔧 🇮🇳 印度节点 | `fallback` |
+| 🔧 🇷🇺 俄罗斯节点 | `fallback` |
 | 👆 🌏 其他地区 | `select` |
 | ... | 还有 11 个 |
 </details>
 
 #### 📝 3-subscription-clash-rule-set.yaml
-- **路径**: `3-subscription-clash-rule-set.yaml` | **大小**: 26.7 KB | [查看源码](https://github.com/HenryChiao/MIHOMO_YAMLS/blob/main/THEYAMLS/General_Config/Pililink/3-subscription-clash-rule-set.yaml)
+- **路径**: `3-subscription-clash-rule-set.yaml` | **大小**: 28.4 KB | [查看源码](https://github.com/HenryChiao/MIHOMO_YAMLS/blob/main/THEYAMLS/General_Config/Pililink/3-subscription-clash-rule-set.yaml)
 - **模式**: rule | **TUN**: 🚫 | **IPv6**: 🚫
 <details>
-<summary>🔍 策略组 (41个)</summary>
+<summary>🔍 策略组 (42个)</summary>
 
 | 名称 | 类型 |
 | :--- | :--- |
@@ -62,6 +62,7 @@
 | 👆 B机场常用 | `select` |
 | 👆 A全线路自选 | `select` |
 | 👆 B全线路自选 | `select` |
+| 🔧 C-故障转移 | `fallback` |
 | 👆 C全线路自选 | `select` |
 | 👆 🤖 人工智能 | `select` |
 | 👆 🧠 Claude | `select` |
@@ -76,12 +77,11 @@
 | 👆 🍎 苹果服务 | `select` |
 | 👆 🪜 代理域名 | `select` |
 | 👆 🐟 漏网之鱼 | `select` |
-| 👆 🎯 全球直连 | `select` |
-| ... | 还有 21 个 |
+| ... | 还有 22 个 |
 </details>
 
 #### 📝 2-subscription-clash-rule-set.yaml
-- **路径**: `2-subscription-clash-rule-set.yaml` | **大小**: 26.2 KB | [查看源码](https://github.com/HenryChiao/MIHOMO_YAMLS/blob/main/THEYAMLS/General_Config/Pililink/2-subscription-clash-rule-set.yaml)
+- **路径**: `2-subscription-clash-rule-set.yaml` | **大小**: 27.5 KB | [查看源码](https://github.com/HenryChiao/MIHOMO_YAMLS/blob/main/THEYAMLS/General_Config/Pililink/2-subscription-clash-rule-set.yaml)
 - **模式**: rule | **TUN**: 🚫 | **IPv6**: 🚫
 <details>
 <summary>🔍 策略组 (40个)</summary>
