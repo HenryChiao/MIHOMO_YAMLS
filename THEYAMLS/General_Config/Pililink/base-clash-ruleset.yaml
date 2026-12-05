@@ -4,11 +4,13 @@ proxy-providers:
     # 机场订阅链接，使用 Clash 链接
     url: ""
     path: ./proxy_provider/air1.yaml
-    interval: 300
+    interval: 21600
     health-check:
       enable: true
       url: "https://www.gstatic.com/generate_204"
       interval: 600
+      timeout: 5000
+      lazy: true
 
   AI出口:
     type: http
@@ -22,6 +24,8 @@ proxy-providers:
       enable: true
       url: "https://www.gstatic.com/generate_204"
       interval: 600
+      timeout: 5000
+      lazy: true
 
 # tcp-concurrent 对同一域名解析出的多个 IP 并发拨号，采用最先成功者。
 tcp-concurrent: true
@@ -37,7 +41,7 @@ proxy-groups:
   # 🛫 AI出口节点：节点来自 AI出口 订阅并经 🔗 AI前置节点 链式出站；未填订阅时组内为 COMPATIBLE（等同直连），
   # 放在 🤖 人工智能 / 🧠 Claude 首位作为默认；未填 AI出口 订阅时请改选其他线路。
   # 多个出口节点时按订阅顺序取首个可用节点，失效自动切换下一个。
-  - { name: 🛫 AI出口节点, type: fallback, use: [AI出口], url: "https://www.google.com/generate_204", interval: 300, timeout: 5000, max-failed-times: 2, lazy: true }
+  - { name: 🛫 AI出口节点, type: fallback, use: [AI出口], url: "https://www.google.com/generate_204", expected-status: 204, interval: 300, timeout: 5000, max-failed-times: 2, lazy: true }
   # 🔗 AI前置节点：AI 出口节点的上游线路，建议选与出口同地区的节点；不得包含 🛫 AI出口节点或 🚀 节点选择（后者含 AI 出口），否则形成循环。末尾 🎯 全球直连 表示出口节点直连（SOCKS5 为明文，国内直连慎用）。
   - { name: 🔗 AI前置节点, type: select, proxies: [🇺🇸 美国节点, 🇭🇰 香港节点, 🇯🇵 日本节点, 🇰🇷 韩国节点, 🇸🇬 新加坡节点, 🇹🇼 台湾节点, 🇪🇺 欧洲节点, 🇹🇷 土耳其节点, 🇮🇳 印度节点, 🇷🇺 俄罗斯节点, 🌏 其他地区, 🎯 全球直连] }
 
@@ -51,28 +55,28 @@ proxy-groups:
   # 家庭网络默认 DIRECT；未注入家庭/Tailscale 节点时安全兜底直连。
   - { name: 🏠 家庭网络, type: select, proxies: [DIRECT] }
 
-  # --- 地区自动选择策略组 ---
+  # --- 地区故障转移策略组 ---
   
-  - { name: 🇭🇰 香港节点, type: url-test, url: "https://www.gstatic.com/generate_204", interval: 120, tolerance: 50, use: [机场1], filter: "香港|HK|HKG|(?i)HongKong" }
+  - { name: 🇭🇰 香港节点, type: fallback, url: "https://www.gstatic.com/generate_204", expected-status: 204, interval: 180, timeout: 1200, max-failed-times: 1, lazy: true, use: [机场1], filter: "香港|HK|HKG|(?i)HongKong" }
   
-  - { name: 🇯🇵 日本节点, type: url-test, url: "https://www.gstatic.com/generate_204", interval: 120, tolerance: 50, use: [机场1], filter: "日本|JP|(?i)Japan" }
+  - { name: 🇯🇵 日本节点, type: fallback, url: "https://www.gstatic.com/generate_204", expected-status: 204, interval: 180, timeout: 1200, max-failed-times: 1, lazy: true, use: [机场1], filter: "日本|JP|(?i)Japan" }
   
-  - { name: 🇰🇷 韩国节点, type: url-test, url: "https://www.gstatic.com/generate_204", interval: 120, tolerance: 50, use: [机场1], filter: "韩国|韩|KR|(?i)Korea" }
+  - { name: 🇰🇷 韩国节点, type: fallback, url: "https://www.gstatic.com/generate_204", expected-status: 204, interval: 180, timeout: 1200, max-failed-times: 1, lazy: true, use: [机场1], filter: "韩国|韩|KR|(?i)Korea" }
   
-  - { name: 🇸🇬 新加坡节点, type: url-test, url: "https://www.gstatic.com/generate_204", interval: 120, tolerance: 50, use: [机场1], filter: "新加坡|坡|SG|(?i)Singapore" }
+  - { name: 🇸🇬 新加坡节点, type: fallback, url: "https://www.gstatic.com/generate_204", expected-status: 204, interval: 180, timeout: 1200, max-failed-times: 1, lazy: true, use: [机场1], filter: "新加坡|坡|SG|(?i)Singapore" }
   
-  - { name: 🇺🇸 美国节点, type: url-test, url: "https://www.gstatic.com/generate_204", interval: 120, tolerance: 50, use: [机场1], filter: "美国|美|US|(?i)States" }
+  - { name: 🇺🇸 美国节点, type: fallback, url: "https://www.gstatic.com/generate_204", expected-status: 204, interval: 180, timeout: 1200, max-failed-times: 1, lazy: true, use: [机场1], filter: "美国|美|US|(?i)States" }
 
-  - { name: 🇹🇼 台湾节点, type: url-test, url: "https://www.gstatic.com/generate_204", interval: 120, tolerance: 50, use: [机场1], filter: "台湾|台|TW|(?i)Taiwan" }
+  - { name: 🇹🇼 台湾节点, type: fallback, url: "https://www.gstatic.com/generate_204", expected-status: 204, interval: 180, timeout: 1200, max-failed-times: 1, lazy: true, use: [机场1], filter: "台湾|台|TW|(?i)Taiwan" }
 
   # 欧洲汇总：包含英国、西班牙、意大利、荷兰、德国、法国
-  - { name: 🇪🇺 欧洲节点, type: url-test, url: "https://www.gstatic.com/generate_204", interval: 120, tolerance: 50, use: [机场1], filter: "欧洲|EU|(?i:Europe)|英国|UK|(?i:London)|西班牙|(?i:Spain)|意大利|(?i:Italy)|(?:^|[^A-Za-z])(?:IT|ES)(?:[^A-Za-z]|$)|荷兰|NL|(?i:Netherlands)|德国|DE|(?i:Germany)|法国|FR|(?i:France)" }
+  - { name: 🇪🇺 欧洲节点, type: fallback, url: "https://www.gstatic.com/generate_204", expected-status: 204, interval: 180, timeout: 1200, max-failed-times: 1, lazy: true, use: [机场1], filter: "欧洲|EU|(?i:Europe)|英国|UK|(?i:London)|西班牙|(?i:Spain)|意大利|(?i:Italy)|(?:^|[^A-Za-z])(?:IT|ES)(?:[^A-Za-z]|$)|荷兰|NL|(?i:Netherlands)|德国|DE|(?i:Germany)|法国|FR|(?i:France)" }
 
-  - { name: 🇹🇷 土耳其节点, type: url-test, url: "https://www.gstatic.com/generate_204", interval: 120, tolerance: 50, use: [机场1], filter: "土耳其|TR|(?i)Turkey" }
+  - { name: 🇹🇷 土耳其节点, type: fallback, url: "https://www.gstatic.com/generate_204", expected-status: 204, interval: 180, timeout: 1200, max-failed-times: 1, lazy: true, use: [机场1], filter: "土耳其|TR|(?i)Turkey" }
 
-  - { name: 🇮🇳 印度节点, type: url-test, url: "https://www.gstatic.com/generate_204", interval: 120, tolerance: 50, use: [机场1], filter: "印度|IN|(?i)India" }
+  - { name: 🇮🇳 印度节点, type: fallback, url: "https://www.gstatic.com/generate_204", expected-status: 204, interval: 180, timeout: 1200, max-failed-times: 1, lazy: true, use: [机场1], filter: "印度|IN|(?i)India" }
 
-  - { name: 🇷🇺 俄罗斯节点, type: url-test, url: "https://www.gstatic.com/generate_204", interval: 120, tolerance: 50, use: [机场1], filter: "俄罗斯|RU|(?i)Russia" }
+  - { name: 🇷🇺 俄罗斯节点, type: fallback, url: "https://www.gstatic.com/generate_204", expected-status: 204, interval: 180, timeout: 1200, max-failed-times: 1, lazy: true, use: [机场1], filter: "俄罗斯|RU|(?i)Russia" }
 
   # --- 关键：其他地区 (排除掉以上所有地区) ---
   - { 

@@ -4,33 +4,39 @@ proxy-providers:
     # 替换为 A 机场 Clash/Mihomo 订阅链接
     url: ""
     path: ./proxy_provider/air3-1.yaml
-    interval: 300
+    interval: 21600
     health-check:
       enable: true
       url: https://www.gstatic.com/generate_204
       interval: 600
+      timeout: 5000
+      lazy: true
 
   B机场:
     type: http
     # 替换为 B 机场 Clash/Mihomo 订阅链接
     url: ""
     path: ./proxy_provider/air3-2.yaml
-    interval: 300
+    interval: 21600
     health-check:
       enable: true
       url: https://www.gstatic.com/generate_204
       interval: 600
+      timeout: 5000
+      lazy: true
 
   C机场:
     type: http
     # 替换为 C 机场 Clash/Mihomo 订阅链接
     url: ""
     path: ./proxy_provider/air3-3.yaml
-    interval: 300
+    interval: 21600
     health-check:
       enable: true
       url: https://www.gstatic.com/generate_204
       interval: 600
+      timeout: 5000
+      lazy: true
 
   AI出口:
     type: http
@@ -44,6 +50,8 @@ proxy-providers:
       enable: true
       url: https://www.gstatic.com/generate_204
       interval: 600
+      timeout: 5000
+      lazy: true
 
 # tcp-concurrent 对同一域名解析出的多个 IP 并发拨号，采用最先成功者。
 tcp-concurrent: true
@@ -53,7 +61,7 @@ proxy-groups:
   - {
       name: 🚀 节点选择,
       type: select,
-      proxies: [A机场常用, B机场常用, A全线路自选, B全线路自选, C全线路自选, 🛫 AI出口节点, 🎯 全球直连],
+      proxies: [A机场常用, B机场常用, A全线路自选, B全线路自选, C-故障转移, C全线路自选, 🛫 AI出口节点, 🎯 全球直连],
     }
 
   # --- 机场常用入口 ---
@@ -80,6 +88,17 @@ proxy-groups:
       use: [B机场],
     }
   - {
+      name: C-故障转移,
+      type: fallback,
+      url: "https://www.gstatic.com/generate_204",
+      expected-status: 204,
+      interval: 180,
+      timeout: 1200,
+      max-failed-times: 1,
+      lazy: true,
+      use: [C机场],
+    }
+  - {
       name: C全线路自选,
       type: select,
       use: [C机场],
@@ -88,24 +107,24 @@ proxy-groups:
   - {
       name: 🤖 人工智能,
       type: select,
-      proxies: [🛫 AI出口节点, C全线路自选, A机场常用, A全线路自选, B机场常用, B全线路自选, 🚀 节点选择],
+      proxies: [🛫 AI出口节点, C-故障转移, C全线路自选, A机场常用, A全线路自选, B机场常用, B全线路自选, 🚀 节点选择],
     }
   # 🧠 Claude：从 🤖 人工智能 中单独细分，候选与 🤖 人工智能 相同，可独立选择线路。
   - {
       name: 🧠 Claude,
       type: select,
-      proxies: [🛫 AI出口节点, C全线路自选, A机场常用, A全线路自选, B机场常用, B全线路自选, 🚀 节点选择],
+      proxies: [🛫 AI出口节点, C-故障转移, C全线路自选, A机场常用, A全线路自选, B机场常用, B全线路自选, 🚀 节点选择],
     }
   # 🛫 AI出口节点：节点来自 AI出口 订阅并经 🔗 AI前置节点 链式出站；未填订阅时组内为 COMPATIBLE（等同直连），
   # 放在 🤖 人工智能 / 🧠 Claude 首位作为默认；未填 AI出口 订阅时请改选其他线路。
   # 多个出口节点时按订阅顺序取首个可用节点，失效自动切换下一个。
-  - { name: 🛫 AI出口节点, type: fallback, use: [AI出口], url: "https://www.google.com/generate_204", interval: 300, timeout: 5000, max-failed-times: 2, lazy: true }
+  - { name: 🛫 AI出口节点, type: fallback, use: [AI出口], url: "https://www.google.com/generate_204", expected-status: 204, interval: 300, timeout: 5000, max-failed-times: 2, lazy: true }
   # 🔗 AI前置节点：AI 出口节点的上游线路，建议选与出口同地区的节点；不得包含 🛫 AI出口节点或 🚀 节点选择（后者含 AI 出口），否则形成循环。末尾 🎯 全球直连 表示出口节点直连（SOCKS5 为明文，国内直连慎用）。
-  - { name: 🔗 AI前置节点, type: select, proxies: [A机场常用, B机场常用, C全线路自选, 🎯 全球直连] }
+  - { name: 🔗 AI前置节点, type: select, proxies: [A机场常用, B机场常用, C-故障转移, C全线路自选, 🎯 全球直连] }
   - {
       name: 📲 电报消息,
       type: select,
-      proxies: [🚀 节点选择, A机场常用, B机场常用, A全线路自选, B全线路自选, C全线路自选, 🎯 全球直连],
+      proxies: [🚀 节点选择, A机场常用, B机场常用, A全线路自选, B全线路自选, C-故障转移, C全线路自选, 🎯 全球直连],
     }
   # 🕹️ PSN 服务：从 🎮 游戏服务 拆出的 PS/PSN 域名；首项 REJECT 即默认断网，
   # 可改选 DIRECT（直连）或 🎮 游戏服务（跟随游戏线路，用于需要给 PSN 走代理时）。
@@ -113,24 +132,24 @@ proxy-groups:
   - {
       name: 🎮 游戏服务,
       type: select,
-      proxies: [🎯 全球直连, 🚀 节点选择, A机场常用, B机场常用, A全线路自选, B全线路自选, C全线路自选],
+      proxies: [🎯 全球直连, 🚀 节点选择, A机场常用, B机场常用, A全线路自选, B全线路自选, C-故障转移, C全线路自选],
     }
   - {
       name: 📈 网络测试,
       type: select,
-      proxies: [🚀 节点选择, A机场常用, B机场常用, A全线路自选, B全线路自选, C全线路自选, 🎯 全球直连],
+      proxies: [🚀 节点选择, A机场常用, B机场常用, A全线路自选, B全线路自选, C-故障转移, C全线路自选, 🎯 全球直连],
     }
   - {
       name: 🪟 微软服务,
       type: select,
-      proxies: [🚀 节点选择, A机场常用, B机场常用, A全线路自选, B全线路自选, C全线路自选, 🎯 全球直连],
+      proxies: [🚀 节点选择, A机场常用, B机场常用, A全线路自选, B全线路自选, C-故障转移, C全线路自选, 🎯 全球直连],
     }
   - {
       name: 🇬 谷歌服务,
       type: select,
-      proxies: [🚀 节点选择, A机场常用, B机场常用, A全线路自选, B全线路自选, C全线路自选, 🎯 全球直连],
+      proxies: [🚀 节点选择, A机场常用, B机场常用, A全线路自选, B全线路自选, C-故障转移, C全线路自选, 🎯 全球直连],
     }
-  - {name: 🍎 苹果服务, type: select, proxies: [🎯 全球直连, 🚀 节点选择, A机场常用, B机场常用, A全线路自选, B全线路自选, C全线路自选]}
+  - {name: 🍎 苹果服务, type: select, proxies: [🎯 全球直连, 🚀 节点选择, A机场常用, B机场常用, A全线路自选, B全线路自选, C-故障转移, C全线路自选]}
 
   # --- 规则承接层 ---
   - {
@@ -156,73 +175,97 @@ proxy-groups:
   # --- A 机场线路层：地区组 ---
   - {
       name: A-香港节点,
-      type: url-test,
+      type: fallback,
       url: "https://www.gstatic.com/generate_204",
-      interval: 120,
-      tolerance: 50,
+      expected-status: 204,
+      interval: 180,
+      timeout: 1200,
+      max-failed-times: 1,
+      lazy: true,
       use: [A机场],
       filter: "(?i)(香港|HK|HKG|Hong Kong|HongKong)",
     }
   - {
       name: A-日本节点,
-      type: url-test,
+      type: fallback,
       url: "https://www.gstatic.com/generate_204",
-      interval: 120,
-      tolerance: 50,
+      expected-status: 204,
+      interval: 180,
+      timeout: 1200,
+      max-failed-times: 1,
+      lazy: true,
       use: [A机场],
       filter: "(?i)(日本|JP|Japan|东京|大阪)",
     }
   - {
       name: A-韩国节点,
-      type: url-test,
+      type: fallback,
       url: "https://www.gstatic.com/generate_204",
-      interval: 120,
-      tolerance: 50,
+      expected-status: 204,
+      interval: 180,
+      timeout: 1200,
+      max-failed-times: 1,
+      lazy: true,
       use: [A机场],
       filter: "(?i)(韩国|韩|KR|Korea|首尔)",
     }
   - {
       name: A-新加坡节点,
-      type: url-test,
+      type: fallback,
       url: "https://www.gstatic.com/generate_204",
-      interval: 120,
-      tolerance: 50,
+      expected-status: 204,
+      interval: 180,
+      timeout: 1200,
+      max-failed-times: 1,
+      lazy: true,
       use: [A机场],
       filter: "(?i)(新加坡|狮城|坡|SG|Singapore)",
     }
   - {
       name: A-美国节点,
-      type: url-test,
+      type: fallback,
       url: "https://www.gstatic.com/generate_204",
-      interval: 120,
-      tolerance: 50,
+      expected-status: 204,
+      interval: 180,
+      timeout: 1200,
+      max-failed-times: 1,
+      lazy: true,
       use: [A机场],
       filter: "(?i)(美国|美|US|USA|United States|America|洛杉矶|硅谷|圣何塞|西雅图|达拉斯|凤凰城|纽约|芝加哥)",
     }
   - {
       name: A-台湾节点,
-      type: url-test,
+      type: fallback,
       url: "https://www.gstatic.com/generate_204",
-      interval: 120,
-      tolerance: 50,
+      expected-status: 204,
+      interval: 180,
+      timeout: 1200,
+      max-failed-times: 1,
+      lazy: true,
       use: [A机场],
       filter: "(?i)(台湾|TW|Taiwan|台北|新北)",
     }
   - {
       name: A-欧洲节点,
-      type: url-test,
+      type: fallback,
       url: "https://www.gstatic.com/generate_204",
-      interval: 120,
-      tolerance: 50,
+      expected-status: 204,
+      interval: 180,
+      timeout: 1200,
+      max-failed-times: 1,
+      lazy: true,
       use: [A机场],
       filter: "(?i)(欧洲|EU|Europe|英国|UK|London|德国|DE|Germany|法国|FR|France|荷兰|NL|Netherlands|意大利|Italy|西班牙|Spain|(?-i:(?:^|[^A-Za-z])(?:IT|ES)(?:[^A-Za-z]|$)))",
     }
   - {
       name: A-其他地区,
-      type: url-test,
+      type: fallback,
       url: "https://www.gstatic.com/generate_204",
-      interval: 120,
-      tolerance: 50,
+      expected-status: 204,
+      interval: 180,
+      timeout: 1200,
+      max-failed-times: 1,
+      lazy: true,
       use: [A机场],
       exclude-filter: "(?i)(香港|HK|HKG|Hong Kong|HongKong|日本|JP|Japan|东京|大阪|韩国|韩|KR|Korea|首尔|新加坡|狮城|坡|SG|Singapore|美国|美|US|USA|United States|America|洛杉矶|硅谷|圣何塞|西雅图|达拉斯|凤凰城|纽约|芝加哥|台湾|TW|Taiwan|台北|新北|欧洲|EU|Europe|英国|UK|London|德国|DE|Germany|法国|FR|France|荷兰|NL|Netherlands|意大利|Italy|西班牙|Spain|(?-i:(?:^|[^A-Za-z])(?:IT|ES)(?:[^A-Za-z]|$)))",
     }
@@ -230,80 +273,104 @@ proxy-groups:
   # --- B 机场线路层：地区组 ---
   - {
       name: B-香港节点,
-      type: url-test,
+      type: fallback,
       url: "https://www.gstatic.com/generate_204",
-      interval: 120,
-      tolerance: 50,
+      expected-status: 204,
+      interval: 180,
+      timeout: 1200,
+      max-failed-times: 1,
+      lazy: true,
       use: [B机场],
       filter: "(?i)(香港|HK|HKG|Hong Kong|HongKong)",
       exclude-filter: "(?i)(免费|下载专用)",
     }
   - {
       name: B-日本节点,
-      type: url-test,
+      type: fallback,
       url: "https://www.gstatic.com/generate_204",
-      interval: 120,
-      tolerance: 50,
+      expected-status: 204,
+      interval: 180,
+      timeout: 1200,
+      max-failed-times: 1,
+      lazy: true,
       use: [B机场],
       filter: "(?i)(日本|JP|Japan|东京|大阪)",
       exclude-filter: "(?i)(免费|下载专用)",
     }
   - {
       name: B-韩国节点,
-      type: url-test,
+      type: fallback,
       url: "https://www.gstatic.com/generate_204",
-      interval: 120,
-      tolerance: 50,
+      expected-status: 204,
+      interval: 180,
+      timeout: 1200,
+      max-failed-times: 1,
+      lazy: true,
       use: [B机场],
       filter: "(?i)(韩国|韩|KR|Korea|首尔)",
       exclude-filter: "(?i)(免费|下载专用)",
     }
   - {
       name: B-新加坡节点,
-      type: url-test,
+      type: fallback,
       url: "https://www.gstatic.com/generate_204",
-      interval: 120,
-      tolerance: 50,
+      expected-status: 204,
+      interval: 180,
+      timeout: 1200,
+      max-failed-times: 1,
+      lazy: true,
       use: [B机场],
       filter: "(?i)(新加坡|狮城|坡|SG|Singapore)",
       exclude-filter: "(?i)(免费|下载专用)",
     }
   - {
       name: B-美国节点,
-      type: url-test,
+      type: fallback,
       url: "https://www.gstatic.com/generate_204",
-      interval: 120,
-      tolerance: 50,
+      expected-status: 204,
+      interval: 180,
+      timeout: 1200,
+      max-failed-times: 1,
+      lazy: true,
       use: [B机场],
       filter: "(?i)(美国|美|US|USA|United States|America|洛杉矶|硅谷|圣何塞|西雅图|达拉斯|凤凰城|纽约|芝加哥)",
       exclude-filter: "(?i)(免费|下载专用)",
     }
   - {
       name: B-台湾节点,
-      type: url-test,
+      type: fallback,
       url: "https://www.gstatic.com/generate_204",
-      interval: 120,
-      tolerance: 50,
+      expected-status: 204,
+      interval: 180,
+      timeout: 1200,
+      max-failed-times: 1,
+      lazy: true,
       use: [B机场],
       filter: "(?i)(台湾|TW|Taiwan|台北|新北)",
       exclude-filter: "(?i)(免费|下载专用)",
     }
   - {
       name: B-欧洲节点,
-      type: url-test,
+      type: fallback,
       url: "https://www.gstatic.com/generate_204",
-      interval: 120,
-      tolerance: 50,
+      expected-status: 204,
+      interval: 180,
+      timeout: 1200,
+      max-failed-times: 1,
+      lazy: true,
       use: [B机场],
       filter: "(?i)(欧洲|EU|Europe|英国|UK|London|德国|DE|Germany|法国|FR|France|荷兰|NL|Netherlands|意大利|Italy|西班牙|Spain|(?-i:(?:^|[^A-Za-z])(?:IT|ES)(?:[^A-Za-z]|$)))",
       exclude-filter: "(?i)(免费|下载专用)",
     }
   - {
       name: B-其他地区,
-      type: url-test,
+      type: fallback,
       url: "https://www.gstatic.com/generate_204",
-      interval: 120,
-      tolerance: 50,
+      expected-status: 204,
+      interval: 180,
+      timeout: 1200,
+      max-failed-times: 1,
+      lazy: true,
       use: [B机场],
       exclude-filter: "(?i)(香港|HK|HKG|Hong Kong|HongKong|日本|JP|Japan|东京|大阪|韩国|韩|KR|Korea|首尔|新加坡|狮城|坡|SG|Singapore|美国|美|US|USA|United States|America|洛杉矶|硅谷|圣何塞|西雅图|达拉斯|凤凰城|纽约|芝加哥|台湾|TW|Taiwan|台北|新北|欧洲|EU|Europe|英国|UK|London|德国|DE|Germany|法国|FR|France|荷兰|NL|Netherlands|意大利|Italy|西班牙|Spain|(?-i:(?:^|[^A-Za-z])(?:IT|ES)(?:[^A-Za-z]|$))|免费|下载专用)",
     }
