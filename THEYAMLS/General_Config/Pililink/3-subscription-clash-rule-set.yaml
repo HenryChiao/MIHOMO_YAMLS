@@ -150,6 +150,11 @@ proxy-groups:
       proxies: [🚀 节点选择, A机场常用, B机场常用, A全线路自选, B全线路自选, C-故障转移, C全线路自选, 🎯 全球直连],
     }
   - {name: 🍎 苹果服务, type: select, proxies: [🎯 全球直连, 🚀 节点选择, A机场常用, B机场常用, A全线路自选, B全线路自选, C-故障转移, C全线路自选]}
+  - {
+      name: 🐧 Linux.do,
+      type: select,
+      proxies: [🚀 节点选择, A机场常用, B机场常用, A全线路自选, B全线路自选, C-故障转移, C全线路自选, 🎯 全球直连],
+    }
 
   # --- 规则承接层 ---
   - {
@@ -482,11 +487,11 @@ rule-providers:
 
   apple:
     type: http
-    behavior: classical
-    format: yaml
-    path: ./rule_provider/acl4ssr-apple.yaml
-    url: "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Apple.yaml"
-    interval: 7200
+    behavior: domain
+    format: mrs
+    path: ./rule_provider/meta-geosite-apple.mrs
+    url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/apple.mrs"
+    interval: 86400
 
   google:
     type: http
@@ -509,9 +514,9 @@ rule-providers:
     type: http
     behavior: classical
     format: yaml
-    path: ./rule_provider/acl4ssr-game-download.yaml
-    url: "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/GameDownload.yaml"
-    interval: 7200
+    path: ./rule_provider/blackmatrix7-game-download.yaml
+    url: "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Game/GameDownload/GameDownload.yaml"
+    interval: 86400
 
   game-epic:
     type: http
@@ -520,14 +525,6 @@ rule-providers:
     path: ./rule_provider/blackmatrix7-epic.yaml
     url: "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Epic/Epic.yaml"
     interval: 86400
-
-  game-origin:
-    type: http
-    behavior: classical
-    format: yaml
-    path: ./rule_provider/acl4ssr-game-origin.yaml
-    url: "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/Origin.yaml"
-    interval: 7200
 
   game-steam:
     type: http
@@ -539,11 +536,11 @@ rule-providers:
 
   game-nintendo:
     type: http
-    behavior: classical
-    format: yaml
-    path: ./rule_provider/acl4ssr-game-nintendo.yaml
-    url: "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/Nintendo.yaml"
-    interval: 7200
+    behavior: domain
+    format: mrs
+    path: ./rule_provider/meta-geosite-nintendo.mrs
+    url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/nintendo.mrs"
+    interval: 86400
 
   game-blizzard:
     type: http
@@ -551,14 +548,6 @@ rule-providers:
     format: yaml
     path: ./rule_provider/blackmatrix7-blizzard-no-resolve.yaml
     url: "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Blizzard/Blizzard_No_Resolve.yaml"
-    interval: 86400
-
-  game-battle:
-    type: http
-    behavior: classical
-    format: yaml
-    path: ./rule_provider/blackmatrix7-battle-no-resolve.yaml
-    url: "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Battle/Battle_No_Resolve.yaml"
     interval: 86400
 
   game-ea:
@@ -575,14 +564,6 @@ rule-providers:
     format: yaml
     path: ./rule_provider/blackmatrix7-riot-no-resolve.yaml
     url: "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Riot/Riot_No_Resolve.yaml"
-    interval: 86400
-
-  game-ubisoft:
-    type: http
-    behavior: classical
-    format: yaml
-    path: ./rule_provider/blackmatrix7-ubisoft-no-resolve.yaml
-    url: "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Ubisoft/Ubisoft_No_Resolve.yaml"
     interval: 86400
 
   game-ubi:
@@ -643,11 +624,11 @@ rule-providers:
 
   game-xbox:
     type: http
-    behavior: classical
-    format: yaml
-    path: ./rule_provider/acl4ssr-game-xbox.yaml
-    url: "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/Xbox.yaml"
-    interval: 7200
+    behavior: domain
+    format: mrs
+    path: ./rule_provider/meta-geosite-xbox.mrs
+    url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/xbox.mrs"
+    interval: 86400
 
   speedtest:
     type: http
@@ -655,6 +636,14 @@ rule-providers:
     format: yaml
     path: ./rule_provider/blackmatrix7-speedtest-no-resolve.yaml
     url: "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Speedtest/Speedtest_No_Resolve.yaml"
+    interval: 86400
+
+  linuxdo:
+    type: http
+    behavior: domain
+    format: mrs
+    path: ./rule_provider/meta-geosite-linuxdo.mrs
+    url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/linuxdo.mrs"
     interval: 86400
 
   proxy:
@@ -683,27 +672,19 @@ rule-providers:
 
   steam-cn:
     type: http
-    behavior: classical
-    format: yaml
-    path: ./rule_provider/acl4ssr-steam-cn.yaml
-    url: "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/SteamCN.yaml"
-    interval: 7200
-
-  download:
-    type: http
-    behavior: classical
-    format: yaml
-    path: ./rule_provider/acl4ssr-download.yaml
-    url: "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Download.yaml"
-    interval: 7200
+    behavior: domain
+    format: mrs
+    path: ./rule_provider/meta-geosite-steam-cn.mrs
+    url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/steam@cn.mrs"
+    interval: 86400
 
   cnip:
     type: http
     behavior: ipcidr
-    format: yaml
-    path: ./rule_provider/acl4ssr-china-ip.yaml
-    url: "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/ChinaIp.yaml"
-    interval: 7200
+    format: mrs
+    path: ./rule_provider/meta-geoip-cn.mrs
+    url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geoip/cn.mrs"
+    interval: 86400
 
 rules:
   # Tailscale MagicDNS 必须在 myignore 前交给嵌入式 Tailscale 出站解析。
@@ -748,12 +729,14 @@ rules:
   - RULE-SET,program-ads,🛑 广告拦截
   # 为过滤 P2P 流量(BT 下载)，可添加一条 `DST-PORT` 规则(ShellCrash 会默认开启“只代理常用端口”，可删除此条 `DST-PORT`)
   # - DST-PORT,6881-6889,🎯 全球直连
-  - RULE-SET,download,🎯 全球直连
   - RULE-SET,google-cn,🎯 全球直连
   - RULE-SET,steam-cn,🎯 全球直连
   # PS/PSN 域名统一由本仓库自维护的 clash/ruleset/psn.list（mypsn）提供，
   # 必须前置到 ChinaDomain 之前：cn 规则集内含 playstation.* / sony.com 等，命中即直连。
   - RULE-SET,mypsn,🕹️ PSN 服务
+  # Epic 需前置到 ChinaDomain 之前：ACL4SSR ChinaDomain 含 epicgames.com / unrealengine.com 等，
+  # 否则 🎮 游戏服务 切代理时 Epic 仍会被 cn 强制直连。
+  - RULE-SET,game-epic,🎮 游戏服务
   - RULE-SET,cn,🇨🇳 直连域名
   # ACL4SSR AI.yaml 曾在此处命中：其 47 条中 42 条已被本仓库更靠前的规则遮蔽，净生效仅 4 条，
   # 且上游自 2025-12 未更新；provider 已删除，4 条（Copilot / Azure AI / grazie.aws）已并入 ai.list。
@@ -764,16 +747,12 @@ rules:
   - RULE-SET,google,🇬 谷歌服务
   - RULE-SET,telegram,📲 电报消息
   - RULE-SET,game-download,🎮 游戏服务
-  - RULE-SET,game-epic,🎮 游戏服务
-  - RULE-SET,game-origin,🎮 游戏服务
   - RULE-SET,game-steam,🎮 游戏服务
   - RULE-SET,game-nintendo,🎮 游戏服务
   # 补充平台（blackmatrix7 No_Resolve）：国服 .cn / 163.com / netease.com 已由前置 ChinaDomain 直连。
   - RULE-SET,game-blizzard,🎮 游戏服务
-  - RULE-SET,game-battle,🎮 游戏服务
   - RULE-SET,game-ea,🎮 游戏服务
   - RULE-SET,game-riot,🎮 游戏服务
-  - RULE-SET,game-ubisoft,🎮 游戏服务
   - RULE-SET,game-ubi,🎮 游戏服务
   - RULE-SET,game-rockstar,🎮 游戏服务
   - RULE-SET,game-hoyoverse,🎮 游戏服务
@@ -783,8 +762,9 @@ rules:
   - RULE-SET,game-supercell,🎮 游戏服务
   - RULE-SET,speedtest,📈 网络测试
   - RULE-SET,myspeedtest,📈 网络测试
+  - RULE-SET,linuxdo,🐧 Linux.do
   - RULE-SET,proxy,🪜 代理域名
-  # ACL4SSR ChinaDomain / ChinaIp 覆盖不全（ChinaIp 仅 IPv4），末尾用 GEOSITE / GEOIP 补漏：
+  # ACL4SSR ChinaDomain 覆盖不全，末尾用 GEOSITE / GEOIP 与 MetaCubeX cnip.mrs（含 IPv6）补漏：
   # 只接住原本会落到 🐟 漏网之鱼 的流量，不改变前面任何规则的命中。
   - GEOSITE,cn,🇨🇳 直连域名
   - RULE-SET,cnip,🇨🇳 直连 IP,no-resolve

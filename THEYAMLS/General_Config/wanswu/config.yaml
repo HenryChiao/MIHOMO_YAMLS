@@ -172,15 +172,15 @@ secret: Wans
 external-controller: '0.0.0.0:9090'
 
 # 代理节点: 可以将自己的节点放在这里
-# proxies:
-#   - name: Tailscale
-#     type: tailscale
-#     auth-key: tskey-auth-
-#     hostname: mihomo-node
-#     udp: true
-#     accept-routes: true
-#     exit-node: auto:any
-#     exit-node-allow-lan-access: true
+proxies:
+  - name: Tailscale
+    type: tailscale
+    auth-key: tskey-auth-
+    hostname: mihomo-node
+    udp: true
+    accept-routes: true
+    exit-node: auto:any
+    exit-node-allow-lan-access: true
 
 
 # 节点筛选锚点

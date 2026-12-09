@@ -1,6 +1,6 @@
 # Mihomo 通用配置模板
-# 版本：v4.2 (2026-07-26)
-# 架构：3 基础设施组 + 13 业务策略组 + 47 rule-providers + 全加密 DNS
+# 版本：v4.3 (2026-12-08)
+# 架构：3 基础设施组 + 13 业务策略组（+ 可选 Tailscale 组）+ 47 rule-providers + 全加密 DNS
 # 适用：Mihomo / Clash.Meta 内核；任何机场订阅
 # 对应 JS 覆写脚本：proxy-override.js
 #
@@ -70,6 +70,10 @@ sniffer:
     - +.oray.com
     - +.oray.net
     - +.apple.com
+  # 跳过 Tailscale 网段纯 IP 嗅探，避免自建 WebUI/自签名 HTTPS 的 Host/SNI 覆盖目标地址
+  skip-dst-address:
+    - 100.64.0.0/10
+    - fd7a:115c:a1e0::/48
 
 # ---- DNS 全加密 ----
 
@@ -99,7 +103,9 @@ dns:
     - +.rustdesk.com
     - +.teamviewer.com
     - +.anydesk.com
+    - +.ts.net
     - +.tailscale.com
+    - +.tailscale.io
     - +.zerotier.com
     - +.nvidia.com
     - +.ntp.org
@@ -130,6 +136,7 @@ dns:
     - tls://223.5.5.5
   direct-nameserver:
     - https://dns.alidns.com/dns-query
+    - https://doh.pub/dns-query
   # 注：biliintl（海外站）与 aistudio 已删——它们路由到代理组，
   # fake-ip 模式下本地解析结果不会被使用，属于死条目
   nameserver-policy:
@@ -138,6 +145,8 @@ dns:
       - https://doh.pub/dns-query
       - tls://223.5.5.5
       - tls://223.6.6.6
+    +.ts.net:
+      - system
   nameserver:
     - https://dns.cloudflare.com/dns-query
     - https://dns.google/dns-query
@@ -181,8 +190,28 @@ proxy-providers:
       timeout: 5000
 
 # ---- 连接代理（手动添加的独立节点，可选） ----
+# 如需在手机端免开官方 Tailscale App 直接连入 Tailnet，请同时取消以下 4 处注释：
+#   1) 下方 proxies 中的 tailscale-node（填入 auth-key 或首次留空看日志登录）
+#   2) 下方 proxy-groups 中的 Tailscale 策略组
+#   3) dns.nameserver-policy 中添加 '+.ts.net': [ts://tailscale-node]
+#   4) rules 中（RULE-SET,private,DIRECT 之前）添加：
+#        - IP-CIDR,100.64.0.0/10,Tailscale,no-resolve
+#        - IP-CIDR6,fd7a:115c:a1e0::/48,Tailscale,no-resolve
+#        - DOMAIN-SUFFIX,ts.net,Tailscale
+#      （如有子网路由，补充 IP-CIDR,<子网>,Tailscale,no-resolve）
 
 proxies: []
+  # - name: tailscale-node
+  #   type: tailscale
+  #   hostname: mihomo-mobile
+  #   auth-key: "tskey-auth-请替换为你的密钥" # 切勿提交到公开仓库；留空则首次在内核日志输出登录链接
+  #   # control-url: https://your-headscale.example.com # 自建 Headscale 时取消注释
+  #   state-dir: ./tailscale
+  #   ephemeral: false
+  #   udp: true                 # 访问远程桌面/串流/游戏等 UDP 服务必须开启
+  #   accept-routes: true       # 接受其他设备广播的子网路由
+  #   # dialer-proxy: 节点选择   # 国内直连控制面/DERP 不稳时可取消注释
+  #
   # - name: "手动节点示例"
   #   type: ss
   #   server: example.com
@@ -197,7 +226,7 @@ proxy-groups:
 
   - name: 节点选择
     type: select
-    icon: "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Available.png"
+    icon: "https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Available.png"
     use:
       - sub
     proxies:
@@ -207,7 +236,7 @@ proxy-groups:
 
   - name: 自动选择
     type: url-test
-    icon: "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Auto.png"
+    icon: "https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Auto.png"
     url: http://www.gstatic.com/generate_204
     interval: 300
     tolerance: 150
@@ -219,7 +248,7 @@ proxy-groups:
 
   - name: 故障转移
     type: fallback
-    icon: "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Round_Robin.png"
+    icon: "https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Round_Robin.png"
     url: http://www.gstatic.com/generate_204
     interval: 300
     lazy: true
@@ -230,7 +259,7 @@ proxy-groups:
 
   - name: AI
     type: select
-    icon: "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/ChatGPT.png"
+    icon: "https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/ChatGPT.png"
     use:
       - sub
     proxies:
@@ -241,7 +270,7 @@ proxy-groups:
 
   - name: YouTube
     type: select
-    icon: "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/YouTube.png"
+    icon: "https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/YouTube.png"
     use:
       - sub
     proxies:
@@ -252,7 +281,7 @@ proxy-groups:
 
   - name: Telegram
     type: select
-    icon: "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Telegram.png"
+    icon: "https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Telegram.png"
     use:
       - sub
     proxies:
@@ -263,7 +292,7 @@ proxy-groups:
 
   - name: 海外社交
     type: select
-    icon: "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Discord.png"
+    icon: "https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Discord.png"
     use:
       - sub
     proxies:
@@ -274,7 +303,7 @@ proxy-groups:
 
   - name: 流媒体
     type: select
-    icon: "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/ForeignMedia.png"
+    icon: "https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/ForeignMedia.png"
     use:
       - sub
     proxies:
@@ -285,7 +314,7 @@ proxy-groups:
 
   - name: Google
     type: select
-    icon: "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Google.png"
+    icon: "https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Google.png"
     use:
       - sub
     proxies:
@@ -296,7 +325,7 @@ proxy-groups:
 
   - name: 开发工具
     type: select
-    icon: "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/GitHub.png"
+    icon: "https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/GitHub.png"
     use:
       - sub
     proxies:
@@ -307,7 +336,7 @@ proxy-groups:
 
   - name: 海外游戏
     type: select
-    icon: "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Steam.png"
+    icon: "https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Steam.png"
     use:
       - sub
     proxies:
@@ -316,9 +345,17 @@ proxy-groups:
       - 故障转移
       - DIRECT
 
+  # 启用上方 tailscale-node 时一并取消注释
+  # - name: Tailscale
+  #   type: select
+  #   icon: "https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Server.png"
+  #   proxies:
+  #     - tailscale-node
+  #     - DIRECT
+
   - name: 苹果
     type: select
-    icon: "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Apple.png"
+    icon: "https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Apple.png"
     use:
       - sub
     proxies:
@@ -329,7 +366,7 @@ proxy-groups:
 
   - name: 微软
     type: select
-    icon: "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Microsoft.png"
+    icon: "https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Microsoft.png"
     use:
       - sub
     proxies:
@@ -340,20 +377,20 @@ proxy-groups:
 
   - name: 国内直连
     type: select
-    icon: "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Direct.png"
+    icon: "https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Direct.png"
     proxies:
       - DIRECT
 
   - name: 广告拦截
     type: select
-    icon: "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/AdBlack.png"
+    icon: "https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/AdBlack.png"
     proxies:
       - REJECT
       - DIRECT
 
   - name: 漏网之鱼
     type: select
-    icon: "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Final.png"
+    icon: "https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Final.png"
     use:
       - sub
     proxies:
@@ -813,6 +850,7 @@ rules:
   # --- 局域网 / 私有网络（必须在 QUIC 阻断之前：局域网纯 IP 流量匹配不了
   #     domain 类型的 cn_sites，NOT 取反后 UDP 443 会被误 REJECT）---
   - DST-PORT,7680,REJECT
+  - DOMAIN-SUFFIX,ts.net,DIRECT
   - RULE-SET,private,DIRECT
   - RULE-SET,private-ip,DIRECT,no-resolve
   - DOMAIN,localhost,DIRECT
@@ -846,6 +884,7 @@ rules:
   - AND,((DST-PORT,443),(NETWORK,UDP),(RULE-SET,microsoft)),微软
   - AND,((DST-PORT,443),(NETWORK,UDP),(RULE-SET,apple)),苹果
   - AND,((DST-PORT,443),(NETWORK,UDP),(RULE-SET,youtube)),YouTube
+  - AND,((DST-PORT,443),(NETWORK,UDP),(RULE-SET,ai)),REJECT
   - AND,((DST-PORT,443),(NETWORK,UDP),(RULE-SET,google)),Google
   - AND,((DST-PORT,443),(NETWORK,UDP),(NOT,((RULE-SET,cn_sites)))),REJECT
 
