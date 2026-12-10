@@ -78,6 +78,16 @@ https://clash.md/configs/region-single-provider.yaml|THEYAMLS/General_Config/Fro
 https://clash.md/configs/region-dual-provider.yaml|THEYAMLS/General_Config/From_clash_by_hako/region-dual-provider.yaml
 https://clash.md/configs/service-single-provider.yaml|THEYAMLS/General_Config/From_clash_by_hako/service-single-provider.yaml
 https://raw.githubusercontent.com/zuluion/Clash-Template-Config/refs/heads/master/Clash-Template-Config.yml|THEYAMLS/General_Config/zuluion/Clash-Template-Config.yml
+https://raw.githubusercontent.com/gogyt/Mihomo/refs/heads/main/yaml/Rule.yaml|THEYAMLS/General_Config/gogyt/Rule.yaml
+https://raw.githubusercontent.com/gogyt/Mihomo/refs/heads/main/yaml/RuleBeta.yaml|THEYAMLS/General_Config/gogyt/RuleBeta.yaml
+https://raw.githubusercontent.com/gogyt/Mihomo/refs/heads/main/yaml/RuleLite.yaml|THEYAMLS/General_Config/gogyt/RuleLite.yaml
+https://raw.githubusercontent.com/gogyt/Mihomo/refs/heads/main/yaml/RuleLitePro.yaml|THEYAMLS/General_Config/gogyt/RuleLitePro.yaml
+https://raw.githubusercontent.com/gogyt/Mihomo/refs/heads/main/yaml/RulePro.yaml|THEYAMLS/General_Config/gogyt/RulePro.yaml
+https://raw.githubusercontent.com/gogyt/Mihomo/refs/heads/main/yaml/Geo.yaml|THEYAMLS/General_Config/gogyt/Geo.yaml
+https://raw.githubusercontent.com/gogyt/Mihomo/refs/heads/main/yaml/GeoBeta.yaml|THEYAMLS/General_Config/gogyt/GeoBeta.yaml
+https://raw.githubusercontent.com/gogyt/Mihomo/refs/heads/main/yaml/GeoLite.yaml|THEYAMLS/General_Config/gogyt/GeoLite.yaml
+https://raw.githubusercontent.com/gogyt/Mihomo/refs/heads/main/yaml/GeoLitePro.yaml|THEYAMLS/General_Config/gogyt/GeoLitePro.yaml
+https://raw.githubusercontent.com/gogyt/Mihomo/refs/heads/main/yaml/GeoPro.yaml|THEYAMLS/General_Config/gogyt/GeoPro.yaml
 EOF
 )
 
