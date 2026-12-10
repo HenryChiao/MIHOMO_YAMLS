@@ -1,0 +1,1864 @@
+# OpenClash 覆写模块 - GeoPro.yaml
+# 生成日期：2026-12-10
+# 源文件：https://raw.githubusercontent.com/gogyt/MIHOMO_YAMLS/main/THEYAMLS/General_Config/gogyt/GeoPro.yaml
+# 格式：新版 OpenClash [YAML] 块覆写
+#
+# 本文件仅包含 [YAML] 块覆写内容，不含任何 [General] 插件设置。
+# 所有内容默认注释，不影响现有配置；取消注释对应段落即可启用该覆写。
+# ==========================================================
+# [YAML] 是新版 OpenClash 覆写模块的识别标记
+# 此行本身不可注释，内容写在此标记之后
+# 注释状态不生效；取消注释后重载覆写模块即可生效
+# ==========================================================
+[YAML]
+
+# ==========================================================
+# 操作符速查
+# ----------------------------------------------------------
+#  key       默认合并：Hash 递归合并，其他类型直接覆盖原值
+#  key!      强制覆盖：整个值全部替换，不做任何合并
+#  key+      数组后置追加：在数组末尾加入新元素
+#  +key      数组前置插入：在数组开头插入（规则越靠前越优先匹配）
+#  key-      数组差集删除：从数组移除指定元素；非数组则删除该键
+#  key*      批量条件更新：配合 where/set，按条件匹配后批量修改
+# ==========================================================
+
+# ==========================================================
+# 示例：追加自定义 rule-provider 并在规则末尾加入对应规则
+# 取消注释后，Steam 流量将走 Proxy 策略组
+# ----------------------------------------------------------
+# +rule-providers:
+#   Steam:
+#     type: http
+#     behavior: domain
+#     format: mrs
+#     url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/steam.mrs"
+#     interval: 86400
+# +rules:
+#   - RULE-SET,Steam,Proxy
+# ==========================================================
+
+# ==========================================================
+# 示例：在规则列表最前面插入高优先级规则（最先匹配）
+# ----------------------------------------------------------
+# +rules:
+#   - DOMAIN-SUFFIX,example.com,DIRECT
+#   - IP-CIDR,192.168.0.0/16,DIRECT,no-resolve
+# ==========================================================
+
+# ==========================================================
+# 示例：强制替换整个 rules 数组（原有规则全部丢弃）
+# ----------------------------------------------------------
+# rules!:
+#   - DOMAIN-SUFFIX,example.com,DIRECT
+#   - MATCH,PROXY
+# ==========================================================
+
+# ==========================================================
+# 示例：修改 dns 配置中的部分字段，其余字段保持不变
+# ----------------------------------------------------------
+# dns:
+#   enable: true
+#   cache-algorithm: lru
+# ==========================================================
+
+# ==========================================================
+# 示例：给所有 url-test 类型的策略组在 proxies 末尾追加节点
+# ----------------------------------------------------------
+# proxy-groups*:
+#   where:
+#     type: url-test
+#   set:
+#     proxies+:
+#       - '节点名称'
+# ==========================================================
+
+# ==========================================================
+# proxy-providers（从源文件直接提取）
+# ----------------------------------------------------------
+# 以下内容原样复制自源 YAML 的 proxy-providers 块。
+# 使用方法：
+#   1. 将需要替换的 provider 的 url: 改为你自己的订阅链接
+#   2. 删除这整块前面的 # 号，保存后重载覆写模块即可
+# ==========================================================
+#
+# proxy-providers:
+#   Airport1:
+#     filter: ^(?!.*(客户端|特殊|如果|导致|失效|重新|一下|测试|剩余|套餐|公告|排除|直接连接|群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Channel|Author|Traffic))
+#     health-check: &id001
+#       enable: true
+#       interval: 300
+#       url: https://www.gstatic.com/generate_204
+#     interval: 86400
+#     override:
+#       additional-prefix: '[主] '
+#     proxy: DIRECT
+#     type: http
+#     url: Airport1订阅源地址
+#   Airport2:
+#     filter: ^(?!.*(客户端|特殊|如果|导致|失效|重新|一下|测试|剩余|套餐|公告|排除|直接连接|群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Channel|Author|Traffic))
+#     health-check: *id001
+#     interval: 86400
+#     override:
+#       additional-prefix: '[备] '
+#     proxy: DIRECT
+#     type: http
+#     url: Airport2订阅源地址
+
+# ==========================================================
+# proxy-groups（从源文件直接提取）
+# ----------------------------------------------------------
+# 原始策略组配置，默认注释不启用。
+# 如需覆写策略组，可取消注释后修改，或参考上方示例使用 proxy-groups* 条件更新。
+# 直接取消注释将强制替换整个 proxy-groups（等同于 proxy-groups! 操作）。
+# ==========================================================
+#
+# proxy-groups:
+# - icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/Proxy.png
+#   name: 默认代理
+#   proxies:
+#   - 故转手动
+#   - 故转狮城
+#   - 故转美国
+#   - 故转香港
+#   - 故转日本
+#   - 故转台湾
+#   - 故转韩国
+#   - 故转欧洲
+#   - 故转其他
+#   - 全球手动¹
+#   - 全球手动²
+#   - 全球手动³
+#   - 全球自动
+#   - 直接连接
+#   type: select
+# - icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/Static.png
+#   name: 默认直连
+#   proxies:
+#   - 直接连接
+#   - 默认代理
+#   - 故转手动
+#   - 故转狮城
+#   - 故转美国
+#   - 故转香港
+#   - 故转日本
+#   - 故转台湾
+#   - 故转韩国
+#   - 故转欧洲
+#   - 故转其他
+#   - 全球手动¹
+#   - 全球手动²
+#   - 全球手动³
+#   - 全球自动
+#   type: select
+# - icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/GitHub.png
+#   name: Github
+#   proxies: &id001
+#   - 默认代理
+#   - 故转手动
+#   - 故转狮城
+#   - 故转美国
+#   - 故转香港
+#   - 故转日本
+#   - 故转台湾
+#   - 故转韩国
+#   - 故转欧洲
+#   - 故转其他
+#   - 全球手动¹
+#   - 全球手动²
+#   - 全球手动³
+#   - 全球自动
+#   - 默认直连
+#   - 直接连接
+#   type: select
+# - icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/YouTube.png
+#   name: 油管视频
+#   proxies: *id001
+#   type: select
+# - icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/Google_FCM.png
+#   name: 谷歌FCM
+#   proxies: *id001
+#   type: select
+# - icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/Google_Search.png
+#   name: 谷歌服务
+#   proxies: *id001
+#   type: select
+# - icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/Google_Gemini.png
+#   name: Gemini
+#   proxies: *id001
+#   type: select
+# - icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/Claude.png
+#   name: Claude
+#   proxies: *id001
+#   type: select
+# - icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/ChatGPT.png
+#   name: ChatGPT
+#   proxies: *id001
+#   type: select
+# - icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/Grok.png
+#   name: Grok
+#   proxies: *id001
+#   type: select
+# - icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/AI.png
+#   name: AI服务
+#   proxies: *id001
+#   type: select
+# - icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/Wikimedia_1.png
+#   name: 维基百科
+#   proxies: *id001
+#   type: select
+# - icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/Communication.png
+#   name: 即时通讯
+#   proxies: *id001
+#   type: select
+# - icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/Ecommerce_1.png
+#   name: 国外电商
+#   proxies: *id001
+#   type: select
+# - icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/Cryptocurrency.png
+#   name: 加密货币
+#   proxies: *id001
+#   type: select
+# - icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/Media_1.png
+#   name: 社交媒体
+#   proxies: *id001
+#   type: select
+# - icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/TikTok.png
+#   name: TikTok
+#   proxies: *id001
+#   type: select
+# - icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/Netflix.png
+#   name: 奈飞视频
+#   proxies: *id001
+#   type: select
+# - icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/Disney%2B.png
+#   name: 迪士尼+
+#   proxies: *id001
+#   type: select
+# - icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/HBO_Max.png
+#   name: HBO
+#   proxies: *id001
+#   type: select
+# - icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/Prime_Video.png
+#   name: Prime Video
+#   proxies: *id001
+#   type: select
+# - icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/Spotify.png
+#   name: Spotify
+#   proxies: *id001
+#   type: select
+# - icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/ForeignMedia.png
+#   name: 国外娱乐
+#   proxies: *id001
+#   type: select
+# - icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/Docker.png
+#   name: Docker
+#   proxies: &id002
+#   - 直接连接
+#   - 默认直连
+#   - 默认代理
+#   - 故转手动
+#   - 故转狮城
+#   - 故转美国
+#   - 故转香港
+#   - 故转日本
+#   - 故转台湾
+#   - 故转韩国
+#   - 故转欧洲
+#   - 故转其他
+#   - 全球手动¹
+#   - 全球手动²
+#   - 全球手动³
+#   - 全球自动
+#   type: select
+# - icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/OneDrive.png
+#   name: OneDrive
+#   proxies: *id002
+#   type: select
+# - icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/Bing.png
+#   name: Bing(Copilot)
+#   proxies: *id002
+#   type: select
+# - icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/Microsoft.png
+#   name: 微软服务
+#   proxies: *id002
+#   type: select
+# - icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/Apple.png
+#   name: 苹果服务
+#   proxies: *id002
+#   type: select
+# - icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/Apple_TV.png
+#   name: Apple TV+
+#   proxies: *id002
+#   type: select
+# - icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/Emby.png
+#   name: Emby
+#   proxies: *id002
+#   type: select
+# - icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/Steam.png
+#   name: Steam
+#   proxies: *id002
+#   type: select
+# - icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/Game.png
+#   name: 游戏平台
+#   proxies: *id002
+#   type: select
+# - empty-fallback: REJECT
+#   icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/Bahamut.png
+#   name: Bahamut
+#   proxies:
+#   - 故转台湾
+#   - 默认直连
+#   - 默认代理
+#   type: select
+# - empty-fallback: REJECT
+#   icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/Bypass.png
+#   name: 非标端口
+#   proxies:
+#   - 直接连接
+#   - 默认直连
+#   - 漏网之鱼
+#   type: select
+# - default-selected: 默认直连
+#   filter: ^(?!.*(DIRECT|直接连接|群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Channel|Author))
+#   icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/Final.png
+#   include-all: true
+#   name: 漏网之鱼
+#   proxies: *id002
+#   type: select
+# - default-selected: 默认直连
+#   filter: ^(?!.*(DIRECT|直接连接|群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Channel|Author))
+#   icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/Speedtest.png
+#   include-all: true
+#   name: 网络测试
+#   proxies: *id002
+#   type: select
+# - empty-fallback: REJECT
+#   hidden: true
+#   icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/Direct.png
+#   name: 直接连接
+#   proxies:
+#   - DIRECT
+#   type: select
+# - empty-fallback: REJECT
+#   filter: ^(?=.*(?i)(坡|🇸🇬|SG|Sing|SIN|XSP)).*$
+#   icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/Singapore.png
+#   include-all: true
+#   name: 狮城策略
+#   proxies:
+#   - '[全] 狮城自动'
+#   - '[全] 狮城轮询'
+#   - '[全] 狮城散列'
+#   - '[主] 狮城自动'
+#   - '[主] 狮城轮询'
+#   - '[主] 狮城散列'
+#   - '[备] 狮城自动'
+#   - '[备] 狮城轮询'
+#   - '[备] 狮城散列'
+#   type: select
+# - empty-fallback: REJECT
+#   filter: ^(?=.*(?i)(港|🇭🇰|HK|Hong|HKG)).*$
+#   icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/Hong_Kong.png
+#   include-all: true
+#   name: 香港策略
+#   proxies:
+#   - '[全] 香港自动'
+#   - '[全] 香港轮询'
+#   - '[全] 香港散列'
+#   - '[主] 香港自动'
+#   - '[主] 香港轮询'
+#   - '[主] 香港散列'
+#   - '[备] 香港自动'
+#   - '[备] 香港轮询'
+#   - '[备] 香港散列'
+#   type: select
+# - empty-fallback: REJECT
+#   filter: ^(?=.*(?i)(日|🇯🇵|JP|Japan|NRT|HND|KIX|CTS|FUK)).*$
+#   icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/Japan.png
+#   include-all: true
+#   name: 日本策略
+#   proxies:
+#   - '[全] 日本自动'
+#   - '[全] 日本轮询'
+#   - '[全] 日本散列'
+#   - '[主] 日本自动'
+#   - '[主] 日本轮询'
+#   - '[主] 日本散列'
+#   - '[备] 日本自动'
+#   - '[备] 日本轮询'
+#   - '[备] 日本散列'
+#   type: select
+# - empty-fallback: REJECT
+#   filter: ^(?=.*(?i)(美|🇺🇸|US|USA|JFK|SJC|LAX|ORD|ATL|DFW|SFO|MIA|SEA|IAD))(?!.*(Plus|Australia)).*$
+#   icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/United_States.png
+#   include-all: true
+#   name: 美国策略
+#   proxies:
+#   - '[全] 美国自动'
+#   - '[全] 美国轮询'
+#   - '[全] 美国散列'
+#   - '[主] 美国自动'
+#   - '[主] 美国轮询'
+#   - '[主] 美国散列'
+#   - '[备] 美国自动'
+#   - '[备] 美国轮询'
+#   - '[备] 美国散列'
+#   type: select
+# - empty-fallback: REJECT
+#   filter: ^(?=.*(?i)(台|🇼🇸|🇹🇼|TW|tai|TPE|TSA|KHH)).*$
+#   icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/Taiwan.png
+#   include-all: true
+#   name: 台湾策略
+#   proxies:
+#   - '[全] 台湾自动'
+#   - '[全] 台湾轮询'
+#   - '[全] 台湾散列'
+#   - '[主] 台湾自动'
+#   - '[主] 台湾轮询'
+#   - '[主] 台湾散列'
+#   - '[备] 台湾自动'
+#   - '[备] 台湾轮询'
+#   - '[备] 台湾散列'
+#   type: select
+# - empty-fallback: REJECT
+#   filter: ^(?=.*(?i)(奥|比|保|克罗地亚|塞|捷|丹|爱沙|芬|法|德|希|匈|爱尔|意|拉|立|卢|马其它|荷|波|葡|罗|斯洛伐|斯洛文|西|瑞|英|🇧🇪|🇨🇿|🇩🇰|🇫🇮|🇫🇷|🇩🇪|🇮🇪|🇮🇹|🇱🇹|🇱🇺|🇳🇱|🇵🇱|🇸🇪|🇬🇧|CDG|FRA|AMS|MAD|BCN|FCO|MUC|BRU)).*$
+#   icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/European_Union.png
+#   include-all: true
+#   name: 欧洲策略
+#   proxies:
+#   - '[全] 欧洲自动'
+#   - '[全] 欧洲轮询'
+#   - '[全] 欧洲散列'
+#   - '[主] 欧洲自动'
+#   - '[主] 欧洲轮询'
+#   - '[主] 欧洲散列'
+#   - '[备] 欧洲自动'
+#   - '[备] 欧洲轮询'
+#   - '[备] 欧洲散列'
+#   type: select
+# - empty-fallback: REJECT
+#   filter: ^(?=.*(?i)(韩|🇰🇷|韓|首尔|南朝鲜|KR|KOR|Korea|South)).*$
+#   icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/Korea.png
+#   include-all: true
+#   name: 韩国策略
+#   proxies:
+#   - '[全] 韩国自动'
+#   - '[全] 韩国轮询'
+#   - '[全] 韩国散列'
+#   - '[主] 韩国自动'
+#   - '[主] 韩国轮询'
+#   - '[主] 韩国散列'
+#   - '[备] 韩国自动'
+#   - '[备] 韩国轮询'
+#   - '[备] 韩国散列'
+#   type: select
+# - empty-fallback: REJECT
+#   filter: ^(?!.*(DIRECT|直接连接|美|港|坡|台|新|日|韩|奥|比|保|克罗地亚|塞|捷|丹|爱沙|芬|法|德|希|匈|爱尔|意|拉|立|卢|马其它|荷|波|葡|罗|斯洛伐|斯洛文|西|瑞|英|🇭🇰|🇼🇸|🇹🇼|🇸🇬|🇯🇵|🇰🇷|🇺🇸|🇬🇧|🇦🇹|🇧🇪|🇨🇿|🇩🇰|🇫🇮|🇫🇷|🇩🇪|🇮🇪|🇮🇹|🇱🇹|🇱🇺|🇳🇱|🇵🇱|🇸🇪|HK|TW|SG|JP|KR|US|GB|CDG|FRA|AMS|MAD|BCN|FCO|MUC|BRU|HKG|TPE|TSA|KHH|SIN|XSP|NRT|HND|KIX|CTS|FUK|JFK|LAX|ORD|ATL|DFW|SFO|MIA|SEA|IAD|LHR|LGW))
+#   icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/Other.png
+#   include-all: true
+#   name: 其他策略
+#   proxies:
+#   - '[全] 其他自动'
+#   - '[全] 其他轮询'
+#   - '[全] 其他散列'
+#   - '[主] 其他自动'
+#   - '[主] 其他轮询'
+#   - '[主] 其他散列'
+#   - '[备] 其他自动'
+#   - '[备] 其他轮询'
+#   - '[备] 其他散列'
+#   type: select
+# - empty-fallback: REJECT
+#   filter: ^(?=.*(?i)(港|🇭🇰|HK|Hong|HKG)).*$
+#   hidden: true
+#   icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/Round_Robin_1.png
+#   include-all: true
+#   interval: 200
+#   lazy: true
+#   max-failed-times: 2
+#   name: '[全] 香港散列'
+#   strategy: consistent-hashing
+#   timeout: 3000
+#   type: load-balance
+#   url: https://www.gstatic.com/generate_204
+# - empty-fallback: REJECT
+#   filter: ^(?=.*(?i)(台|🇼🇸|🇹🇼|TW|tai|TPE|TSA|KHH)).*$
+#   hidden: true
+#   icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/Round_Robin_1.png
+#   include-all: true
+#   interval: 200
+#   lazy: true
+#   max-failed-times: 2
+#   name: '[全] 台湾散列'
+#   strategy: consistent-hashing
+#   timeout: 3000
+#   type: load-balance
+#   url: https://www.gstatic.com/generate_204
+# - empty-fallback: REJECT
+#   filter: ^(?=.*(?i)(坡|🇸🇬|SG|Sing|SIN|XSP)).*$
+#   hidden: true
+#   icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/Round_Robin_1.png
+#   include-all: true
+#   interval: 200
+#   lazy: true
+#   max-failed-times: 2
+#   name: '[全] 狮城散列'
+#   strategy: consistent-hashing
+#   timeout: 3000
+#   type: load-balance
+#   url: https://www.gstatic.com/generate_204
+# - empty-fallback: REJECT
+#   filter: ^(?=.*(?i)(日|🇯🇵|JP|Japan|NRT|HND|KIX|CTS|FUK)).*$
+#   hidden: true
+#   icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/Round_Robin_1.png
+#   include-all: true
+#   interval: 200
+#   lazy: true
+#   max-failed-times: 2
+#   name: '[全] 日本散列'
+#   strategy: consistent-hashing
+#   timeout: 3000
+#   type: load-balance
+#   url: https://www.gstatic.com/generate_204
+# - empty-fallback: REJECT
+#   filter: ^(?=.*(?i)(韩|🇰🇷|韓|首尔|南朝鲜|KR|KOR|Korea|South)).*$
+#   hidden: true
+#   icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/Round_Robin_1.png
+#   include-all: true
+#   interval: 200
+#   lazy: true
+#   max-failed-times: 2
+#   name: '[全] 韩国散列'
+#   strategy: consistent-hashing
+#   timeout: 3000
+#   type: load-balance
+#   url: https://www.gstatic.com/generate_204
+# - empty-fallback: REJECT
+#   filter: ^(?=.*(?i)(美|🇺🇸|US|USA|JFK|SJC|LAX|ORD|ATL|DFW|SFO|MIA|SEA|IAD))(?!.*(Plus|Australia)).*$
+#   hidden: true
+#   icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/Round_Robin_1.png
+#   include-all: true
+#   interval: 200
+#   lazy: true
+#   max-failed-times: 2
+#   name: '[全] 美国散列'
+#   strategy: consistent-hashing
+#   timeout: 3000
+#   type: load-balance
+#   url: https://www.gstatic.com/generate_204
+# - empty-fallback: REJECT
+#   filter: ^(?=.*(?i)(奥|比|保|克罗地亚|塞|捷|丹|爱沙|芬|法|德|希|匈|爱尔|意|拉|立|卢|马其它|荷|波|葡|罗|斯洛伐|斯洛文|西|瑞|英|🇧🇪|🇨🇿|🇩🇰|🇫🇮|🇫🇷|🇩🇪|🇮🇪|🇮🇹|🇱🇹|🇱🇺|🇳🇱|🇵🇱|🇸🇪|🇬🇧|CDG|FRA|AMS|MAD|BCN|FCO|MUC|BRU)).*$
+#   hidden: true
+#   icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/Round_Robin_1.png
+#   include-all: true
+#   interval: 200
+#   lazy: true
+#   max-failed-times: 2
+#   name: '[全] 欧洲散列'
+#   strategy: consistent-hashing
+#   timeout: 3000
+#   type: load-balance
+#   url: https://www.gstatic.com/generate_204
+# - empty-fallback: REJECT
+#   filter: ^(?!.*(DIRECT|直接连接|美|港|坡|台|新|日|韩|奥|比|保|克罗地亚|塞|捷|丹|爱沙|芬|法|德|希|匈|爱尔|意|拉|立|卢|马其它|荷|波|葡|罗|斯洛伐|斯洛文|西|瑞|英|🇭🇰|🇼🇸|🇹🇼|🇸🇬|🇯🇵|🇰🇷|🇺🇸|🇬🇧|🇦🇹|🇧🇪|🇨🇿|🇩🇰|🇫🇮|🇫🇷|🇩🇪|🇮🇪|🇮🇹|🇱🇹|🇱🇺|🇳🇱|🇵🇱|🇸🇪|HK|TW|SG|JP|KR|US|GB|CDG|FRA|AMS|MAD|BCN|FCO|MUC|BRU|HKG|TPE|TSA|KHH|SIN|XSP|NRT|HND|KIX|CTS|FUK|JFK|LAX|ORD|ATL|DFW|SFO|MIA|SEA|IAD|LHR|LGW))
+#   hidden: true
+#   icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/Round_Robin_1.png
+#   include-all: true
+#   interval: 200
+#   lazy: true
+#   max-failed-times: 2
+#   name: '[全] 其他散列'
+#   strategy: consistent-hashing
+#   timeout: 3000
+#   type: load-balance
+#   url: https://www.gstatic.com/generate_204
+# - empty-fallback: REJECT
+#   filter: ^(?=.*(?i)(港|🇭🇰|HK|Hong|HKG)).*$
+#   hidden: true
+#   icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/Round_Robin_1.png
+#   interval: 200
+#   lazy: true
+#   max-failed-times: 2
+#   name: '[主] 香港散列'
+#   strategy: consistent-hashing
+#   timeout: 3000
+#   type: load-balance
+#   url: https://www.gstatic.com/generate_204
+#   use:
+#   - Airport1
+# - empty-fallback: REJECT
+#   filter: ^(?=.*(?i)(台|🇼🇸|🇹🇼|TW|tai|TPE|TSA|KHH)).*$
+#   hidden: true
+#   icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/Round_Robin_1.png
+#   interval: 200
+#   lazy: true
+#   max-failed-times: 2
+#   name: '[主] 台湾散列'
+#   strategy: consistent-hashing
+#   timeout: 3000
+#   type: load-balance
+#   url: https://www.gstatic.com/generate_204
+#   use:
+#   - Airport1
+# - empty-fallback: REJECT
+#   filter: ^(?=.*(?i)(坡|🇸🇬|SG|Sing|SIN|XSP)).*$
+#   hidden: true
+#   icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/Round_Robin_1.png
+#   interval: 200
+#   lazy: true
+#   max-failed-times: 2
+#   name: '[主] 狮城散列'
+#   strategy: consistent-hashing
+#   timeout: 3000
+#   type: load-balance
+#   url: https://www.gstatic.com/generate_204
+#   use:
+#   - Airport1
+# - empty-fallback: REJECT
+#   filter: ^(?=.*(?i)(日|🇯🇵|JP|Japan|NRT|HND|KIX|CTS|FUK)).*$
+#   hidden: true
+#   icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/Round_Robin_1.png
+#   interval: 200
+#   lazy: true
+#   max-failed-times: 2
+#   name: '[主] 日本散列'
+#   strategy: consistent-hashing
+#   timeout: 3000
+#   type: load-balance
+#   url: https://www.gstatic.com/generate_204
+#   use:
+#   - Airport1
+# - empty-fallback: REJECT
+#   filter: ^(?=.*(?i)(韩|🇰🇷|韓|首尔|南朝鲜|KR|KOR|Korea|South)).*$
+#   hidden: true
+#   icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/Round_Robin_1.png
+#   interval: 200
+#   lazy: true
+#   max-failed-times: 2
+#   name: '[主] 韩国散列'
+#   strategy: consistent-hashing
+#   timeout: 3000
+#   type: load-balance
+#   url: https://www.gstatic.com/generate_204
+#   use:
+#   - Airport1
+# - empty-fallback: REJECT
+#   filter: ^(?=.*(?i)(美|🇺🇸|US|USA|JFK|SJC|LAX|ORD|ATL|DFW|SFO|MIA|SEA|IAD))(?!.*(Plus|Australia)).*$
+#   hidden: true
+#   icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/Round_Robin_1.png
+#   interval: 200
+#   lazy: true
+#   max-failed-times: 2
+#   name: '[主] 美国散列'
+#   strategy: consistent-hashing
+#   timeout: 3000
+#   type: load-balance
+#   url: https://www.gstatic.com/generate_204
+#   use:
+#   - Airport1
+# - empty-fallback: REJECT
+#   filter: ^(?=.*(?i)(奥|比|保|克罗地亚|塞|捷|丹|爱沙|芬|法|德|希|匈|爱尔|意|拉|立|卢|马其它|荷|波|葡|罗|斯洛伐|斯洛文|西|瑞|英|🇧🇪|🇨🇿|🇩🇰|🇫🇮|🇫🇷|🇩🇪|🇮🇪|🇮🇹|🇱🇹|🇱🇺|🇳🇱|🇵🇱|🇸🇪|🇬🇧|CDG|FRA|AMS|MAD|BCN|FCO|MUC|BRU)).*$
+#   hidden: true
+#   icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/Round_Robin_1.png
+#   interval: 200
+#   lazy: true
+#   max-failed-times: 2
+#   name: '[主] 欧洲散列'
+#   strategy: consistent-hashing
+#   timeout: 3000
+#   type: load-balance
+#   url: https://www.gstatic.com/generate_204
+#   use:
+#   - Airport1
+# - empty-fallback: REJECT
+#   filter: ^(?!.*(DIRECT|直接连接|美|港|坡|台|新|日|韩|奥|比|保|克罗地亚|塞|捷|丹|爱沙|芬|法|德|希|匈|爱尔|意|拉|立|卢|马其它|荷|波|葡|罗|斯洛伐|斯洛文|西|瑞|英|🇭🇰|🇼🇸|🇹🇼|🇸🇬|🇯🇵|🇰🇷|🇺🇸|🇬🇧|🇦🇹|🇧🇪|🇨🇿|🇩🇰|🇫🇮|🇫🇷|🇩🇪|🇮🇪|🇮🇹|🇱🇹|🇱🇺|🇳🇱|🇵🇱|🇸🇪|HK|TW|SG|JP|KR|US|GB|CDG|FRA|AMS|MAD|BCN|FCO|MUC|BRU|HKG|TPE|TSA|KHH|SIN|XSP|NRT|HND|KIX|CTS|FUK|JFK|LAX|ORD|ATL|DFW|SFO|MIA|SEA|IAD|LHR|LGW))
+#   hidden: true
+#   icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/Round_Robin_1.png
+#   interval: 200
+#   lazy: true
+#   max-failed-times: 2
+#   name: '[主] 其他散列'
+#   strategy: consistent-hashing
+#   timeout: 3000
+#   type: load-balance
+#   url: https://www.gstatic.com/generate_204
+#   use:
+#   - Airport1
+# - empty-fallback: REJECT
+#   filter: ^(?=.*(?i)(港|🇭🇰|HK|Hong|HKG)).*$
+#   hidden: true
+#   icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/Round_Robin_1.png
+#   interval: 200
+#   lazy: true
+#   max-failed-times: 2
+#   name: '[备] 香港散列'
+#   strategy: consistent-hashing
+#   timeout: 3000
+#   type: load-balance
+#   url: https://www.gstatic.com/generate_204
+#   use:
+#   - Airport2
+# - empty-fallback: REJECT
+#   filter: ^(?=.*(?i)(台|🇼🇸|🇹🇼|TW|tai|TPE|TSA|KHH)).*$
+#   hidden: true
+#   icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/Round_Robin_1.png
+#   interval: 200
+#   lazy: true
+#   max-failed-times: 2
+#   name: '[备] 台湾散列'
+#   strategy: consistent-hashing
+#   timeout: 3000
+#   type: load-balance
+#   url: https://www.gstatic.com/generate_204
+#   use:
+#   - Airport2
+# - empty-fallback: REJECT
+#   filter: ^(?=.*(?i)(坡|🇸🇬|SG|Sing|SIN|XSP)).*$
+#   hidden: true
+#   icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/Round_Robin_1.png
+#   interval: 200
+#   lazy: true
+#   max-failed-times: 2
+#   name: '[备] 狮城散列'
+#   strategy: consistent-hashing
+#   timeout: 3000
+#   type: load-balance
+#   url: https://www.gstatic.com/generate_204
+#   use:
+#   - Airport2
+# - empty-fallback: REJECT
+#   filter: ^(?=.*(?i)(日|🇯🇵|JP|Japan|NRT|HND|KIX|CTS|FUK)).*$
+#   hidden: true
+#   icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/Round_Robin_1.png
+#   interval: 200
+#   lazy: true
+#   max-failed-times: 2
+#   name: '[备] 日本散列'
+#   strategy: consistent-hashing
+#   timeout: 3000
+#   type: load-balance
+#   url: https://www.gstatic.com/generate_204
+#   use:
+#   - Airport2
+# - empty-fallback: REJECT
+#   filter: ^(?=.*(?i)(韩|🇰🇷|韓|首尔|南朝鲜|KR|KOR|Korea|South)).*$
+#   hidden: true
+#   icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/Round_Robin_1.png
+#   interval: 200
+#   lazy: true
+#   max-failed-times: 2
+#   name: '[备] 韩国散列'
+#   strategy: consistent-hashing
+#   timeout: 3000
+#   type: load-balance
+#   url: https://www.gstatic.com/generate_204
+#   use:
+#   - Airport2
+# - empty-fallback: REJECT
+#   filter: ^(?=.*(?i)(美|🇺🇸|US|USA|JFK|SJC|LAX|ORD|ATL|DFW|SFO|MIA|SEA|IAD))(?!.*(Plus|Australia)).*$
+#   hidden: true
+#   icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/Round_Robin_1.png
+#   interval: 200
+#   lazy: true
+#   max-failed-times: 2
+#   name: '[备] 美国散列'
+#   strategy: consistent-hashing
+#   timeout: 3000
+#   type: load-balance
+#   url: https://www.gstatic.com/generate_204
+#   use:
+#   - Airport2
+# - empty-fallback: REJECT
+#   filter: ^(?=.*(?i)(奥|比|保|克罗地亚|塞|捷|丹|爱沙|芬|法|德|希|匈|爱尔|意|拉|立|卢|马其它|荷|波|葡|罗|斯洛伐|斯洛文|西|瑞|英|🇧🇪|🇨🇿|🇩🇰|🇫🇮|🇫🇷|🇩🇪|🇮🇪|🇮🇹|🇱🇹|🇱🇺|🇳🇱|🇵🇱|🇸🇪|🇬🇧|CDG|FRA|AMS|MAD|BCN|FCO|MUC|BRU)).*$
+#   hidden: true
+#   icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/Round_Robin_1.png
+#   interval: 200
+#   lazy: true
+#   max-failed-times: 2
+#   name: '[备] 欧洲散列'
+#   strategy: consistent-hashing
+#   timeout: 3000
+#   type: load-balance
+#   url: https://www.gstatic.com/generate_204
+#   use:
+#   - Airport2
+# - empty-fallback: REJECT
+#   filter: ^(?!.*(DIRECT|直接连接|美|港|坡|台|新|日|韩|奥|比|保|克罗地亚|塞|捷|丹|爱沙|芬|法|德|希|匈|爱尔|意|拉|立|卢|马其它|荷|波|葡|罗|斯洛伐|斯洛文|西|瑞|英|🇭🇰|🇼🇸|🇹🇼|🇸🇬|🇯🇵|🇰🇷|🇺🇸|🇬🇧|🇦🇹|🇧🇪|🇨🇿|🇩🇰|🇫🇮|🇫🇷|🇩🇪|🇮🇪|🇮🇹|🇱🇹|🇱🇺|🇳🇱|🇵🇱|🇸🇪|HK|TW|SG|JP|KR|US|GB|CDG|FRA|AMS|MAD|BCN|FCO|MUC|BRU|HKG|TPE|TSA|KHH|SIN|XSP|NRT|HND|KIX|CTS|FUK|JFK|LAX|ORD|ATL|DFW|SFO|MIA|SEA|IAD|LHR|LGW))
+#   hidden: true
+#   icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/Round_Robin_1.png
+#   interval: 200
+#   lazy: true
+#   max-failed-times: 2
+#   name: '[备] 其他散列'
+#   strategy: consistent-hashing
+#   timeout: 3000
+#   type: load-balance
+#   url: https://www.gstatic.com/generate_204
+#   use:
+#   - Airport2
+# - empty-fallback: REJECT
+#   filter: ^(?=.*(?i)(港|🇭🇰|HK|Hong|HKG)).*$
+#   hidden: true
+#   icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/Round_Robin.png
+#   include-all: true
+#   interval: 200
+#   lazy: true
+#   max-failed-times: 2
+#   name: '[全] 香港轮询'
+#   strategy: round-robin
+#   timeout: 3000
+#   type: load-balance
+#   url: https://www.gstatic.com/generate_204
+# - empty-fallback: REJECT
+#   filter: ^(?=.*(?i)(台|🇼🇸|🇹🇼|TW|tai|TPE|TSA|KHH)).*$
+#   hidden: true
+#   icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/Round_Robin.png
+#   include-all: true
+#   interval: 200
+#   lazy: true
+#   max-failed-times: 2
+#   name: '[全] 台湾轮询'
+#   strategy: round-robin
+#   timeout: 3000
+#   type: load-balance
+#   url: https://www.gstatic.com/generate_204
+# - empty-fallback: REJECT
+#   filter: ^(?=.*(?i)(坡|🇸🇬|SG|Sing|SIN|XSP)).*$
+#   hidden: true
+#   icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/Round_Robin.png
+#   include-all: true
+#   interval: 200
+#   lazy: true
+#   max-failed-times: 2
+#   name: '[全] 狮城轮询'
+#   strategy: round-robin
+#   timeout: 3000
+#   type: load-balance
+#   url: https://www.gstatic.com/generate_204
+# - empty-fallback: REJECT
+#   filter: ^(?=.*(?i)(日|🇯🇵|JP|Japan|NRT|HND|KIX|CTS|FUK)).*$
+#   hidden: true
+#   icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/Round_Robin.png
+#   include-all: true
+#   interval: 200
+#   lazy: true
+#   max-failed-times: 2
+#   name: '[全] 日本轮询'
+#   strategy: round-robin
+#   timeout: 3000
+#   type: load-balance
+#   url: https://www.gstatic.com/generate_204
+# - empty-fallback: REJECT
+#   filter: ^(?=.*(?i)(韩|🇰🇷|韓|首尔|南朝鲜|KR|KOR|Korea|South)).*$
+#   hidden: true
+#   icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/Round_Robin.png
+#   include-all: true
+#   interval: 200
+#   lazy: true
+#   max-failed-times: 2
+#   name: '[全] 韩国轮询'
+#   strategy: round-robin
+#   timeout: 3000
+#   type: load-balance
+#   url: https://www.gstatic.com/generate_204
+# - empty-fallback: REJECT
+#   filter: ^(?=.*(?i)(美|🇺🇸|US|USA|JFK|SJC|LAX|ORD|ATL|DFW|SFO|MIA|SEA|IAD))(?!.*(Plus|Australia)).*$
+#   hidden: true
+#   icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/Round_Robin.png
+#   include-all: true
+#   interval: 200
+#   lazy: true
+#   max-failed-times: 2
+#   name: '[全] 美国轮询'
+#   strategy: round-robin
+#   timeout: 3000
+#   type: load-balance
+#   url: https://www.gstatic.com/generate_204
+# - empty-fallback: REJECT
+#   filter: ^(?=.*(?i)(奥|比|保|克罗地亚|塞|捷|丹|爱沙|芬|法|德|希|匈|爱尔|意|拉|立|卢|马其它|荷|波|葡|罗|斯洛伐|斯洛文|西|瑞|英|🇧🇪|🇨🇿|🇩🇰|🇫🇮|🇫🇷|🇩🇪|🇮🇪|🇮🇹|🇱🇹|🇱🇺|🇳🇱|🇵🇱|🇸🇪|🇬🇧|CDG|FRA|AMS|MAD|BCN|FCO|MUC|BRU)).*$
+#   hidden: true
+#   icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/Round_Robin.png
+#   include-all: true
+#   interval: 200
+#   lazy: true
+#   max-failed-times: 2
+#   name: '[全] 欧洲轮询'
+#   strategy: round-robin
+#   timeout: 3000
+#   type: load-balance
+#   url: https://www.gstatic.com/generate_204
+# - empty-fallback: REJECT
+#   filter: ^(?!.*(DIRECT|直接连接|美|港|坡|台|新|日|韩|奥|比|保|克罗地亚|塞|捷|丹|爱沙|芬|法|德|希|匈|爱尔|意|拉|立|卢|马其它|荷|波|葡|罗|斯洛伐|斯洛文|西|瑞|英|🇭🇰|🇼🇸|🇹🇼|🇸🇬|🇯🇵|🇰🇷|🇺🇸|🇬🇧|🇦🇹|🇧🇪|🇨🇿|🇩🇰|🇫🇮|🇫🇷|🇩🇪|🇮🇪|🇮🇹|🇱🇹|🇱🇺|🇳🇱|🇵🇱|🇸🇪|HK|TW|SG|JP|KR|US|GB|CDG|FRA|AMS|MAD|BCN|FCO|MUC|BRU|HKG|TPE|TSA|KHH|SIN|XSP|NRT|HND|KIX|CTS|FUK|JFK|LAX|ORD|ATL|DFW|SFO|MIA|SEA|IAD|LHR|LGW))
+#   hidden: true
+#   icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/Round_Robin.png
+#   include-all: true
+#   interval: 200
+#   lazy: true
+#   max-failed-times: 2
+#   name: '[全] 其他轮询'
+#   strategy: round-robin
+#   timeout: 3000
+#   type: load-balance
+#   url: https://www.gstatic.com/generate_204
+# - empty-fallback: REJECT
+#   filter: ^(?=.*(?i)(港|🇭🇰|HK|Hong|HKG)).*$
+#   hidden: true
+#   icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/Round_Robin.png
+#   interval: 200
+#   lazy: true
+#   max-failed-times: 2
+#   name: '[主] 香港轮询'
+#   strategy: round-robin
+#   timeout: 3000
+#   type: load-balance
+#   url: https://www.gstatic.com/generate_204
+#   use:
+#   - Airport1
+# - empty-fallback: REJECT
+#   filter: ^(?=.*(?i)(台|🇼🇸|🇹🇼|TW|tai|TPE|TSA|KHH)).*$
+#   hidden: true
+#   icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/Round_Robin.png
+#   interval: 200
+#   lazy: true
+#   max-failed-times: 2
+#   name: '[主] 台湾轮询'
+#   strategy: round-robin
+#   timeout: 3000
+#   type: load-balance
+#   url: https://www.gstatic.com/generate_204
+#   use:
+#   - Airport1
+# - empty-fallback: REJECT
+#   filter: ^(?=.*(?i)(坡|🇸🇬|SG|Sing|SIN|XSP)).*$
+#   hidden: true
+#   icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/Round_Robin.png
+#   interval: 200
+#   lazy: true
+#   max-failed-times: 2
+#   name: '[主] 狮城轮询'
+#   strategy: round-robin
+#   timeout: 3000
+#   type: load-balance
+#   url: https://www.gstatic.com/generate_204
+#   use:
+#   - Airport1
+# - empty-fallback: REJECT
+#   filter: ^(?=.*(?i)(日|🇯🇵|JP|Japan|NRT|HND|KIX|CTS|FUK)).*$
+#   hidden: true
+#   icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/Round_Robin.png
+#   interval: 200
+#   lazy: true
+#   max-failed-times: 2
+#   name: '[主] 日本轮询'
+#   strategy: round-robin
+#   timeout: 3000
+#   type: load-balance
+#   url: https://www.gstatic.com/generate_204
+#   use:
+#   - Airport1
+# - empty-fallback: REJECT
+#   filter: ^(?=.*(?i)(韩|🇰🇷|韓|首尔|南朝鲜|KR|KOR|Korea|South)).*$
+#   hidden: true
+#   icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/Round_Robin.png
+#   interval: 200
+#   lazy: true
+#   max-failed-times: 2
+#   name: '[主] 韩国轮询'
+#   strategy: round-robin
+#   timeout: 3000
+#   type: load-balance
+#   url: https://www.gstatic.com/generate_204
+#   use:
+#   - Airport1
+# - empty-fallback: REJECT
+#   filter: ^(?=.*(?i)(美|🇺🇸|US|USA|JFK|SJC|LAX|ORD|ATL|DFW|SFO|MIA|SEA|IAD))(?!.*(Plus|Australia)).*$
+#   hidden: true
+#   icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/Round_Robin.png
+#   interval: 200
+#   lazy: true
+#   max-failed-times: 2
+#   name: '[主] 美国轮询'
+#   strategy: round-robin
+#   timeout: 3000
+#   type: load-balance
+#   url: https://www.gstatic.com/generate_204
+#   use:
+#   - Airport1
+# - empty-fallback: REJECT
+#   filter: ^(?=.*(?i)(奥|比|保|克罗地亚|塞|捷|丹|爱沙|芬|法|德|希|匈|爱尔|意|拉|立|卢|马其它|荷|波|葡|罗|斯洛伐|斯洛文|西|瑞|英|🇧🇪|🇨🇿|🇩🇰|🇫🇮|🇫🇷|🇩🇪|🇮🇪|🇮🇹|🇱🇹|🇱🇺|🇳🇱|🇵🇱|🇸🇪|🇬🇧|CDG|FRA|AMS|MAD|BCN|FCO|MUC|BRU)).*$
+#   hidden: true
+#   icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/Round_Robin.png
+#   interval: 200
+#   lazy: true
+#   max-failed-times: 2
+#   name: '[主] 欧洲轮询'
+#   strategy: round-robin
+#   timeout: 3000
+#   type: load-balance
+#   url: https://www.gstatic.com/generate_204
+#   use:
+#   - Airport1
+# - empty-fallback: REJECT
+#   filter: ^(?!.*(DIRECT|直接连接|美|港|坡|台|新|日|韩|奥|比|保|克罗地亚|塞|捷|丹|爱沙|芬|法|德|希|匈|爱尔|意|拉|立|卢|马其它|荷|波|葡|罗|斯洛伐|斯洛文|西|瑞|英|🇭🇰|🇼🇸|🇹🇼|🇸🇬|🇯🇵|🇰🇷|🇺🇸|🇬🇧|🇦🇹|🇧🇪|🇨🇿|🇩🇰|🇫🇮|🇫🇷|🇩🇪|🇮🇪|🇮🇹|🇱🇹|🇱🇺|🇳🇱|🇵🇱|🇸🇪|HK|TW|SG|JP|KR|US|GB|CDG|FRA|AMS|MAD|BCN|FCO|MUC|BRU|HKG|TPE|TSA|KHH|SIN|XSP|NRT|HND|KIX|CTS|FUK|JFK|LAX|ORD|ATL|DFW|SFO|MIA|SEA|IAD|LHR|LGW))
+#   hidden: true
+#   icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/Round_Robin.png
+#   interval: 200
+#   lazy: true
+#   max-failed-times: 2
+#   name: '[主] 其他轮询'
+#   strategy: round-robin
+#   timeout: 3000
+#   type: load-balance
+#   url: https://www.gstatic.com/generate_204
+#   use:
+#   - Airport1
+# - empty-fallback: REJECT
+#   filter: ^(?=.*(?i)(港|🇭🇰|HK|Hong|HKG)).*$
+#   hidden: true
+#   icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/Round_Robin.png
+#   interval: 200
+#   lazy: true
+#   max-failed-times: 2
+#   name: '[备] 香港轮询'
+#   strategy: round-robin
+#   timeout: 3000
+#   type: load-balance
+#   url: https://www.gstatic.com/generate_204
+#   use:
+#   - Airport2
+# - empty-fallback: REJECT
+#   filter: ^(?=.*(?i)(台|🇼🇸|🇹🇼|TW|tai|TPE|TSA|KHH)).*$
+#   hidden: true
+#   icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/Round_Robin.png
+#   interval: 200
+#   lazy: true
+#   max-failed-times: 2
+#   name: '[备] 台湾轮询'
+#   strategy: round-robin
+#   timeout: 3000
+#   type: load-balance
+#   url: https://www.gstatic.com/generate_204
+#   use:
+#   - Airport2
+# - empty-fallback: REJECT
+#   filter: ^(?=.*(?i)(坡|🇸🇬|SG|Sing|SIN|XSP)).*$
+#   hidden: true
+#   icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/Round_Robin.png
+#   interval: 200
+#   lazy: true
+#   max-failed-times: 2
+#   name: '[备] 狮城轮询'
+#   strategy: round-robin
+#   timeout: 3000
+#   type: load-balance
+#   url: https://www.gstatic.com/generate_204
+#   use:
+#   - Airport2
+# - empty-fallback: REJECT
+#   filter: ^(?=.*(?i)(日|🇯🇵|JP|Japan|NRT|HND|KIX|CTS|FUK)).*$
+#   hidden: true
+#   icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/Round_Robin.png
+#   interval: 200
+#   lazy: true
+#   max-failed-times: 2
+#   name: '[备] 日本轮询'
+#   strategy: round-robin
+#   timeout: 3000
+#   type: load-balance
+#   url: https://www.gstatic.com/generate_204
+#   use:
+#   - Airport2
+# - empty-fallback: REJECT
+#   filter: ^(?=.*(?i)(韩|🇰🇷|韓|首尔|南朝鲜|KR|KOR|Korea|South)).*$
+#   hidden: true
+#   icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/Round_Robin.png
+#   interval: 200
+#   lazy: true
+#   max-failed-times: 2
+#   name: '[备] 韩国轮询'
+#   strategy: round-robin
+#   timeout: 3000
+#   type: load-balance
+#   url: https://www.gstatic.com/generate_204
+#   use:
+#   - Airport2
+# - empty-fallback: REJECT
+#   filter: ^(?=.*(?i)(美|🇺🇸|US|USA|JFK|SJC|LAX|ORD|ATL|DFW|SFO|MIA|SEA|IAD))(?!.*(Plus|Australia)).*$
+#   hidden: true
+#   icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/Round_Robin.png
+#   interval: 200
+#   lazy: true
+#   max-failed-times: 2
+#   name: '[备] 美国轮询'
+#   strategy: round-robin
+#   timeout: 3000
+#   type: load-balance
+#   url: https://www.gstatic.com/generate_204
+#   use:
+#   - Airport2
+# - empty-fallback: REJECT
+#   filter: ^(?=.*(?i)(奥|比|保|克罗地亚|塞|捷|丹|爱沙|芬|法|德|希|匈|爱尔|意|拉|立|卢|马其它|荷|波|葡|罗|斯洛伐|斯洛文|西|瑞|英|🇧🇪|🇨🇿|🇩🇰|🇫🇮|🇫🇷|🇩🇪|🇮🇪|🇮🇹|🇱🇹|🇱🇺|🇳🇱|🇵🇱|🇸🇪|🇬🇧|CDG|FRA|AMS|MAD|BCN|FCO|MUC|BRU)).*$
+#   hidden: true
+#   icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/Round_Robin.png
+#   interval: 200
+#   lazy: true
+#   max-failed-times: 2
+#   name: '[备] 欧洲轮询'
+#   strategy: round-robin
+#   timeout: 3000
+#   type: load-balance
+#   url: https://www.gstatic.com/generate_204
+#   use:
+#   - Airport2
+# - empty-fallback: REJECT
+#   filter: ^(?!.*(DIRECT|直接连接|美|港|坡|台|新|日|韩|奥|比|保|克罗地亚|塞|捷|丹|爱沙|芬|法|德|希|匈|爱尔|意|拉|立|卢|马其它|荷|波|葡|罗|斯洛伐|斯洛文|西|瑞|英|🇭🇰|🇼🇸|🇹🇼|🇸🇬|🇯🇵|🇰🇷|🇺🇸|🇬🇧|🇦🇹|🇧🇪|🇨🇿|🇩🇰|🇫🇮|🇫🇷|🇩🇪|🇮🇪|🇮🇹|🇱🇹|🇱🇺|🇳🇱|🇵🇱|🇸🇪|HK|TW|SG|JP|KR|US|GB|CDG|FRA|AMS|MAD|BCN|FCO|MUC|BRU|HKG|TPE|TSA|KHH|SIN|XSP|NRT|HND|KIX|CTS|FUK|JFK|LAX|ORD|ATL|DFW|SFO|MIA|SEA|IAD|LHR|LGW))
+#   hidden: true
+#   icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/Round_Robin.png
+#   interval: 200
+#   lazy: true
+#   max-failed-times: 2
+#   name: '[备] 其他轮询'
+#   strategy: round-robin
+#   timeout: 3000
+#   type: load-balance
+#   url: https://www.gstatic.com/generate_204
+#   use:
+#   - Airport2
+# - empty-fallback: REJECT
+#   filter: ^(?=.*(?i)(港|🇭🇰|HK|Hong|HKG)).*$
+#   hidden: true
+#   icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/Auto.png
+#   include-all: true
+#   interval: 200
+#   lazy: true
+#   max-failed-times: 2
+#   name: '[全] 香港自动'
+#   timeout: 3000
+#   tolerance: 50
+#   type: url-test
+#   url: https://www.gstatic.com/generate_204
+# - empty-fallback: REJECT
+#   filter: ^(?=.*(?i)(台|🇼🇸|🇹🇼|TW|tai|TPE|TSA|KHH)).*$
+#   hidden: true
+#   icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/Auto.png
+#   include-all: true
+#   interval: 200
+#   lazy: true
+#   max-failed-times: 2
+#   name: '[全] 台湾自动'
+#   timeout: 3000
+#   tolerance: 50
+#   type: url-test
+#   url: https://www.gstatic.com/generate_204
+# - empty-fallback: REJECT
+#   filter: ^(?=.*(?i)(坡|🇸🇬|SG|Sing|SIN|XSP)).*$
+#   hidden: true
+#   icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/Auto.png
+#   include-all: true
+#   interval: 200
+#   lazy: true
+#   max-failed-times: 2
+#   name: '[全] 狮城自动'
+#   timeout: 3000
+#   tolerance: 50
+#   type: url-test
+#   url: https://www.gstatic.com/generate_204
+# - empty-fallback: REJECT
+#   filter: ^(?=.*(?i)(日|🇯🇵|JP|Japan|NRT|HND|KIX|CTS|FUK)).*$
+#   hidden: true
+#   icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/Auto.png
+#   include-all: true
+#   interval: 200
+#   lazy: true
+#   max-failed-times: 2
+#   name: '[全] 日本自动'
+#   timeout: 3000
+#   tolerance: 50
+#   type: url-test
+#   url: https://www.gstatic.com/generate_204
+# - empty-fallback: REJECT
+#   filter: ^(?=.*(?i)(韩|🇰🇷|韓|首尔|南朝鲜|KR|KOR|Korea|South)).*$
+#   hidden: true
+#   icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/Auto.png
+#   include-all: true
+#   interval: 200
+#   lazy: true
+#   max-failed-times: 2
+#   name: '[全] 韩国自动'
+#   timeout: 3000
+#   tolerance: 50
+#   type: url-test
+#   url: https://www.gstatic.com/generate_204
+# - empty-fallback: REJECT
+#   filter: ^(?=.*(?i)(美|🇺🇸|US|USA|JFK|SJC|LAX|ORD|ATL|DFW|SFO|MIA|SEA|IAD))(?!.*(Plus|Australia)).*$
+#   hidden: true
+#   icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/Auto.png
+#   include-all: true
+#   interval: 200
+#   lazy: true
+#   max-failed-times: 2
+#   name: '[全] 美国自动'
+#   timeout: 3000
+#   tolerance: 50
+#   type: url-test
+#   url: https://www.gstatic.com/generate_204
+# - empty-fallback: REJECT
+#   filter: ^(?=.*(?i)(奥|比|保|克罗地亚|塞|捷|丹|爱沙|芬|法|德|希|匈|爱尔|意|拉|立|卢|马其它|荷|波|葡|罗|斯洛伐|斯洛文|西|瑞|英|🇧🇪|🇨🇿|🇩🇰|🇫🇮|🇫🇷|🇩🇪|🇮🇪|🇮🇹|🇱🇹|🇱🇺|🇳🇱|🇵🇱|🇸🇪|🇬🇧|CDG|FRA|AMS|MAD|BCN|FCO|MUC|BRU)).*$
+#   hidden: true
+#   icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/Auto.png
+#   include-all: true
+#   interval: 200
+#   lazy: true
+#   max-failed-times: 2
+#   name: '[全] 欧洲自动'
+#   timeout: 3000
+#   tolerance: 50
+#   type: url-test
+#   url: https://www.gstatic.com/generate_204
+# - empty-fallback: REJECT
+#   filter: ^(?!.*(DIRECT|直接连接|美|港|坡|台|新|日|韩|奥|比|保|克罗地亚|塞|捷|丹|爱沙|芬|法|德|希|匈|爱尔|意|拉|立|卢|马其它|荷|波|葡|罗|斯洛伐|斯洛文|西|瑞|英|🇭🇰|🇼🇸|🇹🇼|🇸🇬|🇯🇵|🇰🇷|🇺🇸|🇬🇧|🇦🇹|🇧🇪|🇨🇿|🇩🇰|🇫🇮|🇫🇷|🇩🇪|🇮🇪|🇮🇹|🇱🇹|🇱🇺|🇳🇱|🇵🇱|🇸🇪|HK|TW|SG|JP|KR|US|GB|CDG|FRA|AMS|MAD|BCN|FCO|MUC|BRU|HKG|TPE|TSA|KHH|SIN|XSP|NRT|HND|KIX|CTS|FUK|JFK|LAX|ORD|ATL|DFW|SFO|MIA|SEA|IAD|LHR|LGW))
+#   hidden: true
+#   icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/Auto.png
+#   include-all: true
+#   interval: 200
+#   lazy: true
+#   max-failed-times: 2
+#   name: '[全] 其他自动'
+#   timeout: 3000
+#   tolerance: 50
+#   type: url-test
+#   url: https://www.gstatic.com/generate_204
+# - empty-fallback: REJECT
+#   filter: ^(?=.*(?i)(港|🇭🇰|HK|Hong|HKG)).*$
+#   hidden: true
+#   icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/Auto.png
+#   interval: 200
+#   lazy: true
+#   max-failed-times: 2
+#   name: '[主] 香港自动'
+#   timeout: 3000
+#   tolerance: 50
+#   type: url-test
+#   url: https://www.gstatic.com/generate_204
+#   use:
+#   - Airport1
+# - empty-fallback: REJECT
+#   filter: ^(?=.*(?i)(台|🇼🇸|🇹🇼|TW|tai|TPE|TSA|KHH)).*$
+#   hidden: true
+#   icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/Auto.png
+#   interval: 200
+#   lazy: true
+#   max-failed-times: 2
+#   name: '[主] 台湾自动'
+#   timeout: 3000
+#   tolerance: 50
+#   type: url-test
+#   url: https://www.gstatic.com/generate_204
+#   use:
+#   - Airport1
+# - empty-fallback: REJECT
+#   filter: ^(?=.*(?i)(坡|🇸🇬|SG|Sing|SIN|XSP)).*$
+#   hidden: true
+#   icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/Auto.png
+#   interval: 200
+#   lazy: true
+#   max-failed-times: 2
+#   name: '[主] 狮城自动'
+#   timeout: 3000
+#   tolerance: 50
+#   type: url-test
+#   url: https://www.gstatic.com/generate_204
+#   use:
+#   - Airport1
+# - empty-fallback: REJECT
+#   filter: ^(?=.*(?i)(日|🇯🇵|JP|Japan|NRT|HND|KIX|CTS|FUK)).*$
+#   hidden: true
+#   icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/Auto.png
+#   interval: 200
+#   lazy: true
+#   max-failed-times: 2
+#   name: '[主] 日本自动'
+#   timeout: 3000
+#   tolerance: 50
+#   type: url-test
+#   url: https://www.gstatic.com/generate_204
+#   use:
+#   - Airport1
+# - empty-fallback: REJECT
+#   filter: ^(?=.*(?i)(韩|🇰🇷|韓|首尔|南朝鲜|KR|KOR|Korea|South)).*$
+#   hidden: true
+#   icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/Auto.png
+#   interval: 200
+#   lazy: true
+#   max-failed-times: 2
+#   name: '[主] 韩国自动'
+#   timeout: 3000
+#   tolerance: 50
+#   type: url-test
+#   url: https://www.gstatic.com/generate_204
+#   use:
+#   - Airport1
+# - empty-fallback: REJECT
+#   filter: ^(?=.*(?i)(美|🇺🇸|US|USA|JFK|SJC|LAX|ORD|ATL|DFW|SFO|MIA|SEA|IAD))(?!.*(Plus|Australia)).*$
+#   hidden: true
+#   icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/Auto.png
+#   interval: 200
+#   lazy: true
+#   max-failed-times: 2
+#   name: '[主] 美国自动'
+#   timeout: 3000
+#   tolerance: 50
+#   type: url-test
+#   url: https://www.gstatic.com/generate_204
+#   use:
+#   - Airport1
+# - empty-fallback: REJECT
+#   filter: ^(?=.*(?i)(奥|比|保|克罗地亚|塞|捷|丹|爱沙|芬|法|德|希|匈|爱尔|意|拉|立|卢|马其它|荷|波|葡|罗|斯洛伐|斯洛文|西|瑞|英|🇧🇪|🇨🇿|🇩🇰|🇫🇮|🇫🇷|🇩🇪|🇮🇪|🇮🇹|🇱🇹|🇱🇺|🇳🇱|🇵🇱|🇸🇪|🇬🇧|CDG|FRA|AMS|MAD|BCN|FCO|MUC|BRU)).*$
+#   hidden: true
+#   icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/Auto.png
+#   interval: 200
+#   lazy: true
+#   max-failed-times: 2
+#   name: '[主] 欧洲自动'
+#   timeout: 3000
+#   tolerance: 50
+#   type: url-test
+#   url: https://www.gstatic.com/generate_204
+#   use:
+#   - Airport1
+# - empty-fallback: REJECT
+#   filter: ^(?!.*(DIRECT|直接连接|美|港|坡|台|新|日|韩|奥|比|保|克罗地亚|塞|捷|丹|爱沙|芬|法|德|希|匈|爱尔|意|拉|立|卢|马其它|荷|波|葡|罗|斯洛伐|斯洛文|西|瑞|英|🇭🇰|🇼🇸|🇹🇼|🇸🇬|🇯🇵|🇰🇷|🇺🇸|🇬🇧|🇦🇹|🇧🇪|🇨🇿|🇩🇰|🇫🇮|🇫🇷|🇩🇪|🇮🇪|🇮🇹|🇱🇹|🇱🇺|🇳🇱|🇵🇱|🇸🇪|HK|TW|SG|JP|KR|US|GB|CDG|FRA|AMS|MAD|BCN|FCO|MUC|BRU|HKG|TPE|TSA|KHH|SIN|XSP|NRT|HND|KIX|CTS|FUK|JFK|LAX|ORD|ATL|DFW|SFO|MIA|SEA|IAD|LHR|LGW))
+#   hidden: true
+#   icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/Auto.png
+#   interval: 200
+#   lazy: true
+#   max-failed-times: 2
+#   name: '[主] 其他自动'
+#   timeout: 3000
+#   tolerance: 50
+#   type: url-test
+#   url: https://www.gstatic.com/generate_204
+#   use:
+#   - Airport1
+# - empty-fallback: REJECT
+#   filter: ^(?=.*(?i)(港|🇭🇰|HK|Hong|HKG)).*$
+#   hidden: true
+#   icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/Auto.png
+#   interval: 200
+#   lazy: true
+#   max-failed-times: 2
+#   name: '[备] 香港自动'
+#   timeout: 3000
+#   tolerance: 50
+#   type: url-test
+#   url: https://www.gstatic.com/generate_204
+#   use:
+#   - Airport2
+# - empty-fallback: REJECT
+#   filter: ^(?=.*(?i)(台|🇼🇸|🇹🇼|TW|tai|TPE|TSA|KHH)).*$
+#   hidden: true
+#   icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/Auto.png
+#   interval: 200
+#   lazy: true
+#   max-failed-times: 2
+#   name: '[备] 台湾自动'
+#   timeout: 3000
+#   tolerance: 50
+#   type: url-test
+#   url: https://www.gstatic.com/generate_204
+#   use:
+#   - Airport2
+# - empty-fallback: REJECT
+#   filter: ^(?=.*(?i)(坡|🇸🇬|SG|Sing|SIN|XSP)).*$
+#   hidden: true
+#   icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/Auto.png
+#   interval: 200
+#   lazy: true
+#   max-failed-times: 2
+#   name: '[备] 狮城自动'
+#   timeout: 3000
+#   tolerance: 50
+#   type: url-test
+#   url: https://www.gstatic.com/generate_204
+#   use:
+#   - Airport2
+# - empty-fallback: REJECT
+#   filter: ^(?=.*(?i)(日|🇯🇵|JP|Japan|NRT|HND|KIX|CTS|FUK)).*$
+#   hidden: true
+#   icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/Auto.png
+#   interval: 200
+#   lazy: true
+#   max-failed-times: 2
+#   name: '[备] 日本自动'
+#   timeout: 3000
+#   tolerance: 50
+#   type: url-test
+#   url: https://www.gstatic.com/generate_204
+#   use:
+#   - Airport2
+# - empty-fallback: REJECT
+#   filter: ^(?=.*(?i)(韩|🇰🇷|韓|首尔|南朝鲜|KR|KOR|Korea|South)).*$
+#   hidden: true
+#   icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/Auto.png
+#   interval: 200
+#   lazy: true
+#   max-failed-times: 2
+#   name: '[备] 韩国自动'
+#   timeout: 3000
+#   tolerance: 50
+#   type: url-test
+#   url: https://www.gstatic.com/generate_204
+#   use:
+#   - Airport2
+# - empty-fallback: REJECT
+#   filter: ^(?=.*(?i)(美|🇺🇸|US|USA|JFK|SJC|LAX|ORD|ATL|DFW|SFO|MIA|SEA|IAD))(?!.*(Plus|Australia)).*$
+#   hidden: true
+#   icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/Auto.png
+#   interval: 200
+#   lazy: true
+#   max-failed-times: 2
+#   name: '[备] 美国自动'
+#   timeout: 3000
+#   tolerance: 50
+#   type: url-test
+#   url: https://www.gstatic.com/generate_204
+#   use:
+#   - Airport2
+# - empty-fallback: REJECT
+#   filter: ^(?=.*(?i)(奥|比|保|克罗地亚|塞|捷|丹|爱沙|芬|法|德|希|匈|爱尔|意|拉|立|卢|马其它|荷|波|葡|罗|斯洛伐|斯洛文|西|瑞|英|🇧🇪|🇨🇿|🇩🇰|🇫🇮|🇫🇷|🇩🇪|🇮🇪|🇮🇹|🇱🇹|🇱🇺|🇳🇱|🇵🇱|🇸🇪|🇬🇧|CDG|FRA|AMS|MAD|BCN|FCO|MUC|BRU)).*$
+#   hidden: true
+#   icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/Auto.png
+#   interval: 200
+#   lazy: true
+#   max-failed-times: 2
+#   name: '[备] 欧洲自动'
+#   timeout: 3000
+#   tolerance: 50
+#   type: url-test
+#   url: https://www.gstatic.com/generate_204
+#   use:
+#   - Airport2
+# - empty-fallback: REJECT
+#   filter: ^(?!.*(DIRECT|直接连接|美|港|坡|台|新|日|韩|奥|比|保|克罗地亚|塞|捷|丹|爱沙|芬|法|德|希|匈|爱尔|意|拉|立|卢|马其它|荷|波|葡|罗|斯洛伐|斯洛文|西|瑞|英|🇭🇰|🇼🇸|🇹🇼|🇸🇬|🇯🇵|🇰🇷|🇺🇸|🇬🇧|🇦🇹|🇧🇪|🇨🇿|🇩🇰|🇫🇮|🇫🇷|🇩🇪|🇮🇪|🇮🇹|🇱🇹|🇱🇺|🇳🇱|🇵🇱|🇸🇪|HK|TW|SG|JP|KR|US|GB|CDG|FRA|AMS|MAD|BCN|FCO|MUC|BRU|HKG|TPE|TSA|KHH|SIN|XSP|NRT|HND|KIX|CTS|FUK|JFK|LAX|ORD|ATL|DFW|SFO|MIA|SEA|IAD|LHR|LGW))
+#   hidden: true
+#   icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/Auto.png
+#   interval: 200
+#   lazy: true
+#   max-failed-times: 2
+#   name: '[备] 其他自动'
+#   timeout: 3000
+#   tolerance: 50
+#   type: url-test
+#   url: https://www.gstatic.com/generate_204
+#   use:
+#   - Airport2
+# - empty-fallback: REJECT
+#   hidden: true
+#   icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/Back_1.png
+#   interval: 200
+#   lazy: true
+#   max-failed-times: 2
+#   name: 故转手动
+#   proxies:
+#   - 全球手动¹
+#   - 全球手动²
+#   - 全球手动³
+#   - 狮城策略
+#   - 美国策略
+#   - 香港策略
+#   - 日本策略
+#   - 台湾策略
+#   - 韩国策略
+#   - 欧洲策略
+#   - 其他策略
+#   - 全球自动
+#   timeout: 3000
+#   type: fallback
+#   url: https://www.gstatic.com/generate_204
+# - empty-fallback: REJECT
+#   hidden: true
+#   icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/Singapore_2.png
+#   interval: 200
+#   lazy: true
+#   max-failed-times: 2
+#   name: 故转狮城
+#   proxies:
+#   - 狮城策略
+#   - 全球手动¹
+#   - 全球手动²
+#   - 全球手动³
+#   - 全球自动
+#   timeout: 3000
+#   type: fallback
+#   url: https://www.gstatic.com/generate_204
+# - empty-fallback: REJECT
+#   hidden: true
+#   icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/United_States_2.png
+#   interval: 200
+#   lazy: true
+#   max-failed-times: 2
+#   name: 故转美国
+#   proxies:
+#   - 美国策略
+#   - 全球手动¹
+#   - 全球手动²
+#   - 全球手动³
+#   - 全球自动
+#   timeout: 3000
+#   type: fallback
+#   url: https://www.gstatic.com/generate_204
+# - empty-fallback: REJECT
+#   hidden: true
+#   icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/Hong_Kong_2.png
+#   interval: 200
+#   lazy: true
+#   max-failed-times: 2
+#   name: 故转香港
+#   proxies:
+#   - 香港策略
+#   - 全球手动¹
+#   - 全球手动²
+#   - 全球手动³
+#   - 全球自动
+#   timeout: 3000
+#   type: fallback
+#   url: https://www.gstatic.com/generate_204
+# - empty-fallback: REJECT
+#   hidden: true
+#   icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/Japan_2.png
+#   interval: 200
+#   lazy: true
+#   max-failed-times: 2
+#   name: 故转日本
+#   proxies:
+#   - 日本策略
+#   - 全球手动¹
+#   - 全球手动²
+#   - 全球手动³
+#   - 全球自动
+#   timeout: 3000
+#   type: fallback
+#   url: https://www.gstatic.com/generate_204
+# - empty-fallback: REJECT
+#   hidden: true
+#   icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/Taiwan_2.png
+#   interval: 200
+#   lazy: true
+#   max-failed-times: 2
+#   name: 故转台湾
+#   proxies:
+#   - 台湾策略
+#   - 全球手动¹
+#   - 全球手动²
+#   - 全球手动³
+#   - 全球自动
+#   timeout: 3000
+#   type: fallback
+#   url: https://www.gstatic.com/generate_204
+# - empty-fallback: REJECT
+#   hidden: true
+#   icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/Korea_2.png
+#   interval: 200
+#   lazy: true
+#   max-failed-times: 2
+#   name: 故转韩国
+#   proxies:
+#   - 韩国策略
+#   - 全球手动¹
+#   - 全球手动²
+#   - 全球手动³
+#   - 全球自动
+#   timeout: 3000
+#   type: fallback
+#   url: https://www.gstatic.com/generate_204
+# - empty-fallback: REJECT
+#   hidden: true
+#   icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/European_Union_2.png
+#   interval: 200
+#   lazy: true
+#   max-failed-times: 2
+#   name: 故转欧洲
+#   proxies:
+#   - 欧洲策略
+#   - 全球手动¹
+#   - 全球手动²
+#   - 全球手动³
+#   - 全球自动
+#   timeout: 3000
+#   type: fallback
+#   url: https://www.gstatic.com/generate_204
+# - empty-fallback: REJECT
+#   hidden: true
+#   icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/Other_4.png
+#   interval: 200
+#   lazy: true
+#   max-failed-times: 2
+#   name: 故转其他
+#   proxies:
+#   - 其他策略
+#   - 全球手动¹
+#   - 全球手动²
+#   - 全球手动³
+#   - 全球自动
+#   timeout: 3000
+#   type: fallback
+#   url: https://www.gstatic.com/generate_204
+# - filter: ^(?!.*(DIRECT|直接连接|群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Channel|Author))
+#   icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/Select.png
+#   include-all: true
+#   name: 全球手动¹
+#   proxies: &id003
+#   - '[全] 狮城自动'
+#   - '[全] 狮城轮询'
+#   - '[全] 狮城散列'
+#   - '[主] 狮城自动'
+#   - '[主] 狮城轮询'
+#   - '[主] 狮城散列'
+#   - '[备] 狮城自动'
+#   - '[备] 狮城轮询'
+#   - '[备] 狮城散列'
+#   - '[全] 香港自动'
+#   - '[全] 香港轮询'
+#   - '[全] 香港散列'
+#   - '[主] 香港自动'
+#   - '[主] 香港轮询'
+#   - '[主] 香港散列'
+#   - '[备] 香港自动'
+#   - '[备] 香港轮询'
+#   - '[备] 香港散列'
+#   - '[全] 日本自动'
+#   - '[全] 日本轮询'
+#   - '[全] 日本散列'
+#   - '[主] 日本自动'
+#   - '[主] 日本轮询'
+#   - '[主] 日本散列'
+#   - '[备] 日本自动'
+#   - '[备] 日本轮询'
+#   - '[备] 日本散列'
+#   - '[全] 美国自动'
+#   - '[全] 美国轮询'
+#   - '[全] 美国散列'
+#   - '[主] 美国自动'
+#   - '[主] 美国轮询'
+#   - '[主] 美国散列'
+#   - '[备] 美国自动'
+#   - '[备] 美国轮询'
+#   - '[备] 美国散列'
+#   - '[全] 台湾自动'
+#   - '[全] 台湾轮询'
+#   - '[全] 台湾散列'
+#   - '[主] 台湾自动'
+#   - '[主] 台湾轮询'
+#   - '[主] 台湾散列'
+#   - '[备] 台湾自动'
+#   - '[备] 台湾轮询'
+#   - '[备] 台湾散列'
+#   - '[全] 欧洲自动'
+#   - '[全] 欧洲轮询'
+#   - '[全] 欧洲散列'
+#   - '[主] 欧洲自动'
+#   - '[主] 欧洲轮询'
+#   - '[主] 欧洲散列'
+#   - '[备] 欧洲自动'
+#   - '[备] 欧洲轮询'
+#   - '[备] 欧洲散列'
+#   - '[全] 韩国自动'
+#   - '[全] 韩国轮询'
+#   - '[全] 韩国散列'
+#   - '[主] 韩国自动'
+#   - '[主] 韩国轮询'
+#   - '[主] 韩国散列'
+#   - '[备] 韩国自动'
+#   - '[备] 韩国轮询'
+#   - '[备] 韩国散列'
+#   - '[全] 其他自动'
+#   - '[全] 其他轮询'
+#   - '[全] 其他散列'
+#   - '[主] 其他自动'
+#   - '[主] 其他轮询'
+#   - '[主] 其他散列'
+#   - '[备] 其他自动'
+#   - '[备] 其他轮询'
+#   - '[备] 其他散列'
+#   type: select
+# - filter: ^(?!.*(DIRECT|直接连接|群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Channel|Author))
+#   icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/Find_My.png
+#   include-all: true
+#   name: 全球手动²
+#   proxies: *id003
+#   type: select
+# - filter: ^(?!.*(DIRECT|直接连接|群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Channel|Author))
+#   icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/JOOX.png
+#   include-all: true
+#   name: 全球手动³
+#   proxies: *id003
+#   type: select
+# - empty-fallback: REJECT
+#   filter: ^(?!.*(DIRECT|直接连接|群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Channel|Author))
+#   hidden: true
+#   icon: https://cdn.jsdelivr.net/gh/gogyt/Qure@master/IconSet/Color/World_Map.png
+#   include-all: true
+#   interval: 200
+#   lazy: true
+#   max-failed-times: 2
+#   name: 全球自动
+#   timeout: 3000
+#   tolerance: 50
+#   type: url-test
+#   url: https://www.gstatic.com/generate_204
+
+# ==========================================================
+# rule-providers（从源文件直接提取）
+# ----------------------------------------------------------
+# 原始规则集配置，默认注释不启用。
+# 如需追加新的 rule-provider，参考上方示例一使用 +rule-providers: 操作符。
+# ==========================================================
+#
+# rule-providers:
+#   Ads:
+#     behavior: domain
+#     format: mrs
+#     interval: 86400
+#     type: http
+#     url: https://cdn.jsdelivr.net/gh/gogyt/Mihomo@main/rule/Ads.mrs
+#   Direct_Domain:
+#     behavior: domain
+#     format: mrs
+#     interval: 86400
+#     type: http
+#     url: https://cdn.jsdelivr.net/gh/gogyt/Mihomo@main/rule/Direct_Domain.mrs
+#   Direct_IP:
+#     behavior: ipcidr
+#     format: mrs
+#     interval: 86400
+#     type: http
+#     url: https://cdn.jsdelivr.net/gh/gogyt/Mihomo@main/rule/Direct_IP.mrs
+#   Speedtest:
+#     behavior: domain
+#     format: mrs
+#     interval: 86400
+#     type: http
+#     url: https://cdn.jsdelivr.net/gh/gogyt/Mihomo@main/geo/geosite/speedtest.mrs
+#   cn_IP:
+#     behavior: ipcidr
+#     format: mrs
+#     interval: 86400
+#     type: http
+#     url: https://cdn.jsdelivr.net/gh/gogyt/Mihomo@main/geo/geoip/cn.mrs
+#   fakeip-filter:
+#     behavior: domain
+#     format: mrs
+#     interval: 86400
+#     type: http
+#     url: https://cdn.jsdelivr.net/gh/DustinWin/ruleset_geodata@mihomo-ruleset/fakeip-filter.mrs
+
+# ==========================================================
+# rules（从源文件直接提取）
+# ----------------------------------------------------------
+# 原始规则列表，默认注释不启用。
+# 常用操作：
+#   +rules: [...]   在规则列表开头插入（优先匹配）
+#   rules+: [...]   在规则列表末尾追加
+#   rules!: [...]   强制替换整个规则列表（丢弃原有规则）
+# 参考上方示例，通常不需要取消注释整个 rules，而是用 +rules/rules+ 追加即可。
+# ==========================================================
+#
+# rules:
+# - RULE-SET,Ads,REJECT
+# - GEOSITE,private,直接连接
+# - GEOIP,private,直接连接,no-resolve
+# - RULE-SET,Direct_Domain,直接连接
+# - RULE-SET,Direct_IP,直接连接,no-resolve
+# - GEOSITE,category-game-platforms-download,直接连接
+# - GEOSITE,category-public-tracker,直接连接
+# - GEOSITE,category-pt,直接连接
+# - GEOSITE,category-games@cn,直接连接
+# - GEOSITE,category-games-cn,直接连接
+# - GEOSITE,google-cn,直接连接
+# - GEOSITE,apple@cn,直接连接
+# - GEOSITE,bing@cn,直接连接
+# - GEOSITE,microsoft@cn,直接连接
+# - GEOSITE,docker,Docker
+# - GEOSITE,onedrive,OneDrive
+# - GEOSITE,bing,Bing(Copilot)
+# - GEOSITE,github,Github
+# - GEOSITE,apple-tvplus,Apple TV+
+# - GEOSITE,apple,苹果服务
+# - RULE-SET,Speedtest,网络测试
+# - GEOSITE,category-speedtest,网络测试
+# - GEOSITE,test-ipv6,网络测试
+# - GEOSITE,google-gemini,Gemini
+# - GEOSITE,anthropic,Claude
+# - GEOSITE,openai,ChatGPT
+# - GEOSITE,x,Grok
+# - GEOSITE,category-ai-!cn,AI服务
+# - GEOSITE,wikimedia,维基百科
+# - GEOSITE,youtube,油管视频
+# - GEOSITE,tiktok,TikTok
+# - GEOSITE,netflix,奈飞视频
+# - GEOSITE,disney,迪士尼+
+# - GEOSITE,hbo,HBO
+# - GEOSITE,primevideo,Prime Video
+# - GEOSITE,category-emby,Emby
+# - GEOSITE,spotify,Spotify
+# - GEOSITE,bahamut,Bahamut
+# - GEOSITE,googlefcm,谷歌FCM
+# - GEOSITE,google,谷歌服务
+# - GEOSITE,steam,Steam
+# - GEOSITE,category-games,游戏平台
+# - GEOSITE,category-communication,即时通讯
+# - GEOSITE,category-social-media-!cn,社交媒体
+# - GEOSITE,category-entertainment,国外娱乐
+# - GEOSITE,category-ecommerce,国外电商
+# - GEOSITE,category-cryptocurrency,加密货币
+# - GEOSITE,gfw,默认代理
+# - GEOSITE,microsoft,微软服务
+# - GEOIP,telegram,即时通讯,no-resolve
+# - GEOIP,twitter,社交媒体,no-resolve
+# - GEOIP,facebook,社交媒体,no-resolve
+# - GEOIP,google,谷歌服务,no-resolve
+# - GEOIP,netflix,奈飞视频,no-resolve
+# - GEOSITE,geolocation-!cn,默认直连
+# - GEOIP,cloudflare,默认直连,no-resolve
+# - GEOIP,cloudfront,默认直连,no-resolve
+# - GEOSITE,cn,直接连接
+# - GEOIP,cn,直接连接,no-resolve
+# - DST-PORT,1-79/81-442/444-65535,非标端口
+# - MATCH,漏网之鱼
+
+# ==========================================================
+# dns（从源文件直接提取）
+# ----------------------------------------------------------
+# 原始 DNS 配置，默认注释不启用。
+# 如只需修改部分字段，直接写需要修改的键值即可（默认合并，不影响其他字段）。
+# 如需完整替换 DNS 配置，使用 dns!: 操作符。
+# ==========================================================
+#
+# dns:
+#   cache-algorithm: arc
+#   enable: true
+#   enhanced-mode: fake-ip
+#   fake-ip-filter:
+#   - +.lan
+#   - +.local
+#   - +.home
+#   - +.internal
+#   - 'geosite: cn'
+#   - 'geosite: geolocation-cn'
+#   - rule-set:fakeip-filter
+#   - +.jsdelivr.net
+#   - +.jsdelivr.com
+#   - +.jsdmirror.com
+#   - +.jsdmirror.cn
+#   fake-ip-filter-mode: blacklist
+#   fake-ip-range: 198.18.0.1/16
+#   fake-ip-range6: fdfe:dcba:9876::1/64
+#   ipv6: true
+#   nameserver:
+#   - 114.114.114.114
+#   - 223.5.5.5
+#   - 119.29.29.29
+#   - 180.76.76.76
+#   respect-rules: false
+#   use-hosts: true
+#   use-system-hosts: true

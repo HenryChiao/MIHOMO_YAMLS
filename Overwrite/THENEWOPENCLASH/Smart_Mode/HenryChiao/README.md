@@ -4,10 +4,10 @@
 
 | 文件名 | proxy-providers | Raw 链接 |
 | :--- | :--- | :--- |
-| **MihomoSmartAIO.yaml** | 优质服务商、备用服务商 | [下载/查看](https://raw.githubusercontent.com/HenryChiao/MIHOMO_YAMLS/main/Overwrite/THENEWOPENCLASH/Smart_Mode/HenryChiao/MihomoSmartAIO.yaml) |
-| **MihomoSmartProMax.yaml** | 优质服务商、备用服务商 | [下载/查看](https://raw.githubusercontent.com/HenryChiao/MIHOMO_YAMLS/main/Overwrite/THENEWOPENCLASH/Smart_Mode/HenryChiao/MihomoSmartProMax.yaml) |
-| **MihomoSmartProPlus.yaml** | 优质服务商、备用服务商 | [下载/查看](https://raw.githubusercontent.com/HenryChiao/MIHOMO_YAMLS/main/Overwrite/THENEWOPENCLASH/Smart_Mode/HenryChiao/MihomoSmartProPlus.yaml) |
-| **THESmart.yaml** | 优质服务商、备用服务商 | [下载/查看](https://raw.githubusercontent.com/HenryChiao/MIHOMO_YAMLS/main/Overwrite/THENEWOPENCLASH/Smart_Mode/HenryChiao/THESmart.yaml) |
+| **MihomoSmartAIO.yaml** | 优质服务商、备用服务商 | [下载/查看](https://raw.githubusercontent.com/gogyt/MIHOMO_YAMLS/main/Overwrite/THENEWOPENCLASH/Smart_Mode/HenryChiao/MihomoSmartAIO.yaml) |
+| **MihomoSmartProMax.yaml** | 优质服务商、备用服务商 | [下载/查看](https://raw.githubusercontent.com/gogyt/MIHOMO_YAMLS/main/Overwrite/THENEWOPENCLASH/Smart_Mode/HenryChiao/MihomoSmartProMax.yaml) |
+| **MihomoSmartProPlus.yaml** | 优质服务商、备用服务商 | [下载/查看](https://raw.githubusercontent.com/gogyt/MIHOMO_YAMLS/main/Overwrite/THENEWOPENCLASH/Smart_Mode/HenryChiao/MihomoSmartProPlus.yaml) |
+| **THESmart.yaml** | 优质服务商、备用服务商 | [下载/查看](https://raw.githubusercontent.com/gogyt/MIHOMO_YAMLS/main/Overwrite/THENEWOPENCLASH/Smart_Mode/HenryChiao/THESmart.yaml) |
 
 ---
 [🔙 返回总览](../README.md)

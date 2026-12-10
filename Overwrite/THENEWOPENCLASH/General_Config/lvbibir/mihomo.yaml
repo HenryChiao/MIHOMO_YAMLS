@@ -1,6 +1,6 @@
 # OpenClash 覆写模块 - mihomo.yaml
-# 生成日期：2026-07-21
-# 源文件：https://raw.githubusercontent.com/HenryChiao/MIHOMO_YAMLS/main/THEYAMLS/General_Config/lvbibir/mihomo.yaml
+# 生成日期：2026-12-10
+# 源文件：https://raw.githubusercontent.com/gogyt/MIHOMO_YAMLS/main/THEYAMLS/General_Config/lvbibir/mihomo.yaml
 # 格式：新版 OpenClash [YAML] 块覆写
 #
 # 本文件仅包含 [YAML] 块覆写内容，不含任何 [General] 插件设置。
@@ -83,7 +83,7 @@
 # ==========================================================
 #
 # proxy-providers:
-#   150G_Mouth:
+#   xsus:
 #     health-check:
 #       enable: true
 #       interval: 300
@@ -104,8 +104,8 @@
 #
 # proxy-groups:
 # - disable-udp: false
-#   filter: ^(?!.*?(?i)(GB\s*[\|丨]\s*GB|GB|Traffic|Reset|Days|Left|Expire|Date|Direct|直连|套餐|流量|重置|剩余|到期|时间|频道)).*$
-#   hidden: true
+#   exclude-filter: (?i)(GB\s*[\|丨]\s*GB|Traffic|Reset|Days|Left|Expire|Date|Direct|回国|过期|官网|网址|订阅|机场|客服|校园|本土|免费|下载专用|直连|内网代理|套餐|流量|重置|剩余|到期|时间|频道|英国|阿根廷|俄罗斯|土耳其|韩国|印度|德国|加拿大|澳大利亚|马来西亚|泰国|越南|菲律宾|柬埔寨|印尼|意大利|瑞士|冰岛|挪威|巴西|墨西哥|尼日利亚|澳门|法国|乌克兰|Korea|Canada|France|Germany|Philippines|Netherlands|Turkey|Vietnam|Malaysia|Thailand|Britain)
+#   hidden: false
 #   include-all: true
 #   interval: 300
 #   lazy: true
@@ -116,14 +116,13 @@
 #   type: url-test
 #   url: https://www.gstatic.com/generate_204
 # - disable-udp: false
-#   filter: ^(?!.*?(?i)(GB\s*[\|丨]\s*GB|GB|Traffic|Reset|Days|Left|Expire|Date|Direct|直连|套餐|流量|重置|剩余|到期|时间|频道)).*$
 #   hidden: false
 #   include-all: true
 #   name: 🌐 全部节点
 #   type: select
 #   url: https://www.gstatic.com/generate_204
 # - name: 🚀 默认代理
-#   proxies: &id002
+#   proxies: &id001
 #   - ♻️ 自动选择
 #   - 🌐 全部节点
 #   - 直连
@@ -132,27 +131,12 @@
 #   - ♻️ 狮城自动
 #   - ♻️ 台湾自动
 #   - ♻️ 香港自动
-#   - 🔯 美国故转
-#   - 🔯 日本故转
-#   - 🔯 狮城故转
-#   - 🔯 台湾故转
-#   - 🔯 香港故转
-#   - 🇺🇸 美国节点
-#   - 🇯🇵 日本节点
-#   - 🇸🇬 狮城节点
-#   - 🇹🇼 台湾节点
-#   - 🇭🇰 香港节点
 #   type: select
 # - name: 🤖 AIGC
-#   proxies: &id003
-#   - 🔯 美国故转
-#   - 🔯 日本故转
-#   - 🔯 狮城故转
-#   - 🔯 台湾故转
-#   - 🔯 香港故转
+#   proxies: *id001
 #   type: select
 # - name: 🎮 Steam
-#   proxies: &id001
+#   proxies: &id002
 #   - 直连
 #   - ♻️ 自动选择
 #   - 🌐 全部节点
@@ -161,137 +145,38 @@
 #   - ♻️ 狮城自动
 #   - ♻️ 台湾自动
 #   - ♻️ 香港自动
-#   - 🔯 美国故转
-#   - 🔯 日本故转
-#   - 🔯 狮城故转
-#   - 🔯 台湾故转
-#   - 🔯 香港故转
-#   - 🇺🇸 美国节点
-#   - 🇯🇵 日本节点
-#   - 🇸🇬 狮城节点
-#   - 🇹🇼 台湾节点
-#   - 🇭🇰 香港节点
 #   type: select
 # - name: 🐬 OneDrive
-#   proxies: *id001
+#   proxies: *id002
 #   type: select
 # - name: Ⓜ️ Microsoft
-#   proxies: *id001
+#   proxies: *id002
 #   type: select
 # - name: 👨🏿‍💻 GitHub
-#   proxies: *id002
+#   proxies: *id001
 #   type: select
 # - name: ✖️ X
-#   proxies: *id002
+#   proxies: *id001
 #   type: select
 # - name: 🎧 Sony
-#   proxies: *id002
+#   proxies: *id001
 #   type: select
 # - name: ✈️ Telegram
-#   proxies: *id002
+#   proxies: *id001
 #   type: select
 # - name: 🍀 Google
-#   proxies: *id003
+#   proxies: *id001
 #   type: select
 # - name: 📹 YouTube
-#   proxies: *id002
+#   proxies: *id001
 #   type: select
 # - name: 🐟 漏网之鱼
-#   proxies: *id002
+#   proxies: *id001
 #   type: select
 # - disable-udp: false
-#   filter: ^(?=.*?(?i)(United States|America|\bUS\b|硅谷|家宽|洛杉矶|西雅图|纽约|芝加哥|拉斯维加斯|美帝|美国)).*(?<!(?i)(回国|过期|剩余|官网|网址|节点|订阅|机场|客服|校园|本土)).*$
+#   exclude-filter: (?i)(GB\s*[\|丨]\s*GB|Traffic|Reset|Days|Left|Expire|Date|Direct|回国|过期|官网|网址|订阅|机场|客服|校园|本土|免费|下载专用|直连|内网代理|套餐|流量|重置|剩余|到期|时间|频道|英国|阿根廷|俄罗斯|土耳其|韩国|印度|德国|加拿大|澳大利亚|马来西亚|泰国|越南|菲律宾|柬埔寨|印尼|意大利|瑞士|冰岛|挪威|巴西|墨西哥|尼日利亚|澳门|法国|乌克兰|Korea|Canada|France|Germany|Philippines|Netherlands|Turkey|Vietnam|Malaysia|Thailand|Britain)
+#   filter: (?i)(United States|America|\bUS\b|硅谷|家宽|洛杉矶|西雅图|纽约|芝加哥|拉斯维加斯|美帝|美国)
 #   hidden: false
-#   include-all: true
-#   name: 🇺🇸 美国节点
-#   type: select
-#   url: https://www.gstatic.com/generate_204
-# - disable-udp: false
-#   filter: ^(?=.*?(?i)(Japan|\bJP\b|东京|大阪|埼玉|川日|泉日|日区|日本)).*(?<!(?i)(回国|过期|剩余|官网|网址|节点|订阅|机场|客服|校园|本土)).*$
-#   hidden: false
-#   include-all: true
-#   name: 🇯🇵 日本节点
-#   type: select
-#   url: https://www.gstatic.com/generate_204
-# - disable-udp: false
-#   filter: ^(?=.*?(?i)(Singapore|\bSG\b|新加坡|狮城|狮)).*(?<!(?i)(回国|过期|剩余|官网|网址|节点|订阅|机场|客服|校园|本土)).*$
-#   hidden: false
-#   include-all: true
-#   name: 🇸🇬 狮城节点
-#   type: select
-#   url: https://www.gstatic.com/generate_204
-# - disable-udp: false
-#   filter: ^(?=.*?(?i)(Taiwan|\bTW\b|\bTai(?:wan)?\b|台湾|台北|台中|台南|高雄|新竹)).*(?<!(?i)(回国|过期|剩余|官网|网址|节点|订阅|机场|客服|校园|本土)).*$
-#   hidden: false
-#   include-all: true
-#   name: 🇹🇼 台湾节点
-#   type: select
-#   url: https://www.gstatic.com/generate_204
-# - disable-udp: false
-#   filter: ^(?=.*?(?i)(\bHK\b|Hong.?Kong|香港|深港|广港|港区)).*(?<!(?i)(回国|过期|剩余|官网|网址|节点|订阅|机场|客服|校园|本土)).*$
-#   hidden: false
-#   include-all: true
-#   name: 🇭🇰 香港节点
-#   type: select
-#   url: https://www.gstatic.com/generate_204
-# - disable-udp: false
-#   filter: ^(?=.*?(?i)(United States|America|\bUS\b|硅谷|家宽|洛杉矶|西雅图|纽约|芝加哥|拉斯维加斯|美帝|美国)).*(?<!(?i)(回国|过期|剩余|官网|网址|节点|订阅|机场|客服|校园|本土)).*$
-#   hidden: true
-#   include-all: true
-#   interval: 300
-#   lazy: true
-#   max-failed-times: 3
-#   name: 🔯 美国故转
-#   timeout: 2000
-#   type: fallback
-#   url: https://www.gstatic.com/generate_204
-# - disable-udp: false
-#   filter: ^(?=.*?(?i)(Japan|\bJP\b|东京|大阪|埼玉|川日|泉日|日区|日本)).*(?<!(?i)(回国|过期|剩余|官网|网址|节点|订阅|机场|客服|校园|本土)).*$
-#   hidden: true
-#   include-all: true
-#   interval: 300
-#   lazy: true
-#   max-failed-times: 3
-#   name: 🔯 日本故转
-#   timeout: 2000
-#   type: fallback
-#   url: https://www.gstatic.com/generate_204
-# - disable-udp: false
-#   filter: ^(?=.*?(?i)(Singapore|\bSG\b|新加坡|狮城|狮)).*(?<!(?i)(回国|过期|剩余|官网|网址|节点|订阅|机场|客服|校园|本土)).*$
-#   hidden: true
-#   include-all: true
-#   interval: 300
-#   lazy: true
-#   max-failed-times: 3
-#   name: 🔯 狮城故转
-#   timeout: 2000
-#   type: fallback
-#   url: https://www.gstatic.com/generate_204
-# - disable-udp: false
-#   filter: ^(?=.*?(?i)(Taiwan|\bTW\b|\bTai(?:wan)?\b|台湾|台北|台中|台南|高雄|新竹)).*(?<!(?i)(回国|过期|剩余|官网|网址|节点|订阅|机场|客服|校园|本土)).*$
-#   hidden: true
-#   include-all: true
-#   interval: 300
-#   lazy: true
-#   max-failed-times: 3
-#   name: 🔯 台湾故转
-#   timeout: 2000
-#   type: fallback
-#   url: https://www.gstatic.com/generate_204
-# - disable-udp: false
-#   filter: ^(?=.*?(?i)(\bHK\b|Hong.?Kong|香港|深港|广港|港区)).*(?<!(?i)(回国|过期|剩余|官网|网址|节点|订阅|机场|客服|校园|本土)).*$
-#   hidden: true
-#   include-all: true
-#   interval: 300
-#   lazy: true
-#   max-failed-times: 3
-#   name: 🔯 香港故转
-#   timeout: 2000
-#   type: fallback
-#   url: https://www.gstatic.com/generate_204
-# - disable-udp: false
-#   filter: ^(?=.*?(?i)(United States|America|\bUS\b|硅谷|家宽|洛杉矶|西雅图|纽约|芝加哥|拉斯维加斯|美帝|美国)).*(?<!(?i)(回国|过期|剩余|官网|网址|节点|订阅|机场|客服|校园|本土)).*$
-#   hidden: true
 #   include-all: true
 #   interval: 300
 #   lazy: true
@@ -302,8 +187,9 @@
 #   type: url-test
 #   url: https://www.gstatic.com/generate_204
 # - disable-udp: false
-#   filter: ^(?=.*?(?i)(Japan|\bJP\b|东京|大阪|埼玉|川日|泉日|日区|日本)).*(?<!(?i)(回国|过期|剩余|官网|网址|节点|订阅|机场|客服|校园|本土)).*$
-#   hidden: true
+#   exclude-filter: (?i)(GB\s*[\|丨]\s*GB|Traffic|Reset|Days|Left|Expire|Date|Direct|回国|过期|官网|网址|订阅|机场|客服|校园|本土|免费|下载专用|直连|内网代理|套餐|流量|重置|剩余|到期|时间|频道|英国|阿根廷|俄罗斯|土耳其|韩国|印度|德国|加拿大|澳大利亚|马来西亚|泰国|越南|菲律宾|柬埔寨|印尼|意大利|瑞士|冰岛|挪威|巴西|墨西哥|尼日利亚|澳门|法国|乌克兰|Korea|Canada|France|Germany|Philippines|Netherlands|Turkey|Vietnam|Malaysia|Thailand|Britain)
+#   filter: (?i)(Japan|\bJP\b|东京|大阪|埼玉|川日|泉日|日区|日本)
+#   hidden: false
 #   include-all: true
 #   interval: 300
 #   lazy: true
@@ -314,8 +200,9 @@
 #   type: url-test
 #   url: https://www.gstatic.com/generate_204
 # - disable-udp: false
-#   filter: ^(?=.*?(?i)(Singapore|\bSG\b|新加坡|狮城|狮)).*(?<!(?i)(回国|过期|剩余|官网|网址|节点|订阅|机场|客服|校园|本土)).*$
-#   hidden: true
+#   exclude-filter: (?i)(GB\s*[\|丨]\s*GB|Traffic|Reset|Days|Left|Expire|Date|Direct|回国|过期|官网|网址|订阅|机场|客服|校园|本土|免费|下载专用|直连|内网代理|套餐|流量|重置|剩余|到期|时间|频道|英国|阿根廷|俄罗斯|土耳其|韩国|印度|德国|加拿大|澳大利亚|马来西亚|泰国|越南|菲律宾|柬埔寨|印尼|意大利|瑞士|冰岛|挪威|巴西|墨西哥|尼日利亚|澳门|法国|乌克兰|Korea|Canada|France|Germany|Philippines|Netherlands|Turkey|Vietnam|Malaysia|Thailand|Britain)
+#   filter: (?i)(Singapore|\bSG\b|新加坡|狮城|狮)
+#   hidden: false
 #   include-all: true
 #   interval: 300
 #   lazy: true
@@ -326,8 +213,9 @@
 #   type: url-test
 #   url: https://www.gstatic.com/generate_204
 # - disable-udp: false
-#   filter: ^(?=.*?(?i)(Taiwan|\bTW\b|\bTai(?:wan)?\b|台湾|台北|台中|台南|高雄|新竹)).*(?<!(?i)(回国|过期|剩余|官网|网址|节点|订阅|机场|客服|校园|本土)).*$
-#   hidden: true
+#   exclude-filter: (?i)(GB\s*[\|丨]\s*GB|Traffic|Reset|Days|Left|Expire|Date|Direct|回国|过期|官网|网址|订阅|机场|客服|校园|本土|免费|下载专用|直连|内网代理|套餐|流量|重置|剩余|到期|时间|频道|英国|阿根廷|俄罗斯|土耳其|韩国|印度|德国|加拿大|澳大利亚|马来西亚|泰国|越南|菲律宾|柬埔寨|印尼|意大利|瑞士|冰岛|挪威|巴西|墨西哥|尼日利亚|澳门|法国|乌克兰|Korea|Canada|France|Germany|Philippines|Netherlands|Turkey|Vietnam|Malaysia|Thailand|Britain)
+#   filter: (?i)(Taiwan|\bTW\b|\bTai(?:wan)?\b|台湾|台北|台中|台南|高雄|新竹)
+#   hidden: false
 #   include-all: true
 #   interval: 300
 #   lazy: true
@@ -338,8 +226,9 @@
 #   type: url-test
 #   url: https://www.gstatic.com/generate_204
 # - disable-udp: false
-#   filter: ^(?=.*?(?i)(\bHK\b|Hong.?Kong|香港|深港|广港|港区)).*(?<!(?i)(回国|过期|剩余|官网|网址|节点|订阅|机场|客服|校园|本土)).*$
-#   hidden: true
+#   exclude-filter: (?i)(GB\s*[\|丨]\s*GB|Traffic|Reset|Days|Left|Expire|Date|Direct|回国|过期|官网|网址|订阅|机场|客服|校园|本土|免费|下载专用|直连|内网代理|套餐|流量|重置|剩余|到期|时间|频道|英国|阿根廷|俄罗斯|土耳其|韩国|印度|德国|加拿大|澳大利亚|马来西亚|泰国|越南|菲律宾|柬埔寨|印尼|意大利|瑞士|冰岛|挪威|巴西|墨西哥|尼日利亚|澳门|法国|乌克兰|Korea|Canada|France|Germany|Philippines|Netherlands|Turkey|Vietnam|Malaysia|Thailand|Britain)
+#   filter: (?i)(\bHK\b|Hong.?Kong|香港|深港|广港|港区)
+#   hidden: false
 #   include-all: true
 #   interval: 300
 #   lazy: true
@@ -576,8 +465,9 @@
 #   - rule-set:fakeipfilter
 #   fake-ip-filter-mode: blacklist
 #   fake-ip-range: 198.18.0.1/16
-#   ipv6: false
-#   listen: 0.0.0.0:1053
+#   fake-ip-range6: fd00::/8
+#   ipv6: true
+#   listen: :1053
 #   nameserver:
 #   - https://223.5.5.5/dns-query
 #   - https://doh.pub/dns-query

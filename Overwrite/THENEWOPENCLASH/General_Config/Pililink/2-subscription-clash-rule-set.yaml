@@ -1,6 +1,6 @@
 # OpenClash 覆写模块 - 2-subscription-clash-rule-set.yaml
-# 生成日期：2026-07-21
-# 源文件：https://raw.githubusercontent.com/HenryChiao/MIHOMO_YAMLS/main/THEYAMLS/General_Config/Pililink/2-subscription-clash-rule-set.yaml
+# 生成日期：2026-12-10
+# 源文件：https://raw.githubusercontent.com/gogyt/MIHOMO_YAMLS/main/THEYAMLS/General_Config/Pililink/2-subscription-clash-rule-set.yaml
 # 格式：新版 OpenClash [YAML] 块覆写
 #
 # 本文件仅包含 [YAML] 块覆写内容，不含任何 [General] 插件设置。
@@ -83,12 +83,27 @@
 # ==========================================================
 #
 # proxy-providers:
+#   AI出口:
+#     health-check:
+#       enable: true
+#       interval: 600
+#       lazy: true
+#       timeout: 5000
+#       url: https://www.gstatic.com/generate_204
+#     interval: 3600
+#     override:
+#       dialer-proxy: 🔗 AI前置节点
+#     path: ./proxy_provider/air2-ai.yaml
+#     type: http
+#     url: ''
 #   A机场:
 #     health-check:
 #       enable: true
 #       interval: 600
+#       lazy: true
+#       timeout: 5000
 #       url: https://www.gstatic.com/generate_204
-#     interval: 300
+#     interval: 21600
 #     path: ./proxy_provider/air2-1.yaml
 #     type: http
 #     url: ''
@@ -96,8 +111,10 @@
 #     health-check:
 #       enable: true
 #       interval: 600
+#       lazy: true
+#       timeout: 5000
 #       url: https://www.gstatic.com/generate_204
-#     interval: 300
+#     interval: 21600
 #     path: ./proxy_provider/air2-2.yaml
 #     type: http
 #     url: ''
@@ -113,10 +130,11 @@
 # proxy-groups:
 # - name: 🚀 节点选择
 #   proxies:
-#   - A机场全线路自动优选
-#   - B机场全线路自动优选
 #   - A机场常用
 #   - B机场常用
+#   - A全线路自选
+#   - B全线路自选
+#   - 🛫 AI出口节点
 #   - 🎯 全球直连
 #   type: select
 # - name: A机场常用
@@ -141,116 +159,116 @@
 #   - B-欧洲节点
 #   - B-其他地区
 #   type: select
-# - interval: 120
-#   name: A机场全线路自动优选
-#   proxies:
-#   - A-香港节点
-#   - A-日本节点
-#   - A-新加坡节点
-#   - A-美国节点
-#   - A-韩国节点
-#   - A-台湾节点
-#   - A-欧洲节点
-#   - A-其他地区
-#   tolerance: 50
-#   type: url-test
-#   url: https://www.gstatic.com/generate_204
-# - interval: 120
-#   name: B机场全线路自动优选
-#   proxies:
-#   - B-美国节点
-#   - B-新加坡节点
-#   - B-香港节点
-#   - B-日本节点
-#   - B-韩国节点
-#   - B-台湾节点
-#   - B-欧洲节点
-#   - B-其他地区
-#   tolerance: 50
-#   type: url-test
-#   url: https://www.gstatic.com/generate_204
-# - interval: 120
-#   name: 🇺🇸 全线路美国优选
-#   proxies:
-#   - A-美国节点
-#   - B-美国节点
-#   tolerance: 50
-#   type: url-test
-#   url: https://www.gstatic.com/generate_204
-# - interval: 120
-#   name: 🇸🇬 全线路新加坡优选
-#   proxies:
-#   - A-新加坡节点
-#   - B-新加坡节点
-#   tolerance: 50
-#   type: url-test
-#   url: https://www.gstatic.com/generate_204
+# - name: A全线路自选
+#   type: select
+#   use:
+#   - A机场
+# - name: B全线路自选
+#   type: select
+#   use:
+#   - B机场
 # - name: 🤖 人工智能
 #   proxies:
-#   - B-美国节点
-#   - 🇺🇸 全线路美国优选
-#   - B-新加坡节点
-#   - 🇸🇬 全线路新加坡优选
-#   - A-美国节点
+#   - 🛫 AI出口节点
+#   - A机场常用
+#   - A全线路自选
+#   - B机场常用
+#   - B全线路自选
 #   - 🚀 节点选择
+#   type: select
+# - name: 🧠 Claude
+#   proxies:
+#   - 🛫 AI出口节点
+#   - A机场常用
+#   - A全线路自选
+#   - B机场常用
+#   - B全线路自选
+#   - 🚀 节点选择
+#   type: select
+# - expected-status: 204
+#   interval: 300
+#   lazy: true
+#   max-failed-times: 2
+#   name: 🛫 AI出口节点
+#   timeout: 5000
+#   type: fallback
+#   url: https://www.google.com/generate_204
+#   use:
+#   - AI出口
+# - name: 🔗 AI前置节点
+#   proxies:
+#   - A机场常用
+#   - B机场常用
+#   - 🎯 全球直连
 #   type: select
 # - name: 📲 电报消息
 #   proxies:
-#   - 🇸🇬 全线路新加坡优选
-#   - A-新加坡节点
-#   - B-新加坡节点
-#   - A-香港节点
-#   - B-香港节点
 #   - 🚀 节点选择
+#   - A机场常用
+#   - B机场常用
+#   - A全线路自选
+#   - B全线路自选
+#   - 🎯 全球直连
+#   type: select
+# - name: 🕹️ PSN 服务
+#   proxies:
+#   - REJECT
+#   - DIRECT
+#   - 🎮 游戏服务
 #   type: select
 # - name: 🎮 游戏服务
 #   proxies:
-#   - A-香港节点
-#   - A-日本节点
-#   - A-韩国节点
-#   - B-香港节点
-#   - B-日本节点
-#   - 🚀 节点选择
 #   - 🎯 全球直连
+#   - 🚀 节点选择
+#   - A机场常用
+#   - B机场常用
+#   - A全线路自选
+#   - B全线路自选
 #   type: select
 # - name: 📈 网络测试
 #   proxies:
-#   - A机场全线路自动优选
-#   - B机场全线路自动优选
-#   - 🇺🇸 全线路美国优选
-#   - 🇸🇬 全线路新加坡优选
+#   - 🚀 节点选择
 #   - A机场常用
 #   - B机场常用
-#   - 🚀 节点选择
+#   - A全线路自选
+#   - B全线路自选
+#   - 🎯 全球直连
 #   type: select
 # - name: 🪟 微软服务
 #   proxies:
-#   - 🎯 全球直连
-#   - A机场全线路自动优选
-#   - B机场全线路自动优选
+#   - 🚀 节点选择
 #   - A机场常用
 #   - B机场常用
-#   - 🇺🇸 全线路美国优选
-#   - 🚀 节点选择
+#   - A全线路自选
+#   - B全线路自选
+#   - 🎯 全球直连
 #   type: select
 # - name: 🇬 谷歌服务
 #   proxies:
-#   - A机场全线路自动优选
-#   - B机场全线路自动优选
+#   - 🚀 节点选择
 #   - A机场常用
 #   - B机场常用
-#   - 🇺🇸 全线路美国优选
-#   - 🇸🇬 全线路新加坡优选
-#   - 🚀 节点选择
+#   - A全线路自选
+#   - B全线路自选
+#   - 🎯 全球直连
 #   type: select
 # - name: 🍎 苹果服务
 #   proxies:
 #   - 🎯 全球直连
-#   - A机场全线路自动优选
-#   - B机场全线路自动优选
+#   - 🚀 节点选择
 #   - A机场常用
 #   - B机场常用
+#   - A全线路自选
+#   - B全线路自选
+#   type: select
+# - name: 🐧 Linux.do
+#   proxies:
 #   - 🚀 节点选择
+#   - A机场常用
+#   - B机场常用
+#   - A全线路自选
+#   - B全线路自选
+#   - 🎯 全球直连
 #   type: select
 # - name: 🪜 代理域名
 #   proxies:
@@ -263,6 +281,10 @@
 #   - 🎯 全球直连
 #   type: select
 # - name: 🎯 全球直连
+#   proxies:
+#   - DIRECT
+#   type: select
+# - name: 🏠 家庭网络
 #   proxies:
 #   - DIRECT
 #   type: select
@@ -283,132 +305,188 @@
 #   proxies:
 #   - DIRECT
 #   type: select
-# - filter: (?i)(香港|HK|HKG|Hong Kong|HongKong)
-#   interval: 120
+# - expected-status: 204
+#   filter: (?i)(香港|HK|HKG|Hong Kong|HongKong)
+#   interval: 180
+#   lazy: true
+#   max-failed-times: 1
 #   name: A-香港节点
-#   tolerance: 50
-#   type: url-test
+#   timeout: 1200
+#   type: fallback
 #   url: https://www.gstatic.com/generate_204
 #   use:
 #   - A机场
-# - filter: (?i)(日本|JP|Japan|东京|大阪)
-#   interval: 120
+# - expected-status: 204
+#   filter: (?i)(日本|JP|Japan|东京|大阪)
+#   interval: 180
+#   lazy: true
+#   max-failed-times: 1
 #   name: A-日本节点
-#   tolerance: 50
-#   type: url-test
+#   timeout: 1200
+#   type: fallback
 #   url: https://www.gstatic.com/generate_204
 #   use:
 #   - A机场
-# - filter: (?i)(韩国|韩|KR|Korea|首尔)
-#   interval: 120
+# - expected-status: 204
+#   filter: (?i)(韩国|韩|KR|Korea|首尔)
+#   interval: 180
+#   lazy: true
+#   max-failed-times: 1
 #   name: A-韩国节点
-#   tolerance: 50
-#   type: url-test
+#   timeout: 1200
+#   type: fallback
 #   url: https://www.gstatic.com/generate_204
 #   use:
 #   - A机场
-# - filter: (?i)(新加坡|狮城|坡|SG|Singapore)
-#   interval: 120
+# - expected-status: 204
+#   filter: (?i)(新加坡|狮城|坡|SG|Singapore)
+#   interval: 180
+#   lazy: true
+#   max-failed-times: 1
 #   name: A-新加坡节点
-#   tolerance: 50
-#   type: url-test
+#   timeout: 1200
+#   type: fallback
 #   url: https://www.gstatic.com/generate_204
 #   use:
 #   - A机场
-# - filter: (?i)(美国|美|US|USA|United States|America|洛杉矶|硅谷|圣何塞|西雅图|达拉斯|凤凰城|纽约|芝加哥)
-#   interval: 120
+# - expected-status: 204
+#   filter: (?i)(美国|美|US|USA|United States|America|洛杉矶|硅谷|圣何塞|西雅图|达拉斯|凤凰城|纽约|芝加哥)
+#   interval: 180
+#   lazy: true
+#   max-failed-times: 1
 #   name: A-美国节点
-#   tolerance: 50
-#   type: url-test
+#   timeout: 1200
+#   type: fallback
 #   url: https://www.gstatic.com/generate_204
 #   use:
 #   - A机场
-# - filter: (?i)(台湾|TW|Taiwan|台北|新北)
-#   interval: 120
+# - expected-status: 204
+#   filter: (?i)(台湾|TW|Taiwan|台北|新北)
+#   interval: 180
+#   lazy: true
+#   max-failed-times: 1
 #   name: A-台湾节点
-#   tolerance: 50
-#   type: url-test
+#   timeout: 1200
+#   type: fallback
 #   url: https://www.gstatic.com/generate_204
 #   use:
 #   - A机场
-# - filter: (?i)(欧洲|EU|Europe|英国|UK|London|德国|DE|Germany|法国|FR|France|荷兰|NL|Netherlands)
-#   interval: 120
+# - expected-status: 204
+#   filter: (?i)(欧洲|EU|Europe|英国|UK|London|德国|DE|Germany|法国|FR|France|荷兰|NL|Netherlands|意大利|Italy|西班牙|Spain|(?-i:(?:^|[^A-Za-z])(?:IT|ES)(?:[^A-Za-z]|$)))
+#   interval: 180
+#   lazy: true
+#   max-failed-times: 1
 #   name: A-欧洲节点
-#   tolerance: 50
-#   type: url-test
+#   timeout: 1200
+#   type: fallback
 #   url: https://www.gstatic.com/generate_204
 #   use:
 #   - A机场
-# - exclude-filter: (?i)(香港|HK|HKG|Hong Kong|HongKong|日本|JP|Japan|东京|大阪|韩国|KR|Korea|首尔|新加坡|SG|Singapore|美国|美|US|USA|UnitedStates|America|台湾|TW|Taiwan|台北|欧洲|EU|Europe|英国|UK|London|德国|DE|Germany|法国|FR|France|荷兰|NL|Netherlands)
-#   interval: 120
+# - exclude-filter: (?i)(香港|HK|HKG|Hong Kong|HongKong|日本|JP|Japan|东京|大阪|韩国|韩|KR|Korea|首尔|新加坡|狮城|坡|SG|Singapore|美国|美|US|USA|United
+#     States|America|洛杉矶|硅谷|圣何塞|西雅图|达拉斯|凤凰城|纽约|芝加哥|台湾|TW|Taiwan|台北|新北|欧洲|EU|Europe|英国|UK|London|德国|DE|Germany|法国|FR|France|荷兰|NL|Netherlands|意大利|Italy|西班牙|Spain|(?-i:(?:^|[^A-Za-z])(?:IT|ES)(?:[^A-Za-z]|$)))
+#   expected-status: 204
+#   interval: 180
+#   lazy: true
+#   max-failed-times: 1
 #   name: A-其他地区
-#   tolerance: 50
-#   type: url-test
+#   timeout: 1200
+#   type: fallback
 #   url: https://www.gstatic.com/generate_204
 #   use:
 #   - A机场
-# - filter: (?i)(香港|HK|HKG|Hong Kong|HongKong)
-#   interval: 120
+# - exclude-filter: (?i)(免费|下载专用)
+#   expected-status: 204
+#   filter: (?i)(香港|HK|HKG|Hong Kong|HongKong)
+#   interval: 180
+#   lazy: true
+#   max-failed-times: 1
 #   name: B-香港节点
-#   tolerance: 50
-#   type: url-test
+#   timeout: 1200
+#   type: fallback
 #   url: https://www.gstatic.com/generate_204
 #   use:
 #   - B机场
-# - filter: (?i)(日本|JP|Japan|东京|大阪)
-#   interval: 120
+# - exclude-filter: (?i)(免费|下载专用)
+#   expected-status: 204
+#   filter: (?i)(日本|JP|Japan|东京|大阪)
+#   interval: 180
+#   lazy: true
+#   max-failed-times: 1
 #   name: B-日本节点
-#   tolerance: 50
-#   type: url-test
+#   timeout: 1200
+#   type: fallback
 #   url: https://www.gstatic.com/generate_204
 #   use:
 #   - B机场
-# - filter: (?i)(韩国|韩|KR|Korea|首尔)
-#   interval: 120
+# - exclude-filter: (?i)(免费|下载专用)
+#   expected-status: 204
+#   filter: (?i)(韩国|韩|KR|Korea|首尔)
+#   interval: 180
+#   lazy: true
+#   max-failed-times: 1
 #   name: B-韩国节点
-#   tolerance: 50
-#   type: url-test
+#   timeout: 1200
+#   type: fallback
 #   url: https://www.gstatic.com/generate_204
 #   use:
 #   - B机场
-# - filter: (?i)(新加坡|狮城|坡|SG|Singapore)
-#   interval: 120
+# - exclude-filter: (?i)(免费|下载专用)
+#   expected-status: 204
+#   filter: (?i)(新加坡|狮城|坡|SG|Singapore)
+#   interval: 180
+#   lazy: true
+#   max-failed-times: 1
 #   name: B-新加坡节点
-#   tolerance: 50
-#   type: url-test
+#   timeout: 1200
+#   type: fallback
 #   url: https://www.gstatic.com/generate_204
 #   use:
 #   - B机场
-# - filter: (?i)(美国|美|US|USA|United States|America|洛杉矶|硅谷|圣何塞|西雅图|达拉斯|凤凰城|纽约|芝加哥)
-#   interval: 120
+# - exclude-filter: (?i)(免费|下载专用)
+#   expected-status: 204
+#   filter: (?i)(美国|美|US|USA|United States|America|洛杉矶|硅谷|圣何塞|西雅图|达拉斯|凤凰城|纽约|芝加哥)
+#   interval: 180
+#   lazy: true
+#   max-failed-times: 1
 #   name: B-美国节点
-#   tolerance: 50
-#   type: url-test
+#   timeout: 1200
+#   type: fallback
 #   url: https://www.gstatic.com/generate_204
 #   use:
 #   - B机场
-# - filter: (?i)(台湾|TW|Taiwan|台北|新北)
-#   interval: 120
+# - exclude-filter: (?i)(免费|下载专用)
+#   expected-status: 204
+#   filter: (?i)(台湾|TW|Taiwan|台北|新北)
+#   interval: 180
+#   lazy: true
+#   max-failed-times: 1
 #   name: B-台湾节点
-#   tolerance: 50
-#   type: url-test
+#   timeout: 1200
+#   type: fallback
 #   url: https://www.gstatic.com/generate_204
 #   use:
 #   - B机场
-# - filter: (?i)(欧洲|EU|Europe|英国|UK|London|德国|DE|Germany|法国|FR|France|荷兰|NL|Netherlands)
-#   interval: 120
+# - exclude-filter: (?i)(免费|下载专用)
+#   expected-status: 204
+#   filter: (?i)(欧洲|EU|Europe|英国|UK|London|德国|DE|Germany|法国|FR|France|荷兰|NL|Netherlands|意大利|Italy|西班牙|Spain|(?-i:(?:^|[^A-Za-z])(?:IT|ES)(?:[^A-Za-z]|$)))
+#   interval: 180
+#   lazy: true
+#   max-failed-times: 1
 #   name: B-欧洲节点
-#   tolerance: 50
-#   type: url-test
+#   timeout: 1200
+#   type: fallback
 #   url: https://www.gstatic.com/generate_204
 #   use:
 #   - B机场
-# - exclude-filter: (?i)(香港|HK|HKG|Hong Kong|HongKong|日本|JP|Japan|东京|大阪|韩国|KR|Korea|首尔|新加坡|SG|Singapore|美国|美|US|USA|United
-#     States|America|台湾|TW|Taiwan|台北|欧洲|EU|Europe|英国|UK|London|德国|DE|Germany|法国|FR|France|荷兰|NL|Netherlands)
-#   interval: 120
+# - exclude-filter: (?i)(香港|HK|HKG|Hong Kong|HongKong|日本|JP|Japan|东京|大阪|韩国|韩|KR|Korea|首尔|新加坡|狮城|坡|SG|Singapore|美国|美|US|USA|United
+#     States|America|洛杉矶|硅谷|圣何塞|西雅图|达拉斯|凤凰城|纽约|芝加哥|台湾|TW|Taiwan|台北|新北|欧洲|EU|Europe|英国|UK|London|德国|DE|Germany|法国|FR|France|荷兰|NL|Netherlands|意大利|Italy|西班牙|Spain|(?-i:(?:^|[^A-Za-z])(?:IT|ES)(?:[^A-Za-z]|$))|免费|下载专用)
+#   expected-status: 204
+#   interval: 180
+#   lazy: true
+#   max-failed-times: 1
 #   name: B-其他地区
-#   tolerance: 50
-#   type: url-test
+#   timeout: 1200
+#   type: fallback
 #   url: https://www.gstatic.com/generate_204
 #   use:
 #   - B机场
@@ -428,20 +506,13 @@
 #     path: ./rule_provider/acl4ssr-ban-ad.yaml
 #     type: http
 #     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/BanAD.yaml
-#   ai:
-#     behavior: classical
-#     format: yaml
-#     interval: 7200
-#     path: ./rule_provider/acl4ssr-ai.yaml
-#     type: http
-#     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/AI.yaml
 #   apple:
-#     behavior: classical
-#     format: yaml
-#     interval: 7200
-#     path: ./rule_provider/acl4ssr-apple.yaml
+#     behavior: domain
+#     format: mrs
+#     interval: 86400
+#     path: ./rule_provider/meta-geosite-apple.mrs
 #     type: http
-#     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Apple.yaml
+#     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/apple.mrs
 #   cn:
 #     behavior: classical
 #     format: yaml
@@ -451,74 +522,123 @@
 #     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/ChinaDomain.yaml
 #   cnip:
 #     behavior: ipcidr
-#     format: yaml
-#     interval: 7200
-#     path: ./rule_provider/acl4ssr-china-ip.yaml
+#     format: mrs
+#     interval: 86400
+#     path: ./rule_provider/meta-geoip-cn.mrs
 #     type: http
-#     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/ChinaIp.yaml
-#   download:
+#     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geoip/cn.mrs
+#   game-2k:
 #     behavior: classical
 #     format: yaml
-#     interval: 7200
-#     path: ./rule_provider/acl4ssr-download.yaml
+#     interval: 86400
+#     path: ./rule_provider/blackmatrix7-2kgames-no-resolve.yaml
 #     type: http
-#     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Download.yaml
+#     url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/2KGames/2KGames_No_Resolve.yaml
+#   game-blizzard:
+#     behavior: classical
+#     format: yaml
+#     interval: 86400
+#     path: ./rule_provider/blackmatrix7-blizzard-no-resolve.yaml
+#     type: http
+#     url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Blizzard/Blizzard_No_Resolve.yaml
 #   game-download:
 #     behavior: classical
 #     format: yaml
-#     interval: 7200
-#     path: ./rule_provider/acl4ssr-game-download.yaml
+#     interval: 86400
+#     path: ./rule_provider/blackmatrix7-game-download.yaml
 #     type: http
-#     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/GameDownload.yaml
+#     url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Game/GameDownload/GameDownload.yaml
+#   game-ea:
+#     behavior: classical
+#     format: yaml
+#     interval: 86400
+#     path: ./rule_provider/blackmatrix7-ea-no-resolve.yaml
+#     type: http
+#     url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/EA/EA_No_Resolve.yaml
 #   game-epic:
 #     behavior: classical
 #     format: yaml
-#     interval: 7200
-#     path: ./rule_provider/acl4ssr-game-epic.yaml
+#     interval: 86400
+#     path: ./rule_provider/blackmatrix7-epic.yaml
 #     type: http
-#     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/Epic.yaml
+#     url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Epic/Epic.yaml
+#   game-garena:
+#     behavior: classical
+#     format: yaml
+#     interval: 86400
+#     path: ./rule_provider/blackmatrix7-garena-no-resolve.yaml
+#     type: http
+#     url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Garena/Garena_No_Resolve.yaml
+#   game-gog:
+#     behavior: classical
+#     format: yaml
+#     interval: 86400
+#     path: ./rule_provider/blackmatrix7-gog-no-resolve.yaml
+#     type: http
+#     url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Gog/Gog_No_Resolve.yaml
+#   game-hoyoverse:
+#     behavior: classical
+#     format: yaml
+#     interval: 86400
+#     path: ./rule_provider/blackmatrix7-hoyoverse-no-resolve.yaml
+#     type: http
+#     url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/HoYoverse/HoYoverse_No_Resolve.yaml
 #   game-nintendo:
+#     behavior: domain
+#     format: mrs
+#     interval: 86400
+#     path: ./rule_provider/meta-geosite-nintendo.mrs
+#     type: http
+#     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/nintendo.mrs
+#   game-riot:
 #     behavior: classical
 #     format: yaml
-#     interval: 7200
-#     path: ./rule_provider/acl4ssr-game-nintendo.yaml
+#     interval: 86400
+#     path: ./rule_provider/blackmatrix7-riot-no-resolve.yaml
 #     type: http
-#     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/Nintendo.yaml
-#   game-origin:
+#     url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Riot/Riot_No_Resolve.yaml
+#   game-rockstar:
 #     behavior: classical
 #     format: yaml
-#     interval: 7200
-#     path: ./rule_provider/acl4ssr-game-origin.yaml
+#     interval: 86400
+#     path: ./rule_provider/blackmatrix7-rockstar-no-resolve.yaml
 #     type: http
-#     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/Origin.yaml
-#   game-sony:
-#     behavior: classical
-#     format: yaml
-#     interval: 7200
-#     path: ./rule_provider/acl4ssr-game-sony.yaml
-#     type: http
-#     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/Sony.yaml
+#     url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Rockstar/Rockstar_No_Resolve.yaml
 #   game-steam:
 #     behavior: classical
 #     format: yaml
-#     interval: 7200
-#     path: ./rule_provider/acl4ssr-game-steam.yaml
+#     interval: 86400
+#     path: ./rule_provider/blackmatrix7-steam-no-resolve.yaml
 #     type: http
-#     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/Steam.yaml
-#   game-xbox:
+#     url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Steam/Steam_No_Resolve.yaml
+#   game-supercell:
 #     behavior: classical
 #     format: yaml
-#     interval: 7200
-#     path: ./rule_provider/acl4ssr-game-xbox.yaml
+#     interval: 86400
+#     path: ./rule_provider/blackmatrix7-supercell-no-resolve.yaml
 #     type: http
-#     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/Xbox.yaml
+#     url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Supercell/Supercell_No_Resolve.yaml
+#   game-ubi:
+#     behavior: classical
+#     format: yaml
+#     interval: 86400
+#     path: ./rule_provider/blackmatrix7-ubi-no-resolve.yaml
+#     type: http
+#     url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/UBI/UBI_No_Resolve.yaml
+#   game-xbox:
+#     behavior: domain
+#     format: mrs
+#     interval: 86400
+#     path: ./rule_provider/meta-geosite-xbox.mrs
+#     type: http
+#     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/xbox.mrs
 #   google:
 #     behavior: classical
 #     format: yaml
-#     interval: 7200
-#     path: ./rule_provider/acl4ssr-google.yaml
+#     interval: 86400
+#     path: ./rule_provider/blackmatrix7-google-no-resolve.yaml
 #     type: http
-#     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/Google.yaml
+#     url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Google/Google_No_Resolve.yaml
 #   google-cn:
 #     behavior: classical
 #     format: yaml
@@ -526,13 +646,34 @@
 #     path: ./rule_provider/acl4ssr-google-cn.yaml
 #     type: http
 #     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/GoogleCN.yaml
+#   linuxdo:
+#     behavior: domain
+#     format: mrs
+#     interval: 86400
+#     path: ./rule_provider/meta-geosite-linuxdo.mrs
+#     type: http
+#     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/linuxdo.mrs
 #   microsoft:
 #     behavior: classical
 #     format: yaml
-#     interval: 7200
-#     path: ./rule_provider/acl4ssr-microsoft.yaml
+#     interval: 86400
+#     path: ./rule_provider/blackmatrix7-microsoft.yaml
 #     type: http
-#     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/Microsoft.yaml
+#     url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Microsoft/Microsoft.yaml
+#   myai:
+#     behavior: classical
+#     format: text
+#     interval: 7200
+#     path: ./rule_provider/myai.list
+#     type: http
+#     url: https://raw.githubusercontent.com/Pililink/AirRules/refs/heads/main/clash/ruleset/ai.list
+#   myclaude:
+#     behavior: classical
+#     format: text
+#     interval: 7200
+#     path: ./rule_provider/myclaude.list
+#     type: http
+#     url: https://raw.githubusercontent.com/Pililink/AirRules/refs/heads/main/clash/ruleset/claude.list
 #   myignore:
 #     behavior: classical
 #     format: text
@@ -547,6 +688,27 @@
 #     path: ./rule_provider/myproxy.list
 #     type: http
 #     url: https://raw.githubusercontent.com/Pililink/AirRules/refs/heads/main/clash/ruleset/proxy.list
+#   mypsn:
+#     behavior: classical
+#     format: text
+#     interval: 7200
+#     path: ./rule_provider/mypsn.list
+#     type: http
+#     url: https://raw.githubusercontent.com/Pililink/AirRules/refs/heads/main/clash/ruleset/psn.list
+#   myreject:
+#     behavior: classical
+#     format: text
+#     interval: 7200
+#     path: ./rule_provider/myreject.list
+#     type: http
+#     url: https://raw.githubusercontent.com/Pililink/AirRules/refs/heads/main/clash/ruleset/reject.list
+#   myspeedtest:
+#     behavior: classical
+#     format: text
+#     interval: 7200
+#     path: ./rule_provider/myspeedtest.list
+#     type: http
+#     url: https://raw.githubusercontent.com/Pililink/AirRules/refs/heads/main/clash/ruleset/speedtest.list
 #   private:
 #     behavior: classical
 #     format: yaml
@@ -554,6 +716,13 @@
 #     path: ./rule_provider/acl4ssr-local-area-network.yaml
 #     type: http
 #     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/LocalAreaNetwork.yaml
+#   private-tracker:
+#     behavior: classical
+#     format: yaml
+#     interval: 86400
+#     path: ./rule_provider/blackmatrix7-private-tracker-no-resolve.yaml
+#     type: http
+#     url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/PrivateTracker/PrivateTracker_No_Resolve.yaml
 #   program-ads:
 #     behavior: classical
 #     format: yaml
@@ -562,26 +731,33 @@
 #     type: http
 #     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/BanProgramAD.yaml
 #   proxy:
+#     behavior: domain
+#     format: yaml
+#     interval: 86400
+#     path: ./rule_provider/loyalsoldier-proxy.yaml
+#     type: http
+#     url: https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/proxy.txt
+#   speedtest:
 #     behavior: classical
 #     format: yaml
-#     interval: 7200
-#     path: ./rule_provider/acl4ssr-proxy-gfwlist.yaml
+#     interval: 86400
+#     path: ./rule_provider/blackmatrix7-speedtest-no-resolve.yaml
 #     type: http
-#     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/ProxyGFWlist.yaml
+#     url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Speedtest/Speedtest_No_Resolve.yaml
 #   steam-cn:
-#     behavior: classical
-#     format: yaml
-#     interval: 7200
-#     path: ./rule_provider/acl4ssr-steam-cn.yaml
+#     behavior: domain
+#     format: mrs
+#     interval: 86400
+#     path: ./rule_provider/meta-geosite-steam-cn.mrs
 #     type: http
-#     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/SteamCN.yaml
+#     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/steam@cn.mrs
 #   telegram:
 #     behavior: classical
 #     format: yaml
-#     interval: 7200
-#     path: ./rule_provider/acl4ssr-telegram.yaml
+#     interval: 86400
+#     path: ./rule_provider/blackmatrix7-telegram-no-resolve.yaml
 #     type: http
-#     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/Telegram.yaml
+#     url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Telegram/Telegram_No_Resolve.yaml
 #   unban:
 #     behavior: classical
 #     format: yaml
@@ -602,28 +778,56 @@
 # ==========================================================
 #
 # rules:
-# - RULE-SET,private,🔒 私有网络
-# - RULE-SET,unban,🎯 全球直连
+# - DOMAIN-SUFFIX,ts.net,🏠 家庭网络
+# - IP-CIDR,192.168.31.0/24,🏠 家庭网络,no-resolve
+# - IP-CIDR,192.168.100.0/24,🏠 家庭网络,no-resolve
+# - IP-CIDR,100.64.0.0/10,🏠 家庭网络,no-resolve
+# - RULE-SET,myreject,🛑 广告拦截
 # - RULE-SET,myignore,DIRECT
+# - RULE-SET,myclaude,🧠 Claude
+# - RULE-SET,myproxy,🪜 代理域名
+# - RULE-SET,myai,🤖 人工智能
+# - RULE-SET,private,🔒 私有网络
+# - RULE-SET,private-tracker,🎯 全球直连
+# - DOMAIN,cloudcode-pa.sandbox.googleapis.com,🤖 人工智能
+# - DOMAIN,daily-cloudcode-pa.sandbox.googleapis.com,🤖 人工智能
+# - DOMAIN-WILDCARD,*-cloudcode-pa.sandbox.googleapis.com,🤖 人工智能
+# - DOMAIN,daily-cloudcode-pa.googleapis.com,🤖 人工智能
+# - DOMAIN-WILDCARD,*-cloudcode-pa.googleapis.com,🤖 人工智能
+# - DOMAIN-SUFFIX,cloudcode-pa.googleapis.com,🤖 人工智能
+# - DOMAIN-SUFFIX,gstatic.com,🇬 谷歌服务
+# - DOMAIN-SUFFIX,recaptcha.net,🇬 谷歌服务
+# - RULE-SET,unban,🎯 全球直连
 # - RULE-SET,ads,🛑 广告拦截
 # - RULE-SET,program-ads,🛑 广告拦截
-# - RULE-SET,download,🎯 全球直连
 # - RULE-SET,google-cn,🎯 全球直连
 # - RULE-SET,steam-cn,🎯 全球直连
+# - RULE-SET,mypsn,🕹️ PSN 服务
+# - RULE-SET,game-epic,🎮 游戏服务
 # - RULE-SET,cn,🇨🇳 直连域名
-# - RULE-SET,myproxy,🪜 代理域名
+# - RULE-SET,game-xbox,🎮 游戏服务
 # - RULE-SET,microsoft,🪟 微软服务
 # - RULE-SET,apple,🍎 苹果服务
 # - RULE-SET,google,🇬 谷歌服务
-# - RULE-SET,ai,🤖 人工智能
 # - RULE-SET,telegram,📲 电报消息
 # - RULE-SET,game-download,🎮 游戏服务
-# - RULE-SET,game-epic,🎮 游戏服务
-# - RULE-SET,game-origin,🎮 游戏服务
-# - RULE-SET,game-sony,🎮 游戏服务
 # - RULE-SET,game-steam,🎮 游戏服务
 # - RULE-SET,game-nintendo,🎮 游戏服务
-# - RULE-SET,game-xbox,🎮 游戏服务
+# - RULE-SET,game-blizzard,🎮 游戏服务
+# - RULE-SET,game-ea,🎮 游戏服务
+# - RULE-SET,game-riot,🎮 游戏服务
+# - RULE-SET,game-ubi,🎮 游戏服务
+# - RULE-SET,game-rockstar,🎮 游戏服务
+# - RULE-SET,game-hoyoverse,🎮 游戏服务
+# - RULE-SET,game-garena,🎮 游戏服务
+# - RULE-SET,game-gog,🎮 游戏服务
+# - RULE-SET,game-2k,🎮 游戏服务
+# - RULE-SET,game-supercell,🎮 游戏服务
+# - RULE-SET,speedtest,📈 网络测试
+# - RULE-SET,myspeedtest,📈 网络测试
+# - RULE-SET,linuxdo,🐧 Linux.do
 # - RULE-SET,proxy,🪜 代理域名
+# - GEOSITE,cn,🇨🇳 直连域名
 # - RULE-SET,cnip,🇨🇳 直连 IP,no-resolve
+# - GEOIP,CN,🇨🇳 直连 IP,no-resolve
 # - MATCH,🐟 漏网之鱼

@@ -1,6 +1,6 @@
 # OpenClash 覆写模块 - mihomoConfigLite.yaml
-# 生成日期：2026-07-21
-# 源文件：https://raw.githubusercontent.com/HenryChiao/MIHOMO_YAMLS/main/THEYAMLS/General_Config/AIsouler/mihomoConfigLite.yaml
+# 生成日期：2026-12-10
+# 源文件：https://raw.githubusercontent.com/gogyt/MIHOMO_YAMLS/main/THEYAMLS/General_Config/AIsouler/mihomoConfigLite.yaml
 # 格式：新版 OpenClash [YAML] 块覆写
 #
 # 本文件仅包含 [YAML] 块覆写内容，不含任何 [General] 插件设置。
@@ -85,12 +85,13 @@
 # proxy-providers:
 #   provider1:
 #     age-secret-key: ''
-#     exclude-filter: 群|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|访问|支持|教程|关注|更新|作者|加入|超时|收藏|福利|邀请|好友|失联|选择|剩余|公益|发布|DIZTNA|通路|登录|禁止|定时|渠道|牢记|永久|余额|阁下|本站|刷新|导航|建议|重置|以下|⚠️|@|Expire|http|com
+#     exclude-filter: (?i)(群|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|地址|电报|频道|无法|说明|提示|访问|支持|教程|关注|更新|作者|加入|超时|收藏|优惠|福利|邀请|好友|失联|选择|剩余|公益|发布|DIZTNA|通路|登录|定时|渠道|牢记|永久|余额|阁下|本站|刷新|导航|建议|重置|以下|过滤|⚠️|@|t\.me\/\+|\bexpire\b|\bhttps?:\/\/|\.com|\btraffic\b)
+#     exclude-type: DIRECT|REJECT|REMATCH
 #     health-check:
 #       enable: true
 #       interval: 600
 #       lazy: true
-#       url: https://g.cn/generate_204
+#       url: https://www.apple.com/library/test/success.html
 #     interval: 86400
 #     override:
 #       additional-prefix: 'p1 | '
@@ -109,9 +110,7 @@
 #
 # proxy-groups:
 # - empty-fallback: REJECT
-#   icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Proxy.png
-#   interval: 600
-#   lazy: true
+#   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Proxy.svg
 #   max-failed-times: 3
 #   name: 默认代理
 #   proxies:
@@ -119,46 +118,42 @@
 #   - 日本
 #   - 美国
 #   - 新加坡
-#   - 台湾省
+#   - 台湾
 #   - 低倍率节点
 #   - 高倍率节点
+#   - 家宽节点
 #   - 手动选择
 #   - 自动选择
 #   - 其他节点
-#   timeout: 3000
+#   timeout: 5000
 #   type: select
-#   url: https://g.cn/generate_204
+#   url: https://www.apple.com/library/test/success.html
 # - empty-fallback: REJECT
 #   exclude-type: DIRECT
-#   icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Rocket.png
+#   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Static.svg
 #   include-all: true
-#   interval: 600
-#   lazy: true
 #   max-failed-times: 3
 #   name: 手动选择
-#   timeout: 3000
+#   timeout: 5000
 #   type: select
-#   url: https://g.cn/generate_204
+#   url: https://www.apple.com/library/test/success.html
 # - empty-fallback: REJECT
 #   exclude-type: DIRECT
 #   hidden: true
-#   icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Auto.png
+#   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Auto.svg
 #   include-all: true
 #   interval: 600
 #   lazy: true
 #   max-failed-times: 3
 #   name: 自动选择
-#   timeout: 3000
+#   timeout: 5000
 #   tolerance: 50
 #   type: url-test
-#   url: https://g.cn/generate_204
-# - default-selected: 美国
-#   empty-fallback: REJECT
-#   icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/ChatGPT.png
-#   interval: 600
-#   lazy: true
+#   url: https://www.apple.com/library/test/success.html
+# - empty-fallback: REJECT
+#   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Google.svg
 #   max-failed-times: 3
-#   name: AI
+#   name: Google
 #   proxies: &id001
 #   - 默认代理
 #   - 手动选择
@@ -167,30 +162,36 @@
 #   - 日本
 #   - 美国
 #   - 新加坡
-#   - 台湾省
+#   - 台湾
 #   - 低倍率节点
 #   - 高倍率节点
+#   - 家宽节点
 #   - 其他节点
-#   timeout: 3000
+#   timeout: 5000
 #   type: select
-#   url: https://g.cn/generate_204
+#   url: https://www.apple.com/library/test/success.html
+# - default-selected: 美国
+#   empty-fallback: REJECT
+#   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/OpenAI.svg
+#   max-failed-times: 3
+#   name: AI
+#   proxies: *id001
+#   timeout: 5000
+#   type: select
+#   url: https://www.apple.com/library/test/success.html
 # - empty-fallback: REJECT
-#   icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Telegram.png
-#   interval: 600
-#   lazy: true
+#   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Telegram.svg
 #   max-failed-times: 3
 #   name: Telegram
 #   proxies: *id001
-#   timeout: 3000
+#   timeout: 5000
 #   type: select
-#   url: https://g.cn/generate_204
+#   url: https://www.apple.com/library/test/success.html
 # - empty-fallback: REJECT
-#   icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Steam.png
-#   interval: 600
-#   lazy: true
+#   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Steam.svg
 #   max-failed-times: 3
 #   name: Steam
-#   proxies:
+#   proxies: &id002
 #   - 默认代理
 #   - 手动选择
 #   - 自动选择
@@ -199,268 +200,272 @@
 #   - 日本
 #   - 美国
 #   - 新加坡
-#   - 台湾省
+#   - 台湾
 #   - 低倍率节点
 #   - 高倍率节点
+#   - 家宽节点
 #   - 其他节点
-#   timeout: 3000
+#   timeout: 5000
 #   type: select
-#   url: https://g.cn/generate_204
+#   url: https://www.apple.com/library/test/success.html
 # - empty-fallback: REJECT
-#   icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Advertising.png
-#   interval: 600
-#   lazy: true
+#   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/AdBlock.svg
 #   max-failed-times: 3
 #   name: AdBlock
 #   proxies:
 #   - REJECT
 #   - REJECT-DROP
 #   - PASS
-#   timeout: 3000
+#   timeout: 5000
 #   type: select
-#   url: https://g.cn/generate_204
+#   url: https://www.apple.com/library/test/success.html
 # - empty-fallback: REJECT
-#   icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Stack.png
-#   interval: 600
-#   lazy: true
+#   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Stack.svg
 #   max-failed-times: 3
 #   name: 漏网之鱼
-#   proxies:
-#   - 默认代理
-#   - 直连
-#   timeout: 3000
+#   proxies: *id002
+#   timeout: 5000
 #   type: select
-#   url: https://g.cn/generate_204
+#   url: https://www.apple.com/library/test/success.html
 # - empty-fallback: REJECT
-#   icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/China_Map.png
-#   interval: 600
-#   lazy: true
+#   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/China.svg
 #   max-failed-times: 3
 #   name: 直连
 #   proxies:
+#   - 🇨🇳 直连 | 双栈
 #   - 🇨🇳 直连 | IPv4优先
 #   - 🇨🇳 直连 | IPv6优先
-#   - 🇨🇳 直连 | 双栈
-#   timeout: 3000
+#   - 🇨🇳 直连 | 仅IPv4
+#   - 🇨🇳 直连 | 仅IPv6
+#   timeout: 5000
 #   type: select
-#   url: https://connectivitycheck.platform.hicloud.com/generate_204
+#   url: https://www.apple.com/library/test/success.html
 # - empty-fallback: REJECT
-#   filter: 🇭🇰|港|HK|[Hh]ong\s*[Kk]ong
-#   icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Hong_Kong.png
+#   filter: (?i)(🇭🇰|香港|(?<![A-Za-z])HKG?(?![A-Za-z])|hong\s*kong)
+#   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/HongKong.svg
 #   include-all: true
-#   interval: 600
-#   lazy: true
 #   max-failed-times: 3
 #   name: 香港
 #   proxies:
 #   - 香港-自动选择
-#   timeout: 3000
+#   timeout: 5000
 #   type: select
-#   url: https://g.cn/generate_204
+#   url: https://www.apple.com/library/test/success.html
 # - empty-fallback: REJECT
 #   exclude-type: DIRECT
-#   filter: 🇭🇰|港|HK|[Hh]ong\s*[Kk]ong
+#   filter: (?i)(🇭🇰|香港|(?<![A-Za-z])HKG?(?![A-Za-z])|hong\s*kong)
 #   hidden: true
-#   icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Auto.png
+#   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Auto.svg
 #   include-all: true
 #   interval: 600
 #   lazy: true
 #   max-failed-times: 3
 #   name: 香港-自动选择
-#   timeout: 3000
+#   timeout: 5000
 #   tolerance: 50
 #   type: url-test
-#   url: https://g.cn/generate_204
+#   url: https://www.apple.com/library/test/success.html
 # - empty-fallback: REJECT
-#   filter: 🇯🇵|日本|JP|[Jj]apan
-#   icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Japan.png
+#   filter: (?i)(🇯🇵|日本|东京|大阪|京都|(?<![A-Za-z])JPN?(?![A-Za-z])|japan)
+#   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Japan.svg
 #   include-all: true
-#   interval: 600
-#   lazy: true
 #   max-failed-times: 3
 #   name: 日本
 #   proxies:
 #   - 日本-自动选择
-#   timeout: 3000
+#   timeout: 5000
 #   type: select
-#   url: https://g.cn/generate_204
+#   url: https://www.apple.com/library/test/success.html
 # - empty-fallback: REJECT
 #   exclude-type: DIRECT
-#   filter: 🇯🇵|日本|JP|[Jj]apan
+#   filter: (?i)(🇯🇵|日本|东京|大阪|京都|(?<![A-Za-z])JPN?(?![A-Za-z])|japan)
 #   hidden: true
-#   icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Auto.png
+#   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Auto.svg
 #   include-all: true
 #   interval: 600
 #   lazy: true
 #   max-failed-times: 3
 #   name: 日本-自动选择
-#   timeout: 3000
+#   timeout: 5000
 #   tolerance: 50
 #   type: url-test
-#   url: https://g.cn/generate_204
+#   url: https://www.apple.com/library/test/success.html
 # - empty-fallback: REJECT
-#   filter: 🇺🇸|美|US|[Aa]merica|[Uu]nited\s*[Ss]tates
-#   icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/United_States.png
+#   filter: (?i)(🇺🇸|美国|纽约|洛杉矶|旧金山|芝加哥|休斯顿|迈阿密|西雅图|波士顿|华盛顿|拉斯维加斯|圣何塞|(?<![A-Za-z])USA?(?![A-Za-z])|america|united\s*states)
+#   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/America.svg
 #   include-all: true
-#   interval: 600
-#   lazy: true
 #   max-failed-times: 3
 #   name: 美国
 #   proxies:
 #   - 美国-自动选择
-#   timeout: 3000
+#   timeout: 5000
 #   type: select
-#   url: https://g.cn/generate_204
+#   url: https://www.apple.com/library/test/success.html
 # - empty-fallback: REJECT
 #   exclude-type: DIRECT
-#   filter: 🇺🇸|美|US|[Aa]merica|[Uu]nited\s*[Ss]tates
+#   filter: (?i)(🇺🇸|美国|纽约|洛杉矶|旧金山|芝加哥|休斯顿|迈阿密|西雅图|波士顿|华盛顿|拉斯维加斯|圣何塞|(?<![A-Za-z])USA?(?![A-Za-z])|america|united\s*states)
 #   hidden: true
-#   icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Auto.png
+#   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Auto.svg
 #   include-all: true
 #   interval: 600
 #   lazy: true
 #   max-failed-times: 3
 #   name: 美国-自动选择
-#   timeout: 3000
+#   timeout: 5000
 #   tolerance: 50
 #   type: url-test
-#   url: https://g.cn/generate_204
+#   url: https://www.apple.com/library/test/success.html
 # - empty-fallback: REJECT
-#   filter: 🇸🇬|新加坡|狮城|SG|[Ss]ingapore
-#   icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Singapore.png
+#   filter: (?i)(🇸🇬|新加坡|狮城|(?<![A-Za-z])SGP?(?![A-Za-z])|singapore)
+#   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Singapore.svg
 #   include-all: true
-#   interval: 600
-#   lazy: true
 #   max-failed-times: 3
 #   name: 新加坡
 #   proxies:
 #   - 新加坡-自动选择
-#   timeout: 3000
+#   timeout: 5000
 #   type: select
-#   url: https://g.cn/generate_204
+#   url: https://www.apple.com/library/test/success.html
 # - empty-fallback: REJECT
 #   exclude-type: DIRECT
-#   filter: 🇸🇬|新加坡|狮城|SG|[Ss]ingapore
+#   filter: (?i)(🇸🇬|新加坡|狮城|(?<![A-Za-z])SGP?(?![A-Za-z])|singapore)
 #   hidden: true
-#   icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Auto.png
+#   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Auto.svg
 #   include-all: true
 #   interval: 600
 #   lazy: true
 #   max-failed-times: 3
 #   name: 新加坡-自动选择
-#   timeout: 3000
+#   timeout: 5000
 #   tolerance: 50
 #   type: url-test
-#   url: https://g.cn/generate_204
+#   url: https://www.apple.com/library/test/success.html
 # - empty-fallback: REJECT
-#   filter: 🇹🇼|台湾|TW|[Tt]aiwan
-#   icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Taiwan.png
+#   filter: (?i)(🇹🇼|台湾|台北|高雄|(?<![A-Za-z])TWN?(?![A-Za-z])|taiwan)
+#   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Taiwan.svg
 #   include-all: true
-#   interval: 600
-#   lazy: true
 #   max-failed-times: 3
-#   name: 台湾省
+#   name: 台湾
 #   proxies:
-#   - 台湾省-自动选择
-#   timeout: 3000
+#   - 台湾-自动选择
+#   timeout: 5000
 #   type: select
-#   url: https://g.cn/generate_204
+#   url: https://www.apple.com/library/test/success.html
 # - empty-fallback: REJECT
 #   exclude-type: DIRECT
-#   filter: 🇹🇼|台湾|TW|[Tt]aiwan
+#   filter: (?i)(🇹🇼|台湾|台北|高雄|(?<![A-Za-z])TWN?(?![A-Za-z])|taiwan)
 #   hidden: true
-#   icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Auto.png
+#   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Auto.svg
 #   include-all: true
 #   interval: 600
 #   lazy: true
 #   max-failed-times: 3
-#   name: 台湾省-自动选择
-#   timeout: 3000
+#   name: 台湾-自动选择
+#   timeout: 5000
 #   tolerance: 50
 #   type: url-test
-#   url: https://g.cn/generate_204
+#   url: https://www.apple.com/library/test/success.html
 # - empty-fallback: REJECT
-#   filter: ^(?!.*(?:剩|期|客户端|软件)).*(?:(?<!\d)0\.[0-5]|下载|低倍)
-#   icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Available_1.png
+#   filter: (?i)(^(?!.*(?:剩|期)).*(?:(?<![\d.])0(\.[0-5]|[*×✕✖⨯⨉x倍]))|(?:[*×✕✖⨯⨉x]0)|^(?!.*(?:客户端|软件)).*下载|低倍|免费|(?<![A-Za-z])free(?![A-Za-z]))
+#   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Available.svg
 #   include-all: true
-#   interval: 600
-#   lazy: true
 #   max-failed-times: 3
 #   name: 低倍率节点
 #   proxies:
 #   - 低倍率节点-自动选择
-#   timeout: 3000
+#   timeout: 5000
 #   type: select
-#   url: https://g.cn/generate_204
+#   url: https://www.apple.com/library/test/success.html
 # - empty-fallback: REJECT
 #   exclude-type: DIRECT
-#   filter: ^(?!.*(?:剩|期|客户端|软件)).*(?:(?<!\d)0\.[0-5]|下载|低倍)
+#   filter: (?i)(^(?!.*(?:剩|期)).*(?:(?<![\d.])0(\.[0-5]|[*×✕✖⨯⨉x倍]))|(?:[*×✕✖⨯⨉x]0)|^(?!.*(?:客户端|软件)).*下载|低倍|免费|(?<![A-Za-z])free(?![A-Za-z]))
 #   hidden: true
-#   icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Auto.png
+#   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Auto.svg
 #   include-all: true
 #   interval: 600
 #   lazy: true
 #   max-failed-times: 3
 #   name: 低倍率节点-自动选择
-#   timeout: 3000
+#   timeout: 5000
 #   tolerance: 50
 #   type: url-test
-#   url: https://g.cn/generate_204
+#   url: https://www.apple.com/library/test/success.html
 # - empty-fallback: REJECT
-#   filter: (?u)(?:[*×xX✕✖⨉]\s*(?:[2-9]\d*|[1-9]\d+)(?:\.\d+)?)|(?:(?<![\d.])(?:[2-9]\d*|[1-9]\d+)(?:\.\d+)?\s*(?:倍|[*×xX✕✖⨉]))
-#   icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Airport.png
+#   filter: (?i)(?:[*×✕✖⨯⨉x](?:[2-9]\d*|[1-9]\d+)(?:\.\d+)?)|(?:(?<![\d.])(?:[2-9]\d*|[1-9]\d+)(?:\.\d+)?(?:倍|[*×✕✖⨯⨉x]))
+#   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Airport.svg
 #   include-all: true
-#   interval: 600
-#   lazy: true
 #   max-failed-times: 3
 #   name: 高倍率节点
 #   proxies:
 #   - 高倍率节点-自动选择
-#   timeout: 3000
+#   timeout: 5000
 #   type: select
-#   url: https://g.cn/generate_204
+#   url: https://www.apple.com/library/test/success.html
 # - empty-fallback: REJECT
 #   exclude-type: DIRECT
-#   filter: (?u)(?:[*×xX✕✖⨉]\s*(?:[2-9]\d*|[1-9]\d+)(?:\.\d+)?)|(?:(?<![\d.])(?:[2-9]\d*|[1-9]\d+)(?:\.\d+)?\s*(?:倍|[*×xX✕✖⨉]))
+#   filter: (?i)(?:[*×✕✖⨯⨉x](?:[2-9]\d*|[1-9]\d+)(?:\.\d+)?)|(?:(?<![\d.])(?:[2-9]\d*|[1-9]\d+)(?:\.\d+)?(?:倍|[*×✕✖⨯⨉x]))
 #   hidden: true
-#   icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Auto.png
+#   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Auto.svg
 #   include-all: true
 #   interval: 600
 #   lazy: true
 #   max-failed-times: 3
 #   name: 高倍率节点-自动选择
-#   timeout: 3000
+#   timeout: 5000
 #   tolerance: 50
 #   type: url-test
-#   url: https://g.cn/generate_204
+#   url: https://www.apple.com/library/test/success.html
 # - empty-fallback: REJECT
-#   exclude-filter: 港|HK|🇭🇰|日本|JP|🇯🇵|美|US|🇺🇸|新加坡|SG|🇸🇬|台湾|TW|🇹🇼
+#   filter: (?i)(家宽|住宅|原生\s*IP|家庭宽带|\bISP\b|\bRES\b|residential)
+#   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Home.svg
+#   include-all: true
+#   max-failed-times: 3
+#   name: 家宽节点
+#   proxies:
+#   - 家宽节点-自动选择
+#   timeout: 5000
+#   type: select
+#   url: https://www.apple.com/library/test/success.html
+# - empty-fallback: REJECT
 #   exclude-type: DIRECT
-#   icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/World_Map.png
+#   filter: (?i)(家宽|住宅|原生\s*IP|家庭宽带|\bISP\b|\bRES\b|residential)
+#   hidden: true
+#   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Auto.svg
 #   include-all: true
 #   interval: 600
 #   lazy: true
 #   max-failed-times: 3
+#   name: 家宽节点-自动选择
+#   timeout: 5000
+#   tolerance: 50
+#   type: url-test
+#   url: https://www.apple.com/library/test/success.html
+# - empty-fallback: REJECT
+#   exclude-filter: (?i)(🇭🇰|香港|(?<![A-Za-z])HKG?(?![A-Za-z])|hong\s*kong|🇯🇵|日本|东京|大阪|京都|(?<![A-Za-z])JPN?(?![A-Za-z])|japan|🇺🇸|美国|纽约|洛杉矶|旧金山|芝加哥|休斯顿|迈阿密|西雅图|波士顿|华盛顿|拉斯维加斯|圣何塞|(?<![A-Za-z])USA?(?![A-Za-z])|america|united\s*states|🇸🇬|新加坡|狮城|(?<![A-Za-z])SGP?(?![A-Za-z])|singapore|🇹🇼|台湾|台北|高雄|(?<![A-Za-z])TWN?(?![A-Za-z])|taiwan)
+#   exclude-type: DIRECT
+#   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/WorldMap.svg
+#   include-all: true
+#   max-failed-times: 3
 #   name: 其他节点
 #   proxies:
 #   - 其他节点-自动选择
-#   timeout: 3000
+#   timeout: 5000
 #   type: select
-#   url: https://g.cn/generate_204
+#   url: https://www.apple.com/library/test/success.html
 # - empty-fallback: REJECT
-#   exclude-filter: 港|HK|🇭🇰|日本|JP|🇯🇵|美|US|🇺🇸|新加坡|SG|🇸🇬|台湾|TW|🇹🇼
+#   exclude-filter: (?i)(🇭🇰|香港|(?<![A-Za-z])HKG?(?![A-Za-z])|hong\s*kong|🇯🇵|日本|东京|大阪|京都|(?<![A-Za-z])JPN?(?![A-Za-z])|japan|🇺🇸|美国|纽约|洛杉矶|旧金山|芝加哥|休斯顿|迈阿密|西雅图|波士顿|华盛顿|拉斯维加斯|圣何塞|(?<![A-Za-z])USA?(?![A-Za-z])|america|united\s*states|🇸🇬|新加坡|狮城|(?<![A-Za-z])SGP?(?![A-Za-z])|singapore|🇹🇼|台湾|台北|高雄|(?<![A-Za-z])TWN?(?![A-Za-z])|taiwan)
 #   exclude-type: DIRECT
 #   hidden: true
-#   icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Auto.png
+#   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Auto.svg
 #   include-all: true
 #   interval: 600
 #   lazy: true
 #   max-failed-times: 3
 #   name: 其他节点-自动选择
-#   timeout: 3000
+#   timeout: 5000
 #   tolerance: 50
 #   type: url-test
-#   url: https://g.cn/generate_204
+#   url: https://www.apple.com/library/test/success.html
 
 # ==========================================================
 # rule-providers（从源文件直接提取）
@@ -470,14 +475,6 @@
 # ==========================================================
 #
 # rule-providers:
-#   adblockmihomolite:
-#     behavior: domain
-#     format: mrs
-#     interval: 86400
-#     path: ./ruleset/adblockmihomolite.mrs
-#     path-in-bundle: geo/geosite/category-ads-all.mrs
-#     type: http
-#     url: https://fastly.jsdelivr.net/gh/217heidai/adblockfilters@main/rules/adblockmihomolite.mrs
 #   ai:
 #     behavior: domain
 #     format: mrs
@@ -485,7 +482,7 @@
 #     path: ./ruleset/ai.mrs
 #     path-in-bundle: geo/geosite/category-ai-!cn.mrs
 #     type: http
-#     url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/category-ai-!cn.mrs
+#     url: https://fastly.jsdelivr.net/gh/appshubcc/bett-rules@meta/geo/geosite/category-ai-!cn.mrs
 #   apple_cn:
 #     behavior: domain
 #     format: mrs
@@ -493,7 +490,15 @@
 #     path: ./ruleset/apple@cn.mrs
 #     path-in-bundle: geo/geosite/apple@cn.mrs
 #     type: http
-#     url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/apple@cn.mrs
+#     url: https://fastly.jsdelivr.net/gh/appshubcc/bett-rules@meta/geo/geosite/apple@cn.mrs
+#   category-ads:
+#     behavior: domain
+#     format: mrs
+#     interval: 86400
+#     path: ./ruleset/category-ads.mrs
+#     path-in-bundle: geo/geosite/category-ads.mrs
+#     type: http
+#     url: https://fastly.jsdelivr.net/gh/appshubcc/bett-rules@meta/geo/geosite/category-ads.mrs
 #   cn:
 #     behavior: domain
 #     format: mrs
@@ -501,15 +506,7 @@
 #     path: ./ruleset/cn.mrs
 #     path-in-bundle: geo/geosite/cn.mrs
 #     type: http
-#     url: https://fastly.jsdelivr.net/gh/wwqgtxx/clash-rules@release/direct.mrs
-#   cn_additional:
-#     behavior: domain
-#     format: mrs
-#     interval: 86400
-#     path: ./ruleset/cn-additional-list.mrs
-#     path-in-bundle: geo/geosite/cn.mrs
-#     type: http
-#     url: https://static-file-global.353355.xyz/rules/cn-additional-list.mrs
+#     url: https://fastly.jsdelivr.net/gh/appshubcc/bett-rules@meta/geo/geosite/cn.mrs
 #   cn_ip:
 #     behavior: ipcidr
 #     format: mrs
@@ -517,23 +514,23 @@
 #     path: ./ruleset/cn_ip.mrs
 #     path-in-bundle: geo/geoip/cn.mrs
 #     type: http
-#     url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/cn.mrs
-#   epicgames:
+#     url: https://fastly.jsdelivr.net/gh/appshubcc/bett-rules@meta/geo/geoip/cn.mrs
+#   douyin:
 #     behavior: domain
 #     format: mrs
 #     interval: 86400
-#     path: ./ruleset/epicgames.mrs
-#     path-in-bundle: geo/geosite/epicgames.mrs
+#     path: ./ruleset/douyin.mrs
+#     path-in-bundle: geo/geosite/douyin.mrs
 #     type: http
-#     url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/epicgames.mrs
+#     url: https://fastly.jsdelivr.net/gh/appshubcc/bett-rules@meta/geo/geosite/douyin.mrs
 #   fakeip_filter:
 #     behavior: domain
 #     format: mrs
 #     interval: 86400
 #     path: ./ruleset/fakeip-filter.mrs
-#     path-in-bundle: geo/geosite/private.mrs
+#     path-in-bundle: geo/geosite/fakeip-filter.mrs
 #     type: http
-#     url: https://fastly.jsdelivr.net/gh/wwqgtxx/clash-rules@release/fakeip-filter.mrs
+#     url: https://fastly.jsdelivr.net/gh/appshubcc/bett-rules@meta/geo/geosite/fakeip-filter.mrs
 #   games_cn:
 #     behavior: domain
 #     format: mrs
@@ -541,15 +538,31 @@
 #     path: ./ruleset/category-games@cn.mrs
 #     path-in-bundle: geo/geosite/category-games@cn.mrs
 #     type: http
-#     url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/category-games@cn.mrs
-#   gfw:
+#     url: https://fastly.jsdelivr.net/gh/appshubcc/bett-rules@meta/geo/geosite/category-games@cn.mrs
+#   games_download_cn:
 #     behavior: domain
 #     format: mrs
 #     interval: 86400
-#     path: ./ruleset/gfw.mrs
-#     path-in-bundle: geo/geosite/gfw.mrs
+#     path: ./ruleset/category-game-platforms-download@cn.mrs
+#     path-in-bundle: geo/geosite/category-game-platforms-download@cn.mrs
 #     type: http
-#     url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/gfw.mrs
+#     url: https://fastly.jsdelivr.net/gh/appshubcc/bett-rules@meta/geo/geosite/category-game-platforms-download@cn.mrs
+#   geolocation-!cn:
+#     behavior: domain
+#     format: mrs
+#     interval: 86400
+#     path: ./ruleset/geolocation-!cn.mrs
+#     path-in-bundle: geo/geosite/geolocation-!cn.mrs
+#     type: http
+#     url: https://fastly.jsdelivr.net/gh/appshubcc/bett-rules@meta/geo/geosite/geolocation-!cn.mrs
+#   geolocation-cn:
+#     behavior: domain
+#     format: mrs
+#     interval: 86400
+#     path: ./ruleset/geolocation-cn.mrs
+#     path-in-bundle: geo/geosite/geolocation-cn.mrs
+#     type: http
+#     url: https://fastly.jsdelivr.net/gh/appshubcc/bett-rules@meta/geo/geosite/geolocation-cn.mrs
 #   google:
 #     behavior: domain
 #     format: mrs
@@ -557,7 +570,15 @@
 #     path: ./ruleset/google.mrs
 #     path-in-bundle: geo/geosite/google.mrs
 #     type: http
-#     url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/google.mrs
+#     url: https://fastly.jsdelivr.net/gh/appshubcc/bett-rules@meta/geo/geosite/google.mrs
+#   google_ip:
+#     behavior: ipcidr
+#     format: mrs
+#     interval: 86400
+#     path: ./ruleset/google_ip.mrs
+#     path-in-bundle: geo/geoip/google.mrs
+#     type: http
+#     url: https://fastly.jsdelivr.net/gh/appshubcc/bett-rules@meta/geo/geoip/google.mrs
 #   microsoft_cn:
 #     behavior: domain
 #     format: mrs
@@ -565,7 +586,15 @@
 #     path: ./ruleset/microsoft@cn.mrs
 #     path-in-bundle: geo/geosite/microsoft@cn.mrs
 #     type: http
-#     url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/microsoft@cn.mrs
+#     url: https://fastly.jsdelivr.net/gh/appshubcc/bett-rules@meta/geo/geosite/microsoft@cn.mrs
+#   nvidia_cn:
+#     behavior: domain
+#     format: mrs
+#     interval: 86400
+#     path: ./ruleset/nvidia@cn.mrs
+#     path-in-bundle: geo/geosite/nvidia@cn.mrs
+#     type: http
+#     url: https://fastly.jsdelivr.net/gh/appshubcc/bett-rules@meta/geo/geosite/nvidia@cn.mrs
 #   private:
 #     behavior: domain
 #     format: mrs
@@ -573,7 +602,7 @@
 #     path: ./ruleset/private.mrs
 #     path-in-bundle: geo/geosite/private.mrs
 #     type: http
-#     url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/private.mrs
+#     url: https://fastly.jsdelivr.net/gh/appshubcc/bett-rules@meta/geo/geosite/private.mrs
 #   private_ip:
 #     behavior: ipcidr
 #     format: mrs
@@ -581,7 +610,31 @@
 #     path: ./ruleset/private_ip.mrs
 #     path-in-bundle: geo/geoip/private.mrs
 #     type: http
-#     url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/private.mrs
+#     url: https://fastly.jsdelivr.net/gh/appshubcc/bett-rules@meta/geo/geoip/private.mrs
+#   steam:
+#     behavior: domain
+#     format: mrs
+#     interval: 86400
+#     path: ./ruleset/steam.mrs
+#     path-in-bundle: geo/geosite/steam.mrs
+#     type: http
+#     url: https://fastly.jsdelivr.net/gh/appshubcc/bett-rules@meta/geo/geosite/steam.mrs
+#   steam_ip:
+#     behavior: ipcidr
+#     format: mrs
+#     interval: 86400
+#     path: ./ruleset/steam_ip.mrs
+#     path-in-bundle: geo/geoip/steam.mrs
+#     type: http
+#     url: https://fastly.jsdelivr.net/gh/appshubcc/bett-rules@meta/geo/geoip/steam.mrs
+#   synology:
+#     behavior: domain
+#     format: mrs
+#     interval: 86400
+#     path: ./ruleset/synology.mrs
+#     path-in-bundle: geo/geosite/synology.mrs
+#     type: http
+#     url: https://fastly.jsdelivr.net/gh/appshubcc/bett-rules@meta/geo/geosite/synology.mrs
 #   telegram:
 #     behavior: domain
 #     format: mrs
@@ -589,7 +642,7 @@
 #     path: ./ruleset/telegram.mrs
 #     path-in-bundle: geo/geosite/telegram.mrs
 #     type: http
-#     url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/telegram.mrs
+#     url: https://fastly.jsdelivr.net/gh/appshubcc/bett-rules@meta/geo/geosite/telegram.mrs
 #   telegram_ip:
 #     behavior: ipcidr
 #     format: mrs
@@ -597,7 +650,7 @@
 #     path: ./ruleset/telegram_ip.mrs
 #     path-in-bundle: geo/geoip/telegram.mrs
 #     type: http
-#     url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/telegram.mrs
+#     url: https://fastly.jsdelivr.net/gh/appshubcc/bett-rules@meta/geo/geoip/telegram.mrs
 
 # ==========================================================
 # rules（从源文件直接提取）
@@ -611,24 +664,34 @@
 # ==========================================================
 #
 # rules:
-# - AND,((NETWORK,UDP),(DST-PORT,443),(NOT,((OR,((RULE-SET,cn_additional),(RULE-SET,cn_ip,no-resolve)))))),REJECT
-# - RULE-SET,private,直连
-# - RULE-SET,private_ip,直连,no-resolve
+# - RULE-SET,category-ads,AdBlock
+# - RULE-SET,private,DIRECT
+# - RULE-SET,private_ip,DIRECT,no-resolve
+# - RULE-SET,geolocation-cn,直连
 # - RULE-SET,games_cn,直连
-# - RULE-SET,epicgames,直连
+# - RULE-SET,games_download_cn,直连
+# - RULE-SET,synology,直连
+# - RULE-SET,nvidia_cn,直连
 # - RULE-SET,apple_cn,直连
 # - RULE-SET,microsoft_cn,直连
 # - DOMAIN,fsend.cn,直连
 # - DOMAIN,international-gfe.download.nvidia.com,直连
-# - RULE-SET,adblockmihomolite,AdBlock
+# - DOMAIN-SUFFIX,ctaiot.com,直连
+# - RULE-SET,google,Google
 # - RULE-SET,ai,AI
+# - DOMAIN,cdn.usefathom.com,AI
+# - DOMAIN-SUFFIX,intercom.io,AI
+# - DOMAIN-SUFFIX,intercomcdn.com,AI
 # - RULE-SET,telegram,Telegram
-# - RULE-SET,telegram_ip,Telegram,no-resolve
-# - RULE-SET,google,默认代理
-# - RULE-SET,gfw,默认代理
-# - RULE-SET,cn_additional,直连
+# - RULE-SET,steam,Steam
+# - RULE-SET,geolocation-!cn,默认代理
 # - RULE-SET,cn_ip,直连
+# - RULE-SET,private_ip,DIRECT
+# - RULE-SET,google_ip,Google
+# - RULE-SET,telegram_ip,Telegram
+# - RULE-SET,steam_ip,Steam
 # - MATCH,漏网之鱼
+# - NETWORK,UDP,REJECT
 
 # ==========================================================
 # dns（从源文件直接提取）
@@ -641,26 +704,35 @@
 # dns:
 #   cache-algorithm: arc
 #   default-nameserver:
-#   - 223.5.5.5
-#   - 119.29.29.29
-#   direct-nameserver:
-#   - system
-#   - 223.5.5.5
-#   - 119.29.29.29
+#   - 114.114.114.114#DIRECT
+#   - tls://223.5.5.5#DIRECT
+#   - https://1.12.12.12/dns-query#DIRECT
+#   direct-nameserver: &id001
+#   - 223.5.5.5#DIRECT
+#   - 119.29.29.29#DIRECT
+#   direct-nameserver-follow-policy: true
 #   enable: true
 #   enhanced-mode: fake-ip
 #   fake-ip-filter:
 #   - rule-set:private
 #   - rule-set:fakeip_filter
-#   fake-ip-range: 198.18.0.1/16
+#   - rule-set:cn
+#   fake-ip-range: 198.18.0.1/15
+#   fake-ip-range6: 2001:2::1/48
 #   ipv6: true
 #   nameserver:
-#   - https://dns.cloudflare.com/dns-query#默认代理
+#   - 1.1.1.1#默认代理
 #   - https://dns.google/dns-query#默认代理
 #   nameserver-policy:
-#     rule-set:cn: &id001
-#     - https://dns.alidns.com/dns-query#DIRECT
-#     - https://doh.pub/dns-query#DIRECT
-#   proxy-server-nameserver: *id001
+#     '*': system
+#     rule-set:cn: *id001
+#     rule-set:douyin:
+#     - 180.184.1.1#DIRECT
+#     - 180.184.2.2#DIRECT
+#     rule-set:private: system
+#   proxy-server-nameserver:
+#   - 114.114.114.114#DIRECT
+#   - tls://223.5.5.5#DIRECT
+#   - https://doh.pub/dns-query#DIRECT
 #   use-hosts: true
 #   use-system-hosts: true

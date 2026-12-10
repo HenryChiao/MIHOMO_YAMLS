@@ -4,7 +4,7 @@
 
 | 文件名 | proxy-providers | Raw 链接 |
 | :--- | :--- | :--- |
-| **Clashmi.yaml** | 机场1、机场2、机场3 | [下载/查看](https://raw.githubusercontent.com/HenryChiao/MIHOMO_YAMLS/main/Overwrite/THENEWOPENCLASH/General_Config/bgpeer/Clashmi.yaml) |
+| **Clashmi.yaml** | 机场1、机场2、机场3 | [下载/查看](https://raw.githubusercontent.com/gogyt/MIHOMO_YAMLS/main/Overwrite/THENEWOPENCLASH/General_Config/bgpeer/Clashmi.yaml) |
 
 ---
 [🔙 返回总览](../README.md)

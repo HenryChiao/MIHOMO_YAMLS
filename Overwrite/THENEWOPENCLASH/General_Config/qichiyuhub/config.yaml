@@ -1,6 +1,6 @@
 # OpenClash 覆写模块 - config.yaml
-# 生成日期：2026-07-21
-# 源文件：https://raw.githubusercontent.com/HenryChiao/MIHOMO_YAMLS/main/THEYAMLS/General_Config/qichiyuhub/config.yaml
+# 生成日期：2026-12-10
+# 源文件：https://raw.githubusercontent.com/gogyt/MIHOMO_YAMLS/main/THEYAMLS/General_Config/qichiyuhub/config.yaml
 # 格式：新版 OpenClash [YAML] 块覆写
 #
 # 本文件仅包含 [YAML] 块覆写内容，不含任何 [General] 插件设置。
@@ -88,10 +88,10 @@
 #       enable: true
 #       interval: 300
 #       url: https://www.gstatic.com/generate_204
-#     interval: 86400
+#     interval: 0
 #     proxy: 直连
 #     type: http
-#     url: 机场订阅填到这里，两端引号不要去掉，不要填写到下方链接里去！！
+#     url: 订阅url
 
 # ==========================================================
 # proxy-groups（从源文件直接提取）
@@ -156,7 +156,7 @@
 #   - 🌐 全部节点
 #   - 直连
 #   type: select
-# - name: 🤖 ChatGPT
+# - name: 🤖 AI
 #   proxies:
 #   - 🔯 日本故转
 #   - 🔯 狮城故转
@@ -278,10 +278,46 @@
 #   - 🌐 全部节点
 #   - 直连
 #   type: select
-# - name: 💶 PayPal
+# - name: 💶 Wallet
 #   proxies:
 #   - 🔯 日本故转
 #   - 🔯 香港故转
+#   - 🔯 狮城故转
+#   - 🔯 美国故转
+#   - ♻️ 香港自动
+#   - ♻️ 日本自动
+#   - ♻️ 狮城自动
+#   - ♻️ 美国自动
+#   - ♻️ 自动选择
+#   - 🇭🇰 香港节点
+#   - 🇯🇵 日本节点
+#   - 🇸🇬 狮城节点
+#   - 🇺🇲 美国节点
+#   - 🌐 全部节点
+#   - 直连
+#   type: select
+# - name: 🎮 Steam
+#   proxies:
+#   - 🔯 香港故转
+#   - 🔯 日本故转
+#   - 🔯 狮城故转
+#   - 🔯 美国故转
+#   - ♻️ 香港自动
+#   - ♻️ 日本自动
+#   - ♻️ 狮城自动
+#   - ♻️ 美国自动
+#   - ♻️ 自动选择
+#   - 🇭🇰 香港节点
+#   - 🇯🇵 日本节点
+#   - 🇸🇬 狮城节点
+#   - 🇺🇲 美国节点
+#   - 🌐 全部节点
+#   - 直连
+#   type: select
+# - name: 🍎 Apple
+#   proxies:
+#   - 🔯 香港故转
+#   - 🔯 日本故转
 #   - 🔯 狮城故转
 #   - 🔯 美国故转
 #   - ♻️ 香港自动
@@ -393,144 +429,180 @@
 # ==========================================================
 #
 # rule-providers:
-#   ai:
+#   ai_domain:
 #     behavior: domain
 #     format: mrs
 #     interval: 86400
 #     type: http
-#     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ai-!cn.mrs
+#     url: https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/category-ai-!cn.mrs
 #   apple_domain:
 #     behavior: domain
 #     format: mrs
 #     interval: 86400
 #     type: http
-#     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/apple.mrs
+#     url: https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/apple.mrs
 #   apple_ip:
 #     behavior: ipcidr
 #     format: mrs
 #     interval: 86400
 #     type: http
-#     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo-lite/geoip/apple.mrs
+#     url: https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo-lite/geoip/apple.mrs
+#   applecn_domain:
+#     behavior: domain
+#     format: mrs
+#     interval: 86400
+#     type: http
+#     url: https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/apple@cn.mrs
+#   binance_domain:
+#     behavior: domain
+#     format: mrs
+#     interval: 86400
+#     type: http
+#     url: https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/binance.mrs
+#   cn!_domain:
+#     behavior: domain
+#     format: mrs
+#     interval: 86400
+#     type: http
+#     url: https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/geolocation-!cn.mrs
 #   cn_domain:
 #     behavior: domain
 #     format: mrs
 #     interval: 86400
 #     type: http
-#     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/cn.mrs
+#     url: https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/cn.mrs
 #   cn_ip:
 #     behavior: ipcidr
 #     format: mrs
 #     interval: 86400
 #     type: http
-#     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/cn.mrs
-#   fakeipfilter_domain:
+#     url: https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geoip/cn.mrs
+#   fakeipfilter_!cn:
 #     behavior: domain
-#     format: mrs
+#     format: text
 #     interval: 86400
 #     type: http
-#     url: https://raw.githubusercontent.com/wwqgtxx/clash-rules/release/fakeip-filter.mrs
-#   geolocation-!cn:
+#     url: https://raw.githubusercontent.com/qichiyuhub/rule/refs/heads/main/rules/fakeipfilter-!cn.list
+#   fakeipfilter_cn:
 #     behavior: domain
-#     format: mrs
+#     format: text
 #     interval: 86400
 #     type: http
-#     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/geolocation-!cn.mrs
+#     url: https://raw.githubusercontent.com/qichiyuhub/rule/refs/heads/main/rules/fakeipfilter-cn.list
 #   github_domain:
 #     behavior: domain
 #     format: mrs
 #     interval: 86400
 #     type: http
-#     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/github.mrs
+#     url: https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/github.mrs
 #   google_domain:
 #     behavior: domain
 #     format: mrs
 #     interval: 86400
 #     type: http
-#     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/google.mrs
+#     url: https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/google.mrs
 #   google_ip:
 #     behavior: ipcidr
 #     format: mrs
 #     interval: 86400
 #     type: http
-#     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/google.mrs
+#     url: https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geoip/google.mrs
 #   microsoft_domain:
 #     behavior: domain
 #     format: mrs
 #     interval: 86400
 #     type: http
-#     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/microsoft.mrs
+#     url: https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/microsoft.mrs
+#   microsoftcn_domain:
+#     behavior: domain
+#     format: mrs
+#     interval: 86400
+#     type: http
+#     url: https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/microsoft@cn.mrs
 #   netflix_domain:
 #     behavior: domain
 #     format: mrs
 #     interval: 86400
 #     type: http
-#     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/netflix.mrs
+#     url: https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/netflix.mrs
 #   netflix_ip:
 #     behavior: ipcidr
 #     format: mrs
 #     interval: 86400
 #     type: http
-#     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/netflix.mrs
+#     url: https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geoip/netflix.mrs
+#   okx_domain:
+#     behavior: domain
+#     format: mrs
+#     interval: 86400
+#     type: http
+#     url: https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/okx.mrs
 #   onedrive_domain:
 #     behavior: domain
 #     format: mrs
 #     interval: 86400
 #     type: http
-#     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/onedrive.mrs
+#     url: https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/onedrive.mrs
 #   paypal_domain:
 #     behavior: domain
 #     format: mrs
 #     interval: 86400
 #     type: http
-#     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/paypal.mrs
+#     url: https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/paypal.mrs
 #   private_domain:
 #     behavior: domain
 #     format: mrs
 #     interval: 86400
 #     type: http
-#     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/private.mrs
+#     url: https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/private.mrs
 #   private_ip:
 #     behavior: ipcidr
 #     format: mrs
 #     interval: 86400
 #     type: http
-#     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/private.mrs
-#   proxylite:
-#     behavior: classical
-#     format: text
-#     interval: 86400
-#     type: http
-#     url: https://raw.githubusercontent.com/qichiyuhub/rule/refs/heads/main/rules/proxy.list
-#   speedtest_domain:
+#     url: https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geoip/private.mrs
+#   steam_domain:
 #     behavior: domain
 #     format: mrs
 #     interval: 86400
 #     type: http
-#     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/ookla-speedtest.mrs
+#     url: https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/steam.mrs
+#   steamcn_domain:
+#     behavior: domain
+#     format: mrs
+#     interval: 86400
+#     type: http
+#     url: https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/steam@cn.mrs
 #   telegram_domain:
 #     behavior: domain
 #     format: mrs
 #     interval: 86400
 #     type: http
-#     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/telegram.mrs
+#     url: https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/telegram.mrs
 #   telegram_ip:
 #     behavior: ipcidr
 #     format: mrs
 #     interval: 86400
 #     type: http
-#     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/telegram.mrs
+#     url: https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geoip/telegram.mrs
 #   tiktok_domain:
 #     behavior: domain
 #     format: mrs
 #     interval: 86400
 #     type: http
-#     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/tiktok.mrs
+#     url: https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/tiktok.mrs
+#   usd_domain:
+#     behavior: domain
+#     format: mrs
+#     interval: 86400
+#     type: http
+#     url: https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/category-cryptocurrency.mrs
 #   youtube_domain:
 #     behavior: domain
 #     format: mrs
 #     interval: 86400
 #     type: http
-#     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/youtube.mrs
+#     url: https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/youtube.mrs
 
 # ==========================================================
 # rules（从源文件直接提取）
@@ -544,27 +616,32 @@
 # ==========================================================
 #
 # rules:
+# - AND,((RULE-SET,cn!_domain),(DST-PORT,443),(NETWORK,UDP)),REJECT
 # - RULE-SET,private_ip,直连,no-resolve
 # - RULE-SET,private_domain,直连
-# - DOMAIN-SUFFIX,qichiyu.com,🚀 默认代理
-# - RULE-SET,proxylite,🚀 默认代理
-# - RULE-SET,ai,🤖 ChatGPT
-# - RULE-SET,github_domain,👨🏿‍💻 GitHub
+# - RULE-SET,ai_domain,🤖 AI
 # - RULE-SET,youtube_domain,📹 YouTube
 # - RULE-SET,google_domain,🍀 Google
+# - RULE-SET,github_domain,👨🏿‍💻 GitHub
 # - RULE-SET,onedrive_domain,🐬 OneDrive
+# - RULE-SET,microsoftcn_domain,直连
 # - RULE-SET,microsoft_domain,🪟 Microsoft
-# - RULE-SET,apple_domain,直连
-# - RULE-SET,tiktok_domain,🎵 TikTok
+# - RULE-SET,applecn_domain,直连
+# - RULE-SET,apple_domain,🍎 Apple
 # - RULE-SET,telegram_domain,📲 Telegram
+# - RULE-SET,tiktok_domain,🎵 TikTok
 # - RULE-SET,netflix_domain,🎥 NETFLIX
-# - RULE-SET,paypal_domain,💶 PayPal
-# - RULE-SET,apple_ip,直连
+# - RULE-SET,paypal_domain,💶 Wallet
+# - RULE-SET,binance_domain,💶 Wallet
+# - RULE-SET,okx_domain,💶 Wallet
+# - RULE-SET,usd_domain,💶 Wallet
+# - RULE-SET,steamcn_domain,直连
+# - RULE-SET,steam_domain,🎮 Steam
+# - RULE-SET,cn!_domain,🚀 默认代理
 # - RULE-SET,google_ip,🍀 Google
-# - RULE-SET,netflix_ip,🎥 NETFLIX
+# - RULE-SET,apple_ip,🍎 Apple
 # - RULE-SET,telegram_ip,📲 Telegram
-# - RULE-SET,geolocation-!cn,🚀 默认代理
-# - RULE-SET,cn_domain,直连
+# - RULE-SET,netflix_ip,🎥 NETFLIX
 # - RULE-SET,cn_ip,直连
 # - MATCH,🐟 漏网之鱼
 
@@ -579,19 +656,17 @@
 # dns:
 #   cache-algorithm: arc
 #   default-nameserver:
-#   - https://223.5.5.5/dns-query
+#   - 223.5.5.5
 #   enable: true
 #   enhanced-mode: fake-ip
 #   fake-ip-filter:
-#   - rule-set:fakeipfilter_domain
+#   - '*'
+#   - +.lan
+#   - +.local
+#   - +.market.xiaomi.com
 #   fake-ip-filter-mode: blacklist
-#   fake-ip-range: 28.0.0.1/8
+#   fake-ip-range: 198.18.0.0/16
 #   ipv6: false
-#   listen: 0.0.0.0:1053
 #   nameserver:
 #   - https://dns.alidns.com/dns-query
 #   - https://doh.pub/dns-query
-#   proxy-server-nameserver:
-#   - https://dns.alidns.com/dns-query
-#   - https://doh.pub/dns-query
-#   respect-rules: true

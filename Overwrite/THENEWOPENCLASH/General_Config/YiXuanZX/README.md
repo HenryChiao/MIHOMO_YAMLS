@@ -4,7 +4,7 @@
 
 | 文件名 | proxy-providers | Raw 链接 |
 | :--- | :--- | :--- |
-| **mihomo.yaml** | provider1 | [下载/查看](https://raw.githubusercontent.com/HenryChiao/MIHOMO_YAMLS/main/Overwrite/THENEWOPENCLASH/General_Config/YiXuanZX/mihomo.yaml) |
+| **mihomo.yaml** | provider1 | [下载/查看](https://raw.githubusercontent.com/gogyt/MIHOMO_YAMLS/main/Overwrite/THENEWOPENCLASH/General_Config/YiXuanZX/mihomo.yaml) |
 
 ---
 [🔙 返回总览](../README.md)

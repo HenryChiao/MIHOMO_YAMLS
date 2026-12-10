@@ -1,6 +1,6 @@
 # OpenClash 覆写模块 - Clashmi.yaml
-# 生成日期：2026-07-21
-# 源文件：https://raw.githubusercontent.com/HenryChiao/MIHOMO_YAMLS/main/THEYAMLS/General_Config/bgpeer/Clashmi.yaml
+# 生成日期：2026-12-10
+# 源文件：https://raw.githubusercontent.com/gogyt/MIHOMO_YAMLS/main/THEYAMLS/General_Config/bgpeer/Clashmi.yaml
 # 格式：新版 OpenClash [YAML] 块覆写
 #
 # 本文件仅包含 [YAML] 块覆写内容，不含任何 [General] 插件设置。
@@ -92,21 +92,21 @@
 #     override:
 #       additional-prefix: ¹
 #     type: http
-#     url: '#机场订阅'
+#     url: '#填自己机场订阅'
 #   机场2:
 #     health-check: *id001
 #     interval: 3600
 #     override:
 #       additional-prefix: ²
 #     type: http
-#     url: '#机场订阅'
+#     url: '#填自己机场订阅'
 #   机场3:
 #     health-check: *id001
 #     interval: 3600
 #     override:
 #       additional-prefix: ³
 #     type: http
-#     url: '#机场订阅'
+#     url: '#填自己机场订阅'
 
 # ==========================================================
 # proxy-groups（从源文件直接提取）
@@ -117,9 +117,10 @@
 # ==========================================================
 #
 # proxy-groups:
-# - exclude-type: direct
+# - exclude-filter: 🇨🇳|\bCN\b|\bcn\b|中国大陆
+#   exclude-type: direct
 #   filter: .*
-#   icon: https://gh-proxy.com/https://raw.githubusercontent.com/bgpeer/icons/main/color/global_1.png
+#   icon: https://gh-proxy.com/https://raw.githubusercontent.com/bgpeer/icons/main/color/global.png
 #   include-all: true
 #   interval: 120
 #   name: 🌍全球加速
@@ -135,7 +136,8 @@
 #   timeout: 5000
 #   type: select
 #   url: https://www.gstatic.com/generate_204
-# - exclude-type: direct
+# - exclude-filter: 🇨🇳|\bCN\b|\bcn\b|中国大陆
+#   exclude-type: direct
 #   filter: .*
 #   icon: https://gh-proxy.com/https://raw.githubusercontent.com/bgpeer/icons/main/color/douyin_1.png
 #   include-all: true
@@ -152,84 +154,96 @@
 #   - 🇺🇸美国随机
 #   - 🎯直连
 #   type: select
-# - exclude-type: direct
+# - exclude-filter: 🇨🇳|\bCN\b|\bcn\b|中国大陆
+#   exclude-type: direct
 #   filter: .*
 #   icon: https://gh-proxy.com/https://raw.githubusercontent.com/bgpeer/icons/main/color/tiktok_1.png
 #   include-all: true
 #   name: 🎬TikTok
 #   proxies: *id001
 #   type: select
-# - exclude-type: direct
+# - exclude-filter: 🇨🇳|\bCN\b|\bcn\b|中国大陆
+#   exclude-type: direct
 #   filter: .*
 #   icon: https://gh-proxy.com/https://raw.githubusercontent.com/bgpeer/icons/main/color/game_2.png
 #   include-all: true
 #   name: 🎮国际游戏
 #   proxies: *id001
 #   type: select
-# - exclude-type: direct
+# - exclude-filter: 🇨🇳|\bCN\b|\bcn\b|中国大陆
+#   exclude-type: direct
 #   filter: .*
 #   icon: https://gh-proxy.com/https://raw.githubusercontent.com/bgpeer/icons/main/color/telegram.png
 #   include-all: true
 #   name: 💻Telegram
 #   proxies: *id001
 #   type: select
-# - exclude-type: direct
+# - exclude-filter: 🇨🇳|\bCN\b|\bcn\b|中国大陆
+#   exclude-type: direct
 #   filter: .*
 #   icon: https://gh-proxy.com/https://raw.githubusercontent.com/bgpeer/icons/main/color/chatgpt.png
 #   include-all: true
 #   name: 🧠OpenAI
 #   proxies: *id001
 #   type: select
-# - exclude-type: direct
+# - exclude-filter: 🇨🇳|\bCN\b|\bcn\b|中国大陆
+#   exclude-type: direct
 #   filter: .*
 #   icon: https://gh-proxy.com/https://raw.githubusercontent.com/bgpeer/icons/main/color/claude_1.png
 #   include-all: true
 #   name: 🤖Claude
 #   proxies: *id001
 #   type: select
-# - exclude-type: direct
+# - exclude-filter: 🇨🇳|\bCN\b|\bcn\b|中国大陆
+#   exclude-type: direct
 #   filter: .*
 #   icon: https://gh-proxy.com/https://raw.githubusercontent.com/bgpeer/icons/main/color/paypal_1.png
 #   include-all: true
 #   name: 💳PayPal
 #   proxies: *id001
 #   type: select
-# - exclude-type: direct
+# - exclude-filter: 🇨🇳|\bCN\b|\bcn\b|中国大陆
+#   exclude-type: direct
 #   filter: .*
 #   icon: https://gh-proxy.com/https://raw.githubusercontent.com/bgpeer/icons/main/color/google_1.png
 #   include-all: true
 #   name: 🌐Google服务
 #   proxies: *id001
 #   type: select
-# - exclude-type: direct
+# - exclude-filter: 🇨🇳|\bCN\b|\bcn\b|中国大陆
+#   exclude-type: direct
 #   filter: .*
 #   icon: https://gh-proxy.com/https://raw.githubusercontent.com/bgpeer/icons/main/color/meta.png
 #   include-all: true
 #   name: 📱Meta
 #   proxies: *id001
 #   type: select
-# - exclude-type: direct
+# - exclude-filter: 🇨🇳|\bCN\b|\bcn\b|中国大陆
+#   exclude-type: direct
 #   filter: .*
 #   icon: https://gh-proxy.com/https://raw.githubusercontent.com/bgpeer/icons/main/color/x.png
 #   include-all: true
 #   name: 🐦X
 #   proxies: *id001
 #   type: select
-# - exclude-type: direct
+# - exclude-filter: 🇨🇳|\bCN\b|\bcn\b|中国大陆
+#   exclude-type: direct
 #   filter: .*
 #   icon: https://gh-proxy.com/https://raw.githubusercontent.com/bgpeer/icons/main/color/netflix.png
 #   include-all: true
 #   name: 📽️Netflix
 #   proxies: *id001
 #   type: select
-# - exclude-type: direct
+# - exclude-filter: 🇨🇳|\bCN\b|\bcn\b|中国大陆
+#   exclude-type: direct
 #   filter: .*
 #   icon: https://gh-proxy.com/https://raw.githubusercontent.com/bgpeer/icons/main/color/github.png
 #   include-all: true
 #   name: 😈GitHub
 #   proxies: *id001
 #   type: select
-# - exclude-type: direct
+# - exclude-filter: 🇨🇳|\bCN\b|\bcn\b|中国大陆
+#   exclude-type: direct
 #   filter: .*
 #   icon: https://gh-proxy.com/https://raw.githubusercontent.com/bgpeer/icons/main/color/microsoft.png
 #   include-all: true
@@ -246,28 +260,32 @@
 #   - 🇰🇷韩国随机
 #   - 🇺🇸美国随机
 #   type: select
-# - exclude-type: direct
+# - exclude-filter: 🇨🇳|\bCN\b|\bcn\b|中国大陆
+#   exclude-type: direct
 #   filter: .*
 #   icon: https://gh-proxy.com/https://raw.githubusercontent.com/bgpeer/icons/main/color/apple.png
 #   include-all: true
 #   name: 🍎苹果服务
 #   proxies: *id002
 #   type: select
-# - exclude-type: direct
+# - exclude-filter: 🇨🇳|\bCN\b|\bcn\b|中国大陆
+#   exclude-type: direct
 #   filter: .*
 #   icon: https://gh-proxy.com/https://raw.githubusercontent.com/bgpeer/icons/main/color/cryptocurrency.png
 #   include-all: true
 #   name: 💰加密货币
 #   proxies: *id002
 #   type: select
-# - exclude-type: direct
+# - exclude-filter: 🇨🇳|\bCN\b|\bcn\b|中国大陆
+#   exclude-type: direct
 #   filter: .*
 #   icon: https://gh-proxy.com/https://raw.githubusercontent.com/bgpeer/icons/main/color/bilibili_2.png
 #   include-all: true
 #   name: 📺哔哩哔哩
 #   proxies: *id002
 #   type: select
-# - exclude-type: direct
+# - exclude-filter: 🇨🇳|\bCN\b|\bcn\b|中国大陆
+#   exclude-type: direct
 #   filter: .*
 #   icon: https://gh-proxy.com/https://raw.githubusercontent.com/bgpeer/icons/main/color/xiaohongshu_1.png
 #   include-all: true
@@ -280,10 +298,14 @@
 #   - 🎯直连
 #   - 🌍全球加速
 #   type: select
-# - icon: https://gh-proxy.com/https://raw.githubusercontent.com/bgpeer/icons/main/color/china.png
+# - exclude-filter: 🇭🇰|🇹🇼|🇯🇵|🇸🇬|🇰🇷|🇺🇸|香港|深港|沪港|京港|Hong|台湾|台灣|Taiwan|日本|Japan|新加坡|Singapore|韩国|Korea|美国|America
+#   filter: 🇨🇳|\bCN\b|\bcn\b|中国大陆
+#   icon: https://gh-proxy.com/https://raw.githubusercontent.com/bgpeer/icons/main/color/china.png
+#   include-all: true
 #   name: 🎯直连
 #   proxies:
 #   - DIRECT
+#   - 🇨🇳中国随机
 #   - 🌍全球加速
 #   type: select
 #   url: http://connect.rom.miui.com/generate_204
@@ -293,7 +315,8 @@
 #   - 🌍全球加速
 #   - 🎯直连
 #   type: select
-# - exclude-type: direct
+# - exclude-filter: 🇨🇳|\bCN\b|\bcn\b|中国大陆
+#   exclude-type: direct
 #   filter: .*
 #   icon: https://gh-proxy.com/https://raw.githubusercontent.com/bgpeer/icons/main/color/chainexport.png
 #   include-all: true
@@ -396,7 +419,8 @@
 #   tolerance: 30
 #   type: url-test
 #   url: https://www.gstatic.com/generate_204
-# - exclude-type: direct
+# - exclude-filter: 🇨🇳|\bCN\b|\bcn\b|中国大陆
+#   exclude-type: direct
 #   filter: .*
 #   hidden: true
 #   icon: https://gh-proxy.com/https://raw.githubusercontent.com/bgpeer/icons/main/color/bypass.png
@@ -408,6 +432,19 @@
 #   tolerance: 30
 #   type: url-test
 #   url: https://www.gstatic.com/generate_204
+# - exclude-filter: 🇭🇰|🇹🇼|🇯🇵|🇸🇬|🇰🇷|🇺🇸|香港|深港|沪港|京港|Hong|台湾|台灣|Taiwan|日本|Japan|新加坡|Singapore|韩国|Korea|美国|America
+#   exclude-type: direct
+#   filter: 🇨🇳|\bCN\b|\bcn\b|中国大陆
+#   hidden: true
+#   icon: https://gh-proxy.com/https://raw.githubusercontent.com/bgpeer/icons/main/color/bypass.png
+#   include-all: true
+#   interval: 120
+#   lazy: true
+#   name: 🇨🇳中国随机
+#   timeout: 5000
+#   tolerance: 30
+#   type: url-test
+#   url: http://connect.rom.miui.com/generate_204
 
 # ==========================================================
 # rule-providers（从源文件直接提取）
@@ -418,17 +455,17 @@
 #
 # rule-providers:
 #   Alibaba:
-#     behavior: classical
-#     format: yaml
-#     interval: 86400
-#     type: http
-#     url: https://gh-proxy.com/https://raw.githubusercontent.com/bgpeer/rules/main/geo/geosite/alibaba.yaml
-#   Apple:
 #     behavior: domain
 #     format: mrs
 #     interval: 86400
 #     type: http
-#     url: https://gh-proxy.com/https://raw.githubusercontent.com/bgpeer/rules/main/geo/geosite/apple.mrs
+#     url: https://gh-proxy.com/https://raw.githubusercontent.com/bgpeer/rules/main/geo/geosite/alibaba.mrs
+#   Apple:
+#     behavior: classical
+#     format: yaml
+#     interval: 86400
+#     type: http
+#     url: https://gh-proxy.com/https://raw.githubusercontent.com/bgpeer/rules/main/geo/geosite/apple.yaml
 #   Claude-zj:
 #     behavior: classical
 #     format: yaml
@@ -454,11 +491,11 @@
 #     type: http
 #     url: https://gh-proxy.com/https://raw.githubusercontent.com/bgpeer/rules/main/geo/geosite/github.mrs
 #   Google-zj:
-#     behavior: classical
-#     format: yaml
+#     behavior: domain
+#     format: mrs
 #     interval: 86400
 #     type: http
-#     url: https://gh-proxy.com/https://raw.githubusercontent.com/bgpeer/rules/main/geo/geosite/google.yaml
+#     url: https://gh-proxy.com/https://raw.githubusercontent.com/bgpeer/rules/main/geo/geosite/google.mrs
 #   Microsoft:
 #     behavior: domain
 #     format: mrs
@@ -490,17 +527,17 @@
 #     type: http
 #     url: https://gh-proxy.com/https://raw.githubusercontent.com/bgpeer/rules/main/geo/geosite/telegram.yaml
 #   Tencent:
-#     behavior: classical
-#     format: yaml
+#     behavior: domain
+#     format: mrs
 #     interval: 86400
 #     type: http
-#     url: https://gh-proxy.com/https://raw.githubusercontent.com/bgpeer/rules/main/geo/geosite/tencent.yaml
+#     url: https://gh-proxy.com/https://raw.githubusercontent.com/bgpeer/rules/main/geo/geosite/tencent.mrs
 #   TikTok-zj:
-#     behavior: classical
-#     format: yaml
+#     behavior: domain
+#     format: mrs
 #     interval: 86400
 #     type: http
-#     url: https://gh-proxy.com/https://raw.githubusercontent.com/bgpeer/rules/main/geo/geosite/tiktok.yaml
+#     url: https://gh-proxy.com/https://raw.githubusercontent.com/bgpeer/rules/main/geo/geosite/tiktok.mrs
 #   bilibili:
 #     behavior: domain
 #     format: mrs
@@ -532,11 +569,11 @@
 #     type: http
 #     url: https://gh-proxy.com/https://raw.githubusercontent.com/bgpeer/rules/main/geo/geoip/cn.mrs
 #   douyin-zj:
-#     behavior: classical
-#     format: yaml
+#     behavior: domain
+#     format: mrs
 #     interval: 86400
 #     type: http
-#     url: https://gh-proxy.com/https://raw.githubusercontent.com/bgpeer/rules/main/geo/geosite/bytedance.yaml
+#     url: https://gh-proxy.com/https://raw.githubusercontent.com/bgpeer/rules/main/geo/geosite/bytedance.mrs
 #   fastly-ip:
 #     behavior: ipcidr
 #     format: mrs
@@ -676,8 +713,6 @@
 #   default-nameserver:
 #   - 223.5.5.5
 #   - 119.29.29.29
-#   - 114.114.114.114
-#   - 180.76.76.76
 #   direct-nameserver:
 #   - system
 #   direct-nameserver-follow-policy: true
@@ -699,28 +734,28 @@
 #   - rule-set:private
 #   fake-ip-filter-mode: blacklist
 #   fake-ip-range: 198.18.0.0/16
+#   fake-ip-range6: fc00::/18
 #   fake-ip-ttl: 60
 #   ipv6: true
 #   listen: 0.0.0.0:1053
 #   nameserver:
-#   - https://dns.alidns.com/dns-query
-#   - https://1.1.1.1/dns-query
-#   - https://doh.pub/dns-query
-#   - https://dns.google/dns-query
-#   - https://dns.quad9.net/dns-query
-#   - https://dns.adguard.com/dns-query
-#   - tls://cloudflare-dns.com:853
-#   - tls://dns.google:853
+#   - https://223.5.5.5/dns-query#🎯直连
+#   - https://doh.pub/dns-query#🎯直连
+#   - https://1.1.1.1/dns-query#🌍全球加速
+#   - https://8.8.8.8/dns-query#🌐Google服务
+#   - https://9.9.9.9/dns-query#🌍全球加速
+#   - tls://1.1.1.1:853#🌍全球加速
+#   - tls://8.8.8.8:853#🌐Google服务
 #   nameserver-policy:
 #     rule-set:Alibaba: &id002
-#     - https://dns.alidns.com/dns-query
-#     - https://doh.pub/dns-query
+#     - https://223.5.5.5/dns-query#🎯直连
+#     - https://doh.pub/dns-query#🎯直连
 #     rule-set:Apple: &id001
-#     - https://1.1.1.1/dns-query
-#     - https://dns.google/dns-query
-#     - https://dns.quad9.net/dns-query
-#     - tls://cloudflare-dns.com:853
-#     - tls://dns.google:853
+#     - https://1.1.1.1/dns-query#🌍全球加速
+#     - https://8.8.8.8/dns-query#🌐Google服务
+#     - https://9.9.9.9/dns-query#🌍全球加速
+#     - tls://1.1.1.1:853#🌍全球加速
+#     - tls://8.8.8.8:853#🌐Google服务
 #     rule-set:Claude-zj: *id001
 #     rule-set:Cryptocurrency: *id002
 #     rule-set:Facebook-zj: *id001
@@ -742,7 +777,8 @@
 #     rule-set:gfw: *id001
 #     rule-set:greatfire: *id001
 #     rule-set:icloud: *id001
-#     rule-set:private: *id002
+#     rule-set:private:
+#     - system
 #     rule-set:reject:
 #     - https://dns.adguard.com/dns-query
 #     rule-set:twitter: *id001
@@ -750,13 +786,8 @@
 #   prefer-h3: true
 #   proxy-server-nameserver:
 #   - https://1.1.1.1/dns-query
-#   - https://dns.google/dns-query
-#   - https://cloudflare-dns.com/dns-query
-#   - https://dns.quad9.net/dns-query
-#   - https://dns.adguard.com/dns-query
-#   - https://public.dns.iij.jp/dns-query
-#   - tls://cloudflare-dns.com:853
-#   - tls://dns.google:853
+#   - https://8.8.8.8/dns-query
+#   - https://9.9.9.9/dns-query
 #   respect-rules: true
 #   use-hosts: true
 #   use-system-hosts: true

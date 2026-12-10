@@ -1,6 +1,6 @@
 # OpenClash 覆写模块 - Seven1_fallback_Rule-Set.yaml
-# 生成日期：2026-07-21
-# 源文件：https://raw.githubusercontent.com/HenryChiao/MIHOMO_YAMLS/main/THEYAMLS/General_Config/Seven1echo/Seven1_fallback_Rule-Set.yaml
+# 生成日期：2026-12-10
+# 源文件：https://raw.githubusercontent.com/gogyt/MIHOMO_YAMLS/main/THEYAMLS/General_Config/Seven1echo/Seven1_fallback_Rule-Set.yaml
 # 格式：新版 OpenClash [YAML] 块覆写
 #
 # 本文件仅包含 [YAML] 块覆写内容，不含任何 [General] 插件设置。
@@ -132,8 +132,8 @@
 #   - 其他-手动
 #   - 国内直连
 #   type: select
-# - icon: https://github.com/Seven1echo/Yaml/raw/main/icons/ChatGPT.png
-#   name: ChatGPT
+# - icon: https://github.com/Seven1echo/Yaml/raw/main/icons/Ai.png
+#   name: AI
 #   proxies: &id001
 #   - 一键代理
 #   - 香港-故转
@@ -159,14 +159,6 @@
 #   - 欧洲-手动
 #   - 其他-手动
 #   - 国内直连
-#   type: select
-# - icon: https://github.com/Seven1echo/Yaml/raw/main/icons/Claude.png
-#   name: Claude
-#   proxies: *id001
-#   type: select
-# - icon: https://github.com/Seven1echo/Yaml/raw/main/icons/Gemini.png
-#   name: Gemini
-#   proxies: *id001
 #   type: select
 # - icon: https://github.com/Seven1echo/Yaml/raw/main/icons/YouTube.png
 #   name: YouTube
@@ -212,20 +204,20 @@
 #   name: Microsoft
 #   proxies: *id002
 #   type: select
-# - icon: https://github.com/Seven1echo/Yaml/raw/main/icons/AppleTV.png
-#   name: AppleTV
-#   proxies: *id001
-#   type: select
 # - icon: https://github.com/Seven1echo/Yaml/raw/main/icons/Apple.png
 #   name: Apple
 #   proxies: *id002
+#   type: select
+# - icon: https://github.com/Seven1echo/Yaml/raw/main/icons/Steam.png
+#   name: Steam
+#   proxies: *id001
 #   type: select
 # - icon: https://github.com/Seven1echo/Yaml/raw/main/icons/TikTok.png
 #   name: TikTok
 #   proxies: *id001
 #   type: select
-# - icon: https://github.com/Seven1echo/Yaml/raw/main/icons/Twitter.png
-#   name: Twitter(X)
+# - icon: https://github.com/Seven1echo/Yaml/raw/main/icons/X.png
+#   name: X
 #   proxies: *id001
 #   type: select
 # - icon: https://github.com/Seven1echo/Yaml/raw/main/icons/Telegram.png
@@ -262,211 +254,235 @@
 #   proxies:
 #   - DIRECT
 #   type: select
-# - hidden: true
+# - empty-fallback: REJECT
+#   hidden: true
 #   icon: https://github.com/Seven1echo/Yaml/raw/main/icons/HK.png
-#   interval: 60
+#   interval: 300
 #   lazy: false
-#   max-failed-times: 3
+#   max-failed-times: 2
 #   name: 香港-故转
 #   proxies:
 #   - 香港-手动
 #   - 香港-自动
-#   timeout: 2000
+#   timeout: 3000
 #   type: fallback
 #   url: https://www.gstatic.com/generate_204
-# - hidden: true
+# - empty-fallback: REJECT
+#   hidden: true
 #   icon: https://github.com/Seven1echo/Yaml/raw/main/icons/TW.png
-#   interval: 60
+#   interval: 300
 #   lazy: false
-#   max-failed-times: 3
+#   max-failed-times: 2
 #   name: 台湾-故转
 #   proxies:
 #   - 台湾-手动
 #   - 台湾-自动
-#   timeout: 2000
+#   timeout: 3000
 #   type: fallback
 #   url: https://www.gstatic.com/generate_204
-# - hidden: true
+# - empty-fallback: REJECT
+#   hidden: true
 #   icon: https://github.com/Seven1echo/Yaml/raw/main/icons/JP.png
-#   interval: 60
+#   interval: 300
 #   lazy: false
-#   max-failed-times: 3
+#   max-failed-times: 2
 #   name: 日本-故转
 #   proxies:
 #   - 日本-手动
 #   - 日本-自动
-#   timeout: 2000
+#   timeout: 3000
 #   type: fallback
 #   url: https://www.gstatic.com/generate_204
-# - hidden: true
+# - empty-fallback: REJECT
+#   hidden: true
 #   icon: https://github.com/Seven1echo/Yaml/raw/main/icons/SG.png
-#   interval: 60
+#   interval: 300
 #   lazy: false
-#   max-failed-times: 3
+#   max-failed-times: 2
 #   name: 新加坡-故转
 #   proxies:
 #   - 新加坡-手动
 #   - 新加坡-自动
-#   timeout: 2000
+#   timeout: 3000
 #   type: fallback
 #   url: https://www.gstatic.com/generate_204
-# - hidden: true
+# - empty-fallback: REJECT
+#   hidden: true
 #   icon: https://github.com/Seven1echo/Yaml/raw/main/icons/KR.png
-#   interval: 60
+#   interval: 300
 #   lazy: false
-#   max-failed-times: 3
+#   max-failed-times: 2
 #   name: 韩国-故转
 #   proxies:
 #   - 韩国-手动
 #   - 韩国-自动
-#   timeout: 2000
+#   timeout: 3000
 #   type: fallback
 #   url: https://www.gstatic.com/generate_204
-# - hidden: true
+# - empty-fallback: REJECT
+#   hidden: true
 #   icon: https://github.com/Seven1echo/Yaml/raw/main/icons/US.png
-#   interval: 60
+#   interval: 300
 #   lazy: false
-#   max-failed-times: 3
+#   max-failed-times: 2
 #   name: 美国-故转
 #   proxies:
 #   - 美国-手动
 #   - 美国-自动
-#   timeout: 2000
+#   timeout: 3000
 #   type: fallback
 #   url: https://www.gstatic.com/generate_204
-# - hidden: true
+# - empty-fallback: REJECT
+#   hidden: true
 #   icon: https://github.com/Seven1echo/Yaml/raw/main/icons/EU.png
-#   interval: 60
+#   interval: 300
 #   lazy: false
-#   max-failed-times: 3
+#   max-failed-times: 2
 #   name: 欧洲-故转
 #   proxies:
 #   - 欧洲-手动
 #   - 欧洲-自动
-#   timeout: 2000
+#   timeout: 3000
 #   type: fallback
 #   url: https://www.gstatic.com/generate_204
-# - filter: ^(?i)(?=.*(香港|🇭🇰|\bHK\b|Hong(?:\s?Kong)?|HKG)).*$
+# - empty-fallback: REJECT
+#   filter: (?i)^(?=.*(香港|(?<![a-zA-Z])(hk|hkg)(?![a-zA-Z])|hongkong|hong kong|🇭🇰)).*$
 #   icon: https://github.com/Seven1echo/Yaml/raw/main/icons/HK.png
 #   include-all: true
 #   name: 香港-手动
 #   type: select
-# - filter: ^(?i)(?=.*(台湾|台灣|🇹🇼|\bTW\b|\bTPE\b|\bTSA\b|\bKHH\b|taiwan|TPE|TSA|KHH)).*$
+# - empty-fallback: REJECT
+#   filter: (?i)^(?=.*(台湾|(?<![a-zA-Z])(tw|tpe|khh|tsa)(?![a-zA-Z])|taiwan|taipei|🇹🇼)).*$
 #   icon: https://github.com/Seven1echo/Yaml/raw/main/icons/TW.png
 #   include-all: true
 #   name: 台湾-手动
 #   type: select
-# - filter: ^(?i)(?=.*(日本|🇯🇵|\bJP\b|Japan|NRT|HND|KIX|CTS|FUK)).*$
+# - empty-fallback: REJECT
+#   filter: (?i)^(?=.*(日本|(?<![a-zA-Z])(jp|nrt|hnd|kix|cts|fuk)(?![a-zA-Z])|japan|tokyo|🇯🇵)).*$
 #   icon: https://github.com/Seven1echo/Yaml/raw/main/icons/JP.png
 #   include-all: true
 #   name: 日本-手动
 #   type: select
-# - filter: ^(?i)(?=.*(新加坡|🇸🇬|\bSG\b|Singapore|SIN|XSP)).*$
+# - empty-fallback: REJECT
+#   filter: (?i)^(?=.*(新加坡|(?<![a-zA-Z])(sg|sin|xsp)(?![a-zA-Z])|singapore|🇸🇬)).*$
 #   icon: https://github.com/Seven1echo/Yaml/raw/main/icons/SG.png
 #   include-all: true
 #   name: 新加坡-手动
 #   type: select
-# - filter: ^(?i)(?=.*(韩国|韓國|🇰🇷|首尔|首爾|\bKR\b|\bKOR\b|Korea|Seoul|South)).*$
+# - empty-fallback: REJECT
+#   filter: (?i)^(?=.*(韩国|(?<![a-zA-Z])(kr|icn|gmp|pus)(?![a-zA-Z])|korea|seoul|🇰🇷)).*$
 #   icon: https://github.com/Seven1echo/Yaml/raw/main/icons/KR.png
 #   include-all: true
 #   name: 韩国-手动
 #   type: select
-# - filter: ^(?i)(?=.*(美国|美國|🇺🇸|\bUS\b|\bUSA\b|SJC|JFK|LAX|ORD|ATL|DFW|SFO|MIA|SEA|IAD)).*$
+# - empty-fallback: REJECT
+#   filter: (?i)^(?=.*(美国|(?<![a-zA-Z])(us|usa|lax|sfo|jfk|sjc)(?![a-zA-Z])|america|united
+#     states|🇺🇸)).*$
 #   icon: https://github.com/Seven1echo/Yaml/raw/main/icons/US.png
 #   include-all: true
 #   name: 美国-手动
 #   type: select
-# - filter: ^(?i)(?=.*(奥地利|奥地利共和国|比利时|保加利亚|克罗地亚|塞浦路斯|捷克|丹麦|爱沙尼亚|芬兰|法国|德国|希腊|匈牙利|爱尔兰|意大利|拉脱维亚|立陶宛|卢森堡|荷兰|波兰|葡萄牙|罗马尼亚|斯洛伐克|斯洛文尼亚|西班牙|瑞典|英国|🇧🇪|🇨🇿|🇩🇰|🇫🇮|🇫🇷|🇩🇪|🇮🇪|🇮🇹|🇱🇹|🇱🇺|🇳🇱|🇵🇱|🇸🇪|🇬🇧|CDG|FRA|AMS|MAD|BCN|FCO|MUC|BRU)).*$
+# - empty-fallback: REJECT
+#   filter: (?i)^(?=.*(奥地利|奥地利共和国|比利时|保加利亚|克罗地亚|塞浦路斯|捷克|丹麦|爱沙尼亚|芬兰|法国|德国|希腊|匈牙利|爱尔兰|意大利|拉脱维亚|立陶宛|卢森堡|荷兰|波兰|葡萄牙|罗马尼亚|斯洛伐克|斯洛文尼亚|西班牙|瑞典|英国|🇧🇪|🇨🇿|🇩🇰|🇫🇮|🇫🇷|🇩🇪|🇮🇪|🇮🇹|🇱🇹|🇱🇺|🇳🇱|🇵🇱|🇸🇪|🇬🇧|CDG|FRA|AMS|MAD|BCN|FCO|MUC|BRU)).*$
 #   icon: https://github.com/Seven1echo/Yaml/raw/main/icons/EU.png
 #   include-all: true
 #   name: 欧洲-手动
 #   type: select
-# - filter: ^(?!.*(DIRECT|直接连接|香港|台湾|台灣|日本|韩国|韓國|新加坡|美国|美國|奥地利|比利时|保加利亚|克罗地亚|塞浦路斯|捷克|丹麦|爱沙尼亚|芬兰|法国|德国|希腊|匈牙利|爱尔兰|意大利|拉脱维亚|立陶宛|卢森堡|荷兰|波兰|葡萄牙|罗马尼亚|斯洛伐克|斯洛文尼亚|西班牙|瑞典|英国|🇭🇰|🇹🇼|🇸🇬|🇯🇵|🇰🇷|🇺🇸|🇬🇧|HK|TW|SG|JP|KR|US|GB|CDG|FRA|AMS|MAD|BCN|FCO|MUC|BRU|HKG|TPE|TSA|KHH|SIN|XSP|NRT|HND|KIX|CTS|FUK|JFK|LAX|ORD|ATL|DFW|SFO|MIA|SEA|IAD|LHR|LGW)).*$
+# - empty-fallback: REJECT
+#   filter: ^(?!.*(DIRECT|香港|台湾|日本|新加坡|韩国|美国|奥地利|奥地利共和国|比利时|保加利亚|克罗地亚|塞浦路斯|捷克|丹麦|爱沙尼亚|芬兰|法国|德国|希腊|匈牙利|爱尔兰|意大利|拉脱维亚|立陶宛|卢森堡|荷兰|波兰|葡萄牙|罗马尼亚|斯洛伐克|斯洛文尼亚|西班牙|瑞典|英国|🇭🇰|🇹🇼|🇸🇬|🇯🇵|🇰🇷|🇺🇸|🇬🇧|HK|TW|SG|JP|KR|US|GB|CDG|FRA|AMS|MAD|BCN|FCO|MUC|BRU|HKG|TPE|TSA|KHH|SIN|XSP|NRT|HND|KIX|CTS|FUK|JFK|LAX|ORD|ATL|DFW|SFO|MIA|SEA|IAD|LHR|LGW)).*$
 #   icon: https://github.com/Seven1echo/Yaml/raw/main/icons/OT.png
 #   include-all: true
 #   name: 其他-手动
 #   type: select
-# - filter: ^(?i)(?=.*(香港|🇭🇰|\bHK\b|Hong(?:\s?Kong)?|HKG)).*$
+# - empty-fallback: REJECT
+#   filter: (?i)^(?=.*(香港|(?<![a-zA-Z])(hk|hkg)(?![a-zA-Z])|hongkong|hong kong|🇭🇰)).*$
 #   hidden: true
 #   icon: https://github.com/Seven1echo/Yaml/raw/main/icons/HK.png
 #   include-all: true
 #   interval: 300
 #   lazy: false
-#   max-failed-times: 3
+#   max-failed-times: 2
 #   name: 香港-自动
-#   timeout: 2000
+#   timeout: 3000
 #   tolerance: 50
 #   type: url-test
 #   url: https://www.gstatic.com/generate_204
-# - filter: ^(?i)(?=.*(台湾|台灣|🇹🇼|\bTW\b|\bTPE\b|\bTSA\b|\bKHH\b|taiwan|TPE|TSA|KHH)).*$
+# - empty-fallback: REJECT
+#   filter: (?i)^(?=.*(台湾|(?<![a-zA-Z])(tw|tpe|khh|tsa)(?![a-zA-Z])|taiwan|taipei|🇹🇼)).*$
 #   hidden: true
 #   icon: https://github.com/Seven1echo/Yaml/raw/main/icons/TW.png
 #   include-all: true
 #   interval: 300
 #   lazy: false
-#   max-failed-times: 3
+#   max-failed-times: 2
 #   name: 台湾-自动
-#   timeout: 2000
+#   timeout: 3000
 #   tolerance: 50
 #   type: url-test
 #   url: https://www.gstatic.com/generate_204
-# - filter: ^(?i)(?=.*(日本|🇯🇵|\bJP\b|Japan|NRT|HND|KIX|CTS|FUK)).*$
+# - empty-fallback: REJECT
+#   filter: (?i)^(?=.*(日本|(?<![a-zA-Z])(jp|nrt|hnd|kix|cts|fuk)(?![a-zA-Z])|japan|tokyo|🇯🇵)).*$
 #   hidden: true
 #   icon: https://github.com/Seven1echo/Yaml/raw/main/icons/JP.png
 #   include-all: true
 #   interval: 300
 #   lazy: false
-#   max-failed-times: 3
+#   max-failed-times: 2
 #   name: 日本-自动
-#   timeout: 2000
+#   timeout: 3000
 #   tolerance: 50
 #   type: url-test
 #   url: https://www.gstatic.com/generate_204
-# - filter: ^(?i)(?=.*(新加坡|🇸🇬|\bSG\b|Singapore|SIN|XSP)).*$
+# - empty-fallback: REJECT
+#   filter: (?i)^(?=.*(新加坡|(?<![a-zA-Z])(sg|sin|xsp)(?![a-zA-Z])|singapore|🇸🇬)).*$
 #   hidden: true
 #   icon: https://github.com/Seven1echo/Yaml/raw/main/icons/SG.png
 #   include-all: true
 #   interval: 300
 #   lazy: false
-#   max-failed-times: 3
+#   max-failed-times: 2
 #   name: 新加坡-自动
-#   timeout: 2000
+#   timeout: 3000
 #   tolerance: 50
 #   type: url-test
 #   url: https://www.gstatic.com/generate_204
-# - filter: ^(?i)(?=.*(韩国|韓國|🇰🇷|首尔|首爾|\bKR\b|\bKOR\b|Korea|Seoul|South)).*$
+# - empty-fallback: REJECT
+#   filter: (?i)^(?=.*(韩国|(?<![a-zA-Z])(kr|icn|gmp|pus)(?![a-zA-Z])|korea|seoul|🇰🇷)).*$
 #   hidden: true
 #   icon: https://github.com/Seven1echo/Yaml/raw/main/icons/KR.png
 #   include-all: true
 #   interval: 300
 #   lazy: false
-#   max-failed-times: 3
+#   max-failed-times: 2
 #   name: 韩国-自动
-#   timeout: 2000
+#   timeout: 3000
 #   tolerance: 50
 #   type: url-test
 #   url: https://www.gstatic.com/generate_204
-# - filter: ^(?i)(?=.*(美国|美國|🇺🇸|\bUS\b|\bUSA\b|SJC|JFK|LAX|ORD|ATL|DFW|SFO|MIA|SEA|IAD)).*$
+# - empty-fallback: REJECT
+#   filter: (?i)^(?=.*(美国|(?<![a-zA-Z])(us|usa|lax|sfo|jfk|sjc)(?![a-zA-Z])|america|united
+#     states|🇺🇸)).*$
 #   hidden: true
 #   icon: https://github.com/Seven1echo/Yaml/raw/main/icons/US.png
 #   include-all: true
 #   interval: 300
 #   lazy: false
-#   max-failed-times: 3
+#   max-failed-times: 2
 #   name: 美国-自动
-#   timeout: 2000
+#   timeout: 3000
 #   tolerance: 50
 #   type: url-test
 #   url: https://www.gstatic.com/generate_204
-# - filter: ^(?i)(?=.*(奥地利|奥地利共和国|比利时|保加利亚|克罗地亚|塞浦路斯|捷克|丹麦|爱沙尼亚|芬兰|法国|德国|希腊|匈牙利|爱尔兰|意大利|拉脱维亚|立陶宛|卢森堡|荷兰|波兰|葡萄牙|罗马尼亚|斯洛伐克|斯洛文尼亚|西班牙|瑞典|英国|🇧🇪|🇨🇿|🇩🇰|🇫🇮|🇫🇷|🇩🇪|🇮🇪|🇮🇹|🇱🇹|🇱🇺|🇳🇱|🇵🇱|🇸🇪|🇬🇧|CDG|FRA|AMS|MAD|BCN|FCO|MUC|BRU)).*$
+# - empty-fallback: REJECT
+#   filter: (?i)^(?=.*(奥地利|奥地利共和国|比利时|保加利亚|克罗地亚|塞浦路斯|捷克|丹麦|爱沙尼亚|芬兰|法国|德国|希腊|匈牙利|爱尔兰|意大利|拉脱维亚|立陶宛|卢森堡|荷兰|波兰|葡萄牙|罗马尼亚|斯洛伐克|斯洛文尼亚|西班牙|瑞典|英国|🇧🇪|🇨🇿|🇩🇰|🇫🇮|🇫🇷|🇩🇪|🇮🇪|🇮🇹|🇱🇹|🇱🇺|🇳🇱|🇵🇱|🇸🇪|🇬🇧|CDG|FRA|AMS|MAD|BCN|FCO|MUC|BRU)).*$
 #   hidden: true
 #   icon: https://github.com/Seven1echo/Yaml/raw/main/icons/EU.png
 #   include-all: true
 #   interval: 300
 #   lazy: false
-#   max-failed-times: 3
+#   max-failed-times: 2
 #   name: 欧洲-自动
-#   timeout: 2000
+#   timeout: 3000
 #   tolerance: 50
 #   type: url-test
 #   url: https://www.gstatic.com/generate_204
@@ -479,66 +495,60 @@
 # ==========================================================
 #
 # rule-providers:
-#   add_direct_domain:
+#   add_cn_domain:
 #     behavior: domain
 #     format: mrs
 #     interval: 86400
 #     type: http
 #     url: https://raw.githubusercontent.com/Seven1echo/Yaml/refs/heads/main/rules/Seven1_Direct_Domain.mrs
-#   anthropic_domain:
+#   ai-!cn_domain:
 #     behavior: domain
 #     format: mrs
 #     interval: 86400
 #     type: http
-#     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/anthropic.mrs
+#     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ai-!cn.mrs
 #   apple_domain:
 #     behavior: domain
 #     format: mrs
 #     interval: 86400
 #     type: http
 #     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/apple.mrs
-#   appletv_domain:
+#   bps_cn_ip:
+#     behavior: ipcidr
+#     format: mrs
+#     interval: 86400
+#     type: http
+#     url: https://raw.githubusercontent.com/Seven1echo/Yaml/refs/heads/main/rules/Seven1_Bypass_China.mrs
+#   cn!_domain:
 #     behavior: domain
 #     format: mrs
 #     interval: 86400
 #     type: http
-#     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/apple-tvplus.mrs
+#     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/geolocation-!cn.mrs
 #   cn_domain:
 #     behavior: domain
 #     format: mrs
 #     interval: 86400
 #     type: http
 #     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/cn.mrs
-#   cn_ip:
-#     behavior: ipcidr
-#     format: mrs
-#     interval: 86400
-#     type: http
-#     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/cn.mrs
 #   disney_domain:
 #     behavior: domain
 #     format: mrs
 #     interval: 86400
 #     type: http
 #     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/disney.mrs
-#   geolocation-!cn:
+#   games@cn_domain:
 #     behavior: domain
 #     format: mrs
 #     interval: 86400
 #     type: http
-#     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/geolocation-!cn.mrs
+#     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-games@cn.mrs
 #   github_domain:
 #     behavior: domain
 #     format: mrs
 #     interval: 86400
 #     type: http
 #     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/github.mrs
-#   google-gemini_domain:
-#     behavior: domain
-#     format: mrs
-#     interval: 86400
-#     type: http
-#     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/google-gemini.mrs
 #   google_domain:
 #     behavior: domain
 #     format: mrs
@@ -575,12 +585,6 @@
 #     interval: 86400
 #     type: http
 #     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/onedrive.mrs
-#   openai_domain:
-#     behavior: domain
-#     format: mrs
-#     interval: 86400
-#     type: http
-#     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/openai.mrs
 #   paypal_domain:
 #     behavior: domain
 #     format: mrs
@@ -611,6 +615,12 @@
 #     interval: 86400
 #     type: http
 #     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/spotify.mrs
+#   steam_domain:
+#     behavior: domain
+#     format: mrs
+#     interval: 86400
+#     type: http
+#     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/steam.mrs
 #   telegram_domain:
 #     behavior: domain
 #     format: mrs
@@ -629,18 +639,12 @@
 #     interval: 86400
 #     type: http
 #     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/tiktok.mrs
-#   twitter_domain:
+#   x_domain:
 #     behavior: domain
 #     format: mrs
 #     interval: 86400
 #     type: http
-#     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/twitter.mrs
-#   twitter_ip:
-#     behavior: ipcidr
-#     format: mrs
-#     interval: 86400
-#     type: http
-#     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/twitter.mrs
+#     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/x.mrs
 #   youtube_domain:
 #     behavior: domain
 #     format: mrs
@@ -660,34 +664,33 @@
 # ==========================================================
 #
 # rules:
+# - AND,((RULE-SET,cn!_domain),(DST-PORT,443),(NETWORK,UDP)),REJECT
 # - RULE-SET,private_domain,国内直连
 # - RULE-SET,private_ip,国内直连,no-resolve
-# - RULE-SET,openai_domain,ChatGPT
-# - RULE-SET,anthropic_domain,Claude
-# - RULE-SET,google-gemini_domain,Gemini
+# - RULE-SET,games@cn_domain,国内直连
+# - RULE-SET,ai-!cn_domain,AI
 # - RULE-SET,youtube_domain,YouTube
 # - RULE-SET,google_domain,Google
 # - RULE-SET,github_domain,GitHub
 # - RULE-SET,onedrive_domain,OneDrive
 # - RULE-SET,microsoft_domain,Microsoft
-# - RULE-SET,appletv_domain,AppleTV
 # - RULE-SET,apple_domain,Apple
+# - RULE-SET,steam_domain,Steam
 # - RULE-SET,tiktok_domain,TikTok
-# - RULE-SET,twitter_domain,Twitter(X)
+# - RULE-SET,x_domain,X
 # - RULE-SET,telegram_domain,Telegram
 # - RULE-SET,netflix_domain,Netflix
 # - RULE-SET,disney_domain,Disney
 # - RULE-SET,spotify_domain,Spotify
 # - RULE-SET,paypal_domain,PayPal
 # - RULE-SET,speedtest_domain,Speedtest
+# - RULE-SET,cn!_domain,一键代理
 # - RULE-SET,google_ip,Google,no-resolve
 # - RULE-SET,telegram_ip,Telegram,no-resolve
-# - RULE-SET,twitter_ip,Twitter(X),no-resolve
 # - RULE-SET,netflix_ip,Netflix,no-resolve
-# - RULE-SET,geolocation-!cn,一键代理
-# - RULE-SET,add_direct_domain,国内直连
 # - RULE-SET,cn_domain,国内直连
-# - RULE-SET,cn_ip,国内直连,no-resolve
+# - RULE-SET,add_cn_domain,国内直连
+# - RULE-SET,bps_cn_ip,国内直连,no-resolve
 # - MATCH,漏网之鱼
 
 # ==========================================================
@@ -699,17 +702,21 @@
 # ==========================================================
 #
 # dns:
+#   cache-algorithm: arc
 #   enable: true
 #   enhanced-mode: fake-ip
 #   fake-ip-filter:
 #   - +.lan
-#   - rule-set:add_direct_domain
+#   - +.local
 #   - rule-set:cn_domain
+#   - rule-set:add_cn_domain
 #   fake-ip-filter-mode: blacklist
 #   fake-ip-range: 198.18.0.1/16
+#   fake-ip-range6: 2001:2::1/48
 #   ipv6: true
-#   listen: 0.0.0.0:7874
 #   nameserver:
 #   - 114.114.114.114
 #   - 223.5.5.5
 #   respect-rules: false
+#   use-hosts: true
+#   use-system-hosts: true

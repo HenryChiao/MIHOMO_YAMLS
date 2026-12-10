@@ -1,6 +1,6 @@
 # OpenClash 覆写模块 - OneSmartProMCX.yaml
-# 生成日期：2026-07-21
-# 源文件：https://raw.githubusercontent.com/HenryChiao/MIHOMO_YAMLS/main/THEYAMLS/Smart_Mode/edison/OneSmartProMCX.yaml
+# 生成日期：2026-12-10
+# 源文件：https://raw.githubusercontent.com/gogyt/MIHOMO_YAMLS/main/THEYAMLS/Smart_Mode/edison/OneSmartProMCX.yaml
 # 格式：新版 OpenClash [YAML] 块覆写
 #
 # 本文件仅包含 [YAML] 块覆写内容，不含任何 [General] 插件设置。
@@ -88,11 +88,11 @@
 #     header: &id001
 #       User-Agent:
 #       - clash.meta
-#       - mihomo/1.9.22
+#       - mihomo/1.9.34
 #     health-check: &id002
 #       enable: true
 #       interval: 180
-#       url: https://cp.cloudflare.com/generate_204
+#       url: http://cp.cloudflare.com/generate_204
 #     interval: 86400
 #     override:
 #       additional-suffix: ' [优]'
@@ -126,7 +126,7 @@
 #     interval: 86400
 #     override:
 #       additional-suffix: ' [中]'
-#       dialer-proxy: 中转服务
+#       dialer-proxy: 链式代理
 #     proxy: 国内直连
 #     type: http
 #     url: 填写你的落地订阅源地址
@@ -144,20 +144,27 @@
 #   name: Proxy
 #   proxies: &id001
 #   - 香港-故转
-#   - 香港-智能
 #   - 日本-故转
-#   - 日本-智能
 #   - 狮城-故转
-#   - 狮城-智能
 #   - 美国-故转
-#   - 美国-智能
 #   - 台湾-故转
-#   - 台湾-智能
+#   - 家宽-故转
 #   - 低倍率-故转
 #   - 高倍率-手选
 #   - 冷门节点-手选
 #   - 全部节点-手选
 #   - 国内直连
+#   type: select
+# - icon: https://img.icons8.com/fluency/256/workflow.png
+#   name: 链式代理
+#   proxies:
+#   - 香港-故转
+#   - 日本-故转
+#   - 狮城-故转
+#   - 美国-故转
+#   - 台湾-故转
+#   - 冷门节点-手选
+#   - 全部节点-手选
 #   type: select
 # - icon: https://github.com/Koolson/Qure/raw/master/IconSet/Color/AI.png
 #   name: AI
@@ -177,7 +184,18 @@
 #   type: select
 # - icon: https://github.com/Koolson/Qure/raw/master/IconSet/Color/Microsoft.png
 #   name: Microsoft
-#   proxies: *id001
+#   proxies: &id002
+#   - 国内直连
+#   - 香港-故转
+#   - 日本-故转
+#   - 狮城-故转
+#   - 美国-故转
+#   - 台湾-故转
+#   - 家宽-故转
+#   - 低倍率-故转
+#   - 高倍率-手选
+#   - 冷门节点-手选
+#   - 全部节点-手选
 #   type: select
 # - icon: https://raw.githubusercontent.com/Vbaethon/HOMOMIX/refs/heads/main/Icon/Color/Large/Bing.png
 #   name: Bing
@@ -187,13 +205,17 @@
 #   name: Speedtest
 #   proxies: *id001
 #   type: select
+# - icon: https://raw.githubusercontent.com/Koolson/Qure/refs/heads/master/IconSet/Color/YouTube.png
+#   name: YouTube
+#   proxies: *id001
+#   type: select
 # - icon: https://raw.githubusercontent.com/Koolson/Qure/refs/heads/master/IconSet/Color/TikTok_1.png
 #   name: TikTok
 #   proxies: *id001
 #   type: select
 # - icon: https://github.com/Koolson/Qure/raw/master/IconSet/Color/Emby.png
 #   name: Emby
-#   proxies: &id002
+#   proxies: &id003
 #   - 国内直连
 #   - 低倍率-故转
 #   - 全部节点-手选
@@ -206,19 +228,21 @@
 #   name: Crypto
 #   proxies: *id001
 #   type: select
+# - icon: https://img.icons8.com/fluency/256/push-notifications.png
+#   name: G&A-Push
+#   proxies: *id002
+#   type: select
 # - icon: https://github.com/Koolson/Qure/raw/master/IconSet/Color/Apple.png
 #   name: Apple
-#   proxies:
-#   - 国内直连
-#   - 全部节点-手选
+#   proxies: *id002
+#   type: select
+# - icon: https://raw.githubusercontent.com/Koolson/Qure/refs/heads/master/IconSet/Color/Download.png
+#   name: Tracker
+#   proxies: *id003
 #   type: select
 # - icon: https://github.com/Koolson/Qure/raw/master/IconSet/Color/Final.png
 #   name: 漏网之鱼
 #   proxies: *id001
-#   type: select
-# - icon: https://raw.githubusercontent.com/Koolson/Qure/refs/heads/master/IconSet/Color/Download.png
-#   name: Tracker
-#   proxies: *id002
 #   type: select
 # - hidden: true
 #   icon: https://github.com/Koolson/Qure/raw/master/IconSet/Color/China.png
@@ -226,211 +250,284 @@
 #   proxies:
 #   - DIRECT
 #   type: select
-# - filter: HK|TW
+# - empty-fallback: REJECT
 #   hidden: true
-#   icon: https://github.com/Koolson/Qure/raw/master/IconSet/Color/Round_Robin.png
-#   interval: 60
-#   lazy: true
-#   name: 中转服务
-#   type: load-balance
-#   url: https://cp.cloudflare.com/generate_204
-#   use:
-#   - 优质服务商
-# - hidden: true
 #   icon: https://github.com/Koolson/Qure/raw/master/IconSet/Color/Hong_Kong.png
 #   interval: 60
 #   lazy: true
+#   max-failed-times: 2
 #   name: 香港-故转
 #   proxies:
 #   - 香港-手选
 #   - 香港-智能
+#   timeout: 3000
 #   type: fallback
-#   url: https://cp.cloudflare.com/generate_204
-# - hidden: true
+#   url: http://cp.cloudflare.com/generate_204
+# - empty-fallback: REJECT
+#   hidden: true
 #   icon: https://github.com/Koolson/Qure/raw/master/IconSet/Color/Taiwan.png
 #   interval: 60
 #   lazy: true
+#   max-failed-times: 2
 #   name: 台湾-故转
 #   proxies:
 #   - 台湾-手选
 #   - 台湾-智能
+#   timeout: 3000
 #   type: fallback
-#   url: https://cp.cloudflare.com/generate_204
-# - hidden: true
+#   url: http://cp.cloudflare.com/generate_204
+# - empty-fallback: REJECT
+#   hidden: true
 #   icon: https://github.com/Koolson/Qure/raw/master/IconSet/Color/Japan.png
 #   interval: 60
 #   lazy: true
+#   max-failed-times: 2
 #   name: 日本-故转
 #   proxies:
 #   - 日本-手选
 #   - 日本-智能
+#   timeout: 3000
 #   type: fallback
-#   url: https://cp.cloudflare.com/generate_204
-# - hidden: true
+#   url: http://cp.cloudflare.com/generate_204
+# - empty-fallback: REJECT
+#   hidden: true
 #   icon: https://github.com/Koolson/Qure/raw/master/IconSet/Color/Singapore.png
 #   interval: 60
 #   lazy: true
+#   max-failed-times: 2
 #   name: 狮城-故转
 #   proxies:
 #   - 狮城-手选
 #   - 狮城-智能
+#   timeout: 3000
 #   type: fallback
-#   url: https://cp.cloudflare.com/generate_204
-# - hidden: true
+#   url: http://cp.cloudflare.com/generate_204
+# - empty-fallback: REJECT
+#   hidden: true
 #   icon: https://github.com/Koolson/Qure/raw/master/IconSet/Color/United_States.png
 #   interval: 60
 #   lazy: true
+#   max-failed-times: 2
 #   name: 美国-故转
 #   proxies:
 #   - 美国-手选
 #   - 美国-智能
+#   timeout: 3000
 #   type: fallback
-#   url: https://cp.cloudflare.com/generate_204
-# - hidden: true
+#   url: http://cp.cloudflare.com/generate_204
+# - empty-fallback: REJECT
+#   hidden: true
+#   icon: https://img.icons8.com/fluency/256/home.png
+#   interval: 60
+#   lazy: true
+#   max-failed-times: 2
+#   name: 家宽-故转
+#   proxies:
+#   - 家宽-手选
+#   - 家宽-智能
+#   timeout: 3000
+#   type: fallback
+#   url: http://cp.cloudflare.com/generate_204
+# - empty-fallback: REJECT
+#   hidden: true
 #   icon: https://github.com/Koolson/Qure/raw/master/IconSet/Color/Round_Robin_1.png
 #   interval: 60
 #   lazy: true
+#   max-failed-times: 2
 #   name: 低倍率-故转
 #   proxies:
 #   - 低倍率-手选
 #   - 低倍率-智能
+#   timeout: 3000
 #   type: fallback
-#   url: https://cp.cloudflare.com/generate_204
-# - filter: ^(?i).*(港|🇭🇰|Hong|HKG|HK[-_ ]?\d*).*$
+#   url: http://cp.cloudflare.com/generate_204
+# - empty-fallback: REJECT
+#   filter: (?i)(家宽|住宅|原生\s*IP|家庭宽带|\bISP\b|\bRES\b|residential)
+#   hidden: true
+#   icon: https://img.icons8.com/fluency/256/home.png
+#   include-all: true
+#   interval: 60
+#   lazy: true
+#   max-failed-times: 2
+#   name: 家宽-智能
+#   policy-priority: 优:3;中:2;次:1;备:0.5
+#   timeout: 3000
+#   type: smart
+#   url: http://cp.cloudflare.com/generate_204
+#   uselightgbm: true
+# - empty-fallback: REJECT
+#   filter: ^(?i)(?!.*免费).*(港|🇭🇰|hong\s?kong|(?<![a-zA-Z])(hk|hkg)(?![a-zA-Z])).*$
 #   hidden: true
 #   icon: https://github.com/Koolson/Qure/raw/master/IconSet/Color/Hong_Kong.png
 #   include-all: true
 #   interval: 60
 #   lazy: true
+#   max-failed-times: 2
 #   name: 香港-智能
 #   policy-priority: 优:3;中:2;次:1;备:0.5
+#   timeout: 3000
 #   type: smart
-#   url: https://cp.cloudflare.com/generate_204
+#   url: http://cp.cloudflare.com/generate_204
 #   uselightgbm: true
-# - filter: ^(?i)(?!.*(烟台|平台)).*(台|🇼🇸|🇹🇼|TW|TW[-_ ]?\d*|tai|TPE|TSA|KHH).*$
+# - empty-fallback: REJECT
+#   filter: ^(?i)(?!.*免费).*(台|🇹🇼|taiwan|taipei|(?<![a-zA-Z])(tw|twn|tpe|tsa|khh)(?![a-zA-Z])).*$
 #   hidden: true
 #   icon: https://github.com/Koolson/Qure/raw/master/IconSet/Color/Taiwan.png
 #   include-all: true
 #   interval: 60
 #   lazy: true
+#   max-failed-times: 2
 #   name: 台湾-智能
 #   policy-priority: 优:3;中:2;次:1;备:0.5
+#   timeout: 3000
 #   type: smart
-#   url: https://cp.cloudflare.com/generate_204
+#   url: http://cp.cloudflare.com/generate_204
 #   uselightgbm: true
-# - filter: ^(?i)(?!.*尼日).*(日|🇯🇵|JP|JP[-_ ]?\d*|Japan|NRT|HND|KIX|CTS|FUK).*$
+# - empty-fallback: REJECT
+#   filter: ^(?i)(?!.*(尼日|免费)).*(日|🇯🇵|japan|tokyo|osaka|(?<![a-zA-Z])(jp|jpn|nrt|hnd|kix|cts|fuk)(?![a-zA-Z])).*$
 #   hidden: true
 #   icon: https://github.com/Koolson/Qure/raw/master/IconSet/Color/Japan.png
 #   include-all: true
 #   interval: 60
 #   lazy: true
+#   max-failed-times: 2
 #   name: 日本-智能
 #   policy-priority: 优:3;中:2;次:1;备:0.5
+#   timeout: 3000
 #   type: smart
-#   url: https://cp.cloudflare.com/generate_204
+#   url: http://cp.cloudflare.com/generate_204
 #   uselightgbm: true
-# - filter: ^(?i).*(坡|🇸🇬|Sing|SIN|SG[-_ ]?\d*|XSP).*$
+# - empty-fallback: REJECT
+#   filter: ^(?i)(?!.*免费).*(坡|狮城|🇸🇬|singapore|(?<![a-zA-Z])(sg|sgp|sin|xsp)(?![a-zA-Z])).*$
 #   hidden: true
 #   icon: https://github.com/Koolson/Qure/raw/master/IconSet/Color/Singapore.png
 #   include-all: true
 #   interval: 60
 #   lazy: true
+#   max-failed-times: 2
 #   name: 狮城-智能
 #   policy-priority: 优:3;中:2;次:1;备:0.5
+#   timeout: 3000
 #   type: smart
-#   url: https://cp.cloudflare.com/generate_204
+#   url: http://cp.cloudflare.com/generate_204
 #   uselightgbm: true
-# - filter: ^(?i)(?!.*南美).*(美|🇺🇸|united\s?states|(?<![a-zA-Z])(US[-_ ]?\d*|USA)|SJC|JFK|LAX|ORD|ATL|DFW|SFO|MIA|SEA|IAD).*$
+# - empty-fallback: REJECT
+#   filter: ^(?i)(?!.*(南美|免费)).*(美|🇺🇸|united\s?states|america|(?<![a-zA-Z])(us|usa|sjc|jfk|lax|ord|atl|dfw|sfo|mia|sea|iad)(?![a-zA-Z])).*$
 #   hidden: true
 #   icon: https://github.com/Koolson/Qure/raw/master/IconSet/Color/United_States.png
 #   include-all: true
 #   interval: 60
 #   lazy: true
+#   max-failed-times: 2
 #   name: 美国-智能
 #   policy-priority: 优:3;中:2;次:1;备:0.5
+#   timeout: 3000
 #   type: smart
-#   url: https://cp.cloudflare.com/generate_204
+#   url: http://cp.cloudflare.com/generate_204
 #   uselightgbm: true
-# - filter: ^(?i).*(0\.01|0\.[1-8]|下载|实验).*$
+# - empty-fallback: REJECT
+#   filter: ^(?i).*((?<![\d.])(0\.01|0\.[1-8])|下载|实验).*$
 #   hidden: true
 #   icon: https://github.com/Koolson/Qure/raw/master/IconSet/Color/Round_Robin_1.png
 #   include-all: true
 #   interval: 60
 #   lazy: true
+#   max-failed-times: 2
 #   name: 低倍率-智能
-#   policy-priority: 0.01:9;0.1:8;0.2:7;实验:7;0.3:6;0.4:5;0.5:4;0.6:3;0.7:2;0.8:1
+#   policy-priority: 0\.01:9;0\.1:8;0\.2:7;实验:7;0\.3:6;0\.4:5;0\.5:4;0\.6:3;0\.7:2;0\.8:1
+#   timeout: 3000
 #   type: smart
-#   url: https://cp.cloudflare.com/generate_204
+#   url: http://cp.cloudflare.com/generate_204
 #   uselightgbm: true
-# - filter: ^(?i)(?!.*(🇭🇰|香港|hong\s?kong|HK[-_ ]?\d*|🇸🇬|新加坡|singapore|SG[-_ ]?\d*|🇯🇵|日本|japan|JP[-_
+# - empty-fallback: REJECT
+#   filter: ^(?i)(?!.*(🇭🇰|香港|hong\s?kong|HK[-_ ]?\d*|🇸🇬|新加坡|singapore|SG[-_ ]?\d*|🇯🇵|日本|japan|JP[-_
 #     ]?\d*|🇹🇼|台湾|taiwan|TW[-_ ]?\d*|🇺🇸|美国|united\s?states|usa|US[-_ ]?\d*|剩余|重置|套餐|距离|直接连接|群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入)).*$
 #   hidden: true
 #   icon: https://github.com/Koolson/Qure/raw/master/IconSet/Color/European_Union.png
 #   include-all: true
 #   interval: 60
 #   lazy: true
+#   max-failed-times: 2
 #   name: 冷门节点-智能
 #   policy-priority: 优:3;中:2;次:1;备:0.5
+#   timeout: 3000
 #   type: smart
-#   url: https://cp.cloudflare.com/generate_204
+#   url: http://cp.cloudflare.com/generate_204
 #   uselightgbm: true
-# - filter: ^(?i).*(港|🇭🇰|Hong|HKG|HK[-_ ]?\d*).*$
+# - empty-fallback: REJECT
+#   filter: (?i)(家宽|住宅|原生\s*IP|家庭宽带|\bISP\b|\bRES\b|residential)
+#   icon: https://img.icons8.com/fluency/256/home.png
+#   include-all: true
+#   interval: 60
+#   lazy: true
+#   name: 家宽-手选
+#   type: select
+#   url: http://cp.cloudflare.com/generate_204
+# - empty-fallback: REJECT
+#   filter: ^(?i)(?!.*免费).*(港|🇭🇰|hong\s?kong|(?<![a-zA-Z])(hk|hkg)(?![a-zA-Z])).*$
 #   icon: https://github.com/Koolson/Qure/raw/master/IconSet/Color/Hong_Kong.png
 #   include-all: true
 #   interval: 60
 #   lazy: true
 #   name: 香港-手选
 #   type: select
-#   url: https://cp.cloudflare.com/generate_204
-# - filter: ^(?i)(?!.*(烟台|平台)).*(台|🇼🇸|🇹🇼|TW|TW[-_ ]?\d*|tai|TPE|TSA|KHH).*$
+#   url: http://cp.cloudflare.com/generate_204
+# - empty-fallback: REJECT
+#   filter: ^(?i)(?!.*免费).*(台|🇹🇼|taiwan|taipei|(?<![a-zA-Z])(tw|twn|tpe|tsa|khh)(?![a-zA-Z])).*$
 #   icon: https://github.com/Koolson/Qure/raw/master/IconSet/Color/Taiwan.png
 #   include-all: true
 #   interval: 60
 #   lazy: true
 #   name: 台湾-手选
 #   type: select
-#   url: https://cp.cloudflare.com/generate_204
-# - filter: ^(?i)(?!.*尼日).*(日|🇯🇵|JP|JP[-_ ]?\d*|Japan|NRT|HND|KIX|CTS|FUK).*$
+#   url: http://cp.cloudflare.com/generate_204
+# - empty-fallback: REJECT
+#   filter: ^(?i)(?!.*(尼日|免费)).*(日|🇯🇵|japan|tokyo|osaka|(?<![a-zA-Z])(jp|jpn|nrt|hnd|kix|cts|fuk)(?![a-zA-Z])).*$
 #   icon: https://github.com/Koolson/Qure/raw/master/IconSet/Color/Japan.png
 #   include-all: true
 #   interval: 60
 #   lazy: true
 #   name: 日本-手选
 #   type: select
-#   url: https://cp.cloudflare.com/generate_204
-# - filter: ^(?i).*(坡|🇸🇬|Sing|SIN|SG[-_ ]?\d*|XSP).*$
+#   url: http://cp.cloudflare.com/generate_204
+# - empty-fallback: REJECT
+#   filter: ^(?i)(?!.*免费).*(坡|狮城|🇸🇬|singapore|(?<![a-zA-Z])(sg|sgp|sin|xsp)(?![a-zA-Z])).*$
 #   icon: https://github.com/Koolson/Qure/raw/master/IconSet/Color/Singapore.png
 #   include-all: true
 #   interval: 60
 #   lazy: true
 #   name: 狮城-手选
 #   type: select
-#   url: https://cp.cloudflare.com/generate_204
-# - filter: ^(?i)(?!.*南美).*(美|🇺🇸|united\s?states|(?<![a-zA-Z])(US[-_ ]?\d*|USA)|SJC|JFK|LAX|ORD|ATL|DFW|SFO|MIA|SEA|IAD).*$
+#   url: http://cp.cloudflare.com/generate_204
+# - empty-fallback: REJECT
+#   filter: ^(?i)(?!.*(南美|免费)).*(美|🇺🇸|united\s?states|america|(?<![a-zA-Z])(us|usa|sjc|jfk|lax|ord|atl|dfw|sfo|mia|sea|iad)(?![a-zA-Z])).*$
 #   icon: https://github.com/Koolson/Qure/raw/master/IconSet/Color/United_States.png
 #   include-all: true
 #   interval: 60
 #   lazy: true
 #   name: 美国-手选
 #   type: select
-#   url: https://cp.cloudflare.com/generate_204
-# - filter: ^(?i).*(0\.01|0\.[1-8]|下载|实验).*$
+#   url: http://cp.cloudflare.com/generate_204
+# - empty-fallback: REJECT
+#   filter: ^(?i).*((?<![\d.])(0\.01|0\.[1-8])|下载|实验).*$
 #   icon: https://github.com/Koolson/Qure/raw/master/IconSet/Color/Round_Robin_1.png
 #   include-all: true
 #   interval: 60
 #   lazy: true
 #   name: 低倍率-手选
 #   type: select
-#   url: https://cp.cloudflare.com/generate_204
-# - filter: ^(?i).*(?<![0-9.])(x(1\.[5-9]\d*|[2-9](\.\d+)?|10(\.0+)?)|(1\.[5-9]\d*|[2-9](\.\d+)?|10(\.0+)?|高级)x).*$
+#   url: http://cp.cloudflare.com/generate_204
+# - empty-fallback: REJECT
+#   filter: ^(?i).*(?<![0-9.])(x(1\.[5-9]\d*|[2-9](\.\d+)?|10(\.0+)?)|(1\.[5-9]\d*|[2-9](\.\d+)?|10(\.0+)?|高级)x).*$
 #   icon: https://github.com/Koolson/Qure/raw/master/IconSet/Color/Round_Robin.png
 #   include-all: true
 #   interval: 60
 #   lazy: true
 #   name: 高倍率-手选
 #   type: select
-#   url: https://cp.cloudflare.com/generate_204
-# - filter: ^(?i)(?!.*(🇭🇰|香港|hong\s?kong|HK[-_ ]?\d*|🇸🇬|新加坡|singapore|SG[-_ ]?\d*|🇯🇵|日本|japan|JP[-_
+#   url: http://cp.cloudflare.com/generate_204
+# - empty-fallback: REJECT
+#   filter: ^(?i)(?!.*(🇭🇰|香港|hong\s?kong|HK[-_ ]?\d*|🇸🇬|新加坡|singapore|SG[-_ ]?\d*|🇯🇵|日本|japan|JP[-_
 #     ]?\d*|🇹🇼|台湾|taiwan|TW[-_ ]?\d*|🇺🇸|美国|united\s?states|usa|US[-_ ]?\d*|剩余|重置|套餐|距离|直接连接|群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入)).*$
 #   icon: https://github.com/Koolson/Qure/raw/master/IconSet/Color/European_Union.png
 #   include-all: true
@@ -438,15 +535,16 @@
 #   lazy: true
 #   name: 冷门节点-手选
 #   type: select
-#   url: https://cp.cloudflare.com/generate_204
-# - filter: ^(?!.*(DIRECT|直接连接|群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Channel|Author)).*$
+#   url: http://cp.cloudflare.com/generate_204
+# - empty-fallback: REJECT
+#   filter: ^(?!.*(DIRECT|直接连接|群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Channel|Author)).*$
 #   icon: https://github.com/Koolson/Qure/raw/master/IconSet/Color/Global.png
 #   include-all: true
 #   interval: 60
 #   lazy: true
 #   name: 全部节点-手选
 #   type: select
-#   url: https://cp.cloudflare.com/generate_204
+#   url: http://cp.cloudflare.com/generate_204
 
 # ==========================================================
 # rule-providers（从源文件直接提取）
@@ -463,13 +561,13 @@
 #     path: ./ruleset/Gemini.mrs
 #     type: http
 #     url: https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/meta/domain/ai.mrs
-#   AI-CN:
+#   APNs:
 #     behavior: domain
 #     format: mrs
 #     interval: 86400
-#     path: ./ruleset/category-ai-cn.mrs
+#     path: ./ruleset/apns.mrs
 #     type: http
-#     url: https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/category-ai-cn.mrs
+#     url: https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/meta/domain/apns.mrs
 #   Accelerator:
 #     behavior: domain
 #     format: mrs
@@ -614,7 +712,7 @@
 #     behavior: domain
 #     format: mrs
 #     interval: 86400
-#     path: ./rule_provider/gog.mrs
+#     path: ./ruleset/gog.mrs
 #     type: http
 #     url: https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/gog.mrs
 #   GameDownload:
@@ -652,13 +750,6 @@
 #     path: ./ruleset/github.mrs
 #     type: http
 #     url: https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/github.mrs
-#   GlobalAI:
-#     behavior: domain
-#     format: mrs
-#     interval: 86400
-#     path: ./ruleset/category-ai-!cn.mrs
-#     type: http
-#     url: https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/category-ai-!cn.mrs
 #   Google:
 #     behavior: domain
 #     format: mrs
@@ -679,7 +770,7 @@
 #     interval: 86400
 #     path: ./ruleset/googlefcm.mrs
 #     type: http
-#     url: https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/googlefcm.mrs
+#     url: https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/meta/domain/googlefcm.mrs
 #   HBO:
 #     behavior: domain
 #     format: mrs
@@ -754,7 +845,7 @@
 #     behavior: domain
 #     format: mrs
 #     interval: 86400
-#     path: ./rule_provider/origin.mrs
+#     path: ./ruleset/origin.mrs
 #     type: http
 #     url: https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/origin.mrs
 #   PayPal:
@@ -952,13 +1043,15 @@
 # ==========================================================
 #
 # rules:
-# - AND,(DST-PORT,443),(NETWORK,UDP),(NOT,((RULE-SET,China))),REJECT
-# - AND,(DST-PORT,443),(NETWORK,UDP),(NOT,((RULE-SET,China-IP))),REJECT
+# - RULE-SET,Private,国内直连
+# - RULE-SET,Private-IP,国内直连,no-resolve
+# - AND,((NETWORK,UDP),(DST-PORT,443),(NOT,((RULE-SET,China))),(NOT,((RULE-SET,China-IP,no-resolve)))),REJECT
 # - RULE-SET,DNS-IP,REJECT,no-resolve
 # - RULE-SET,Category-DoH,REJECT
 # - RULE-SET,HTTPDNS-CN,REJECT
-# - RULE-SET,Private,国内直连
-# - RULE-SET,Private-IP,国内直连,no-resolve
+# - DOMAIN,www.bing.com,Bing
+# - DOMAIN,cn.bing.com,Bing
+# - DOMAIN-SUFFIX,msmp.abchina.com.cn,REJECT
 # - DOMAIN,access.pikpakdrive.com,REJECT
 # - DOMAIN,access.mypikpak.com,REJECT
 # - DOMAIN,access.mypikpak.net,REJECT
@@ -966,14 +1059,11 @@
 # - DOMAIN-KEYWORD,dl-a10b-,国内直连
 # - DOMAIN-KEYWORD,dl-z01a-,国内直连
 # - DOMAIN-REGEX,^dl-[A-Za-z0-9-]+\.mypikpak\.com$,国内直连
-# - DOMAIN-KEYWORD,ipv6tracker,Tracker
-# - DOMAIN-KEYWORD,bittorrent,Tracker
-# - DOMAIN-KEYWORD,torrent,Tracker
-# - DOMAIN-KEYWORD,tracker,Tracker
 # - RULE-SET,PublicTracker,Tracker
 # - RULE-SET,Trackers,Tracker
 # - RULE-SET,Xunlei,Tracker
 # - RULE-SET,GameDownload,国内直连
+# - DOMAIN-SUFFIX,steamcontent.com,国内直连
 # - RULE-SET,Accelerator,国内直连
 # - RULE-SET,Blizzard,国内直连
 # - RULE-SET,Ubisoft,国内直连
@@ -987,32 +1077,24 @@
 # - RULE-SET,GOG,ProxyGame
 # - RULE-SET,EA,ProxyGame
 # - RULE-SET,GamesGlobal,ProxyGame
-# - DOMAIN-SUFFIX,copilot.microsoft.com,AI
-# - DOMAIN-SUFFIX,api.microsoftapp.net,AI
-# - DOMAIN-SUFFIX,copilot.azure.com,AI
-# - DOMAIN-SUFFIX,openai.azure.com,AI
-# - DOMAIN,edgeservices.bing.com,AI
-# - DOMAIN,sydney.bing.com,AI
-# - DOMAIN,img.bing.com,AI
-# - RULE-SET,Bing,Bing
-# - RULE-SET,MSN,Bing
 # - RULE-SET,Crypto,Crypto
 # - RULE-SET,PayPal,PayPal
 # - RULE-SET,Emby,Emby
 # - RULE-SET,AI,AI
-# - RULE-SET,GlobalAI,AI
+# - RULE-SET,Meta,AI
+# - RULE-SET,GoogleFCM,G&A-Push
+# - RULE-SET,APNs,G&A-Push
 # - RULE-SET,TikTok,TikTok
+# - RULE-SET,YouTube,YouTube
 # - RULE-SET,PrimeVideo,Streaming
 # - RULE-SET,AppleTV,Streaming
 # - RULE-SET,Spotify,Streaming
-# - RULE-SET,YouTube,Streaming
 # - RULE-SET,Netflix,Streaming
 # - RULE-SET,Disney,Streaming
 # - RULE-SET,Hulu,Streaming
 # - RULE-SET,HBO,Streaming
 # - DOMAIN-SUFFIX,xn--ngstr-lra8j.com,Google
 # - DOMAIN-SUFFIX,googleapis.cn,Google
-# - RULE-SET,GoogleFCM,Google
 # - RULE-SET,Google,Google
 # - RULE-SET,Speedtest,Speedtest
 # - RULE-SET,Telegram,Proxy
@@ -1022,11 +1104,12 @@
 # - RULE-SET,Reddit,Proxy
 # - RULE-SET,GitHub,Proxy
 # - RULE-SET,Pixiv,Proxy
-# - RULE-SET,Meta,Proxy
 # - RULE-SET,Communication,Proxy
 # - RULE-SET,SocialMedia,Proxy
 # - RULE-SET,Ecommerce,Proxy
 # - RULE-SET,Scholar,Proxy
+# - RULE-SET,Bing,Bing
+# - RULE-SET,MSN,Bing
 # - RULE-SET,MicrosoftCN,国内直连
 # - RULE-SET,Microsoft,Microsoft
 # - RULE-SET,Apple-CN,国内直连
@@ -1052,6 +1135,7 @@
 # ==========================================================
 #
 # dns:
+#   cache-algorithm: arc
 #   default-nameserver:
 #   - tls://223.5.5.5
 #   - tls://1.12.12.12
@@ -1060,30 +1144,20 @@
 #   enable: true
 #   enhanced-mode: fake-ip
 #   fake-ip-filter:
-#   - rule-set:fakeip-filter
-#   - rule-set:Private
-#   - rule-set:China
-#   - rule-set:Trackers
 #   - +.lan
 #   - +.local
-#   - checkip.dyndns.org
-#   - connectivitycheck.gstatic.com
-#   - +.push.apple.com
-#   - time.nist.gov
-#   - time.windows.com
-#   - +.battlenet.com
-#   - +.blzstatic.cn
-#   - +.nintendo.net
-#   - +.xboxlive.com
-#   - +.stun.playstation.net
-#   - +.docker.io
-#   - +.miwifi.com
-#   - +.stun.*
+#   - rule-set:Private
+#   - rule-set:APNs
+#   - rule-set:GoogleFCM
+#   - rule-set:fakeip-filter
+#   - rule-set:China
+#   - rule-set:Trackers
 #   fake-ip-filter-mode: blacklist
 #   fake-ip-range: 198.18.0.1/16
+#   fake-ip-range6: 2001:2::1/48
 #   ipv6: true
-#   listen: 0.0.0.0:7874
 #   nameserver:
 #   - https://dns.alidns.com/dns-query
 #   - https://doh.pub/dns-query
 #   respect-rules: false
+#   use-system-hosts: true
