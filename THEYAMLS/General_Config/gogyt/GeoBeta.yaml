@@ -37,9 +37,9 @@ ProxyAnchor:  &ProxyAnchor {type: http, interval: 86400, proxy: DIRECT, health-c
 #     2) 本配置默认为2个机场，如果需增加机场，可同步修订4.6、4.7、4.8，若不修订，除Airport1、Airport1外的机场节点只能混合出站，无法指定机场出站。
 #     3) 如果只有1个机场,建议使用Rule.yaml或Geo.yaml配置文件。或将本配置的2.4、4.3-4.9替换为Rule.yaml对应的2.4、4.3-4.8,否则会报错。
 proxy-providers: 
-  # Airport1订阅源 - 主机场节点集合，注意：修改机场名称Airport1，4.6-4.9机场名称也需保持一致，否则会报错，也可以保持机场默认名称Airport1
+  # Airport1订阅源 - 主机场节点集合，注意：修改机场名称Airport1，4.4-4.7机场名称也需保持一致，否则会报错，也可以保持机场默认名称Airport1
   Airport1: {<<: *ProxyAnchor, url: 'Airport1订阅源地址', override: {additional-prefix: '[主] '}}
-  # Airport2订阅源 - 备用机场节点集合，注意：修改机场名称Airport2，4.6-4.9机场名称也需保持一致，否则会报错，也可以保持机场默认名称Airport2
+  # Airport2订阅源 - 备用机场节点集合，注意：修改机场名称Airport2，4.4-4.7机场名称也需保持一致，否则会报错，也可以保持机场默认名称Airport2
   Airport2: {<<: *ProxyAnchor, url: 'Airport2订阅源地址', override: {additional-prefix: '[备] '}}
 
 # 2 锚点配置 
