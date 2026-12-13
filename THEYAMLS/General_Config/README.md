@@ -8,13 +8,13 @@
 
 | 特性 | `mihomo.yaml` | `us_la.yaml` | `Clash-Airport.yaml` | `mihomo.yaml` | `Clashmi-fx.yaml` | `Clashmi.yaml` | `mihomo.yaml` | `clash-fallback-std.yaml` | `clash-fallback-dialer.yaml` | `clash-fallback-all.yaml` | `clash-all-fallback.yaml` | `clash-fallback.yaml` | `mihomo.yaml` | `MihomoProMax.yaml` | `MihomoAIO.yaml` | `MihomoProPlus.yaml` | `ConfigForClash.yaml` | `Seven1_fallback_Geo.yaml` | `Seven1_fallback_Rule-Set.yaml` | `mihomo.yaml` | `Proxy-override.yaml` | `config.yaml` | `config.yaml` | `config.yaml` | `proxychain.yaml` | `fuxie.yaml` | `Mini_en.yaml` | `OneTouch_Config.yaml` | `MihomoPro_Config.yaml` | `Lite_en.yaml` | `Pro_en.yaml` | `mihomo.yaml` | `AIO.yaml` | `AIB.yaml` | `configfull_lite.yaml` | `configfull.yaml` | `configfull_NoAd.yaml` | `backup.yaml` | `Clash_Sample.yaml` | `region-dual-provider.yaml` | `service-single-provider.yaml` | `region-single-provider.yaml` | `config.yaml` | `mihomo.yaml` | `config_lite.yaml` | `config.yaml` | `mihomo.yaml` | `mihomo_single.yaml` | `mihomo_multi.yaml` | `BlackList-01.yaml` | `[Desktop]-WhiteList-02-Min.AntiAD.yaml` | `[Mobile]-WhiteList-03-Non.AntiAD.yaml` | `[通用模版]-WhiteList-01.yaml` | `[Desktop]-WhiteList-01.yaml` | `BlackList-03-Non.AntiAD.yaml` | `[通用模版]-WhiteList-02-Min.AntiAD.yaml` | `BlackList-02-Min.AntiAD.yaml` | `[Desktop]-WhiteList-03-Non.AntiAD.yaml` | `[通用模版]-WhiteList-03-Non.AntiAD.yaml` | `[Mobile]-WhiteList-02-Min.AntiAD.yaml` | `[Mobile]-WhiteList-01.yaml` | `base-clash-ruleset.yaml` | `3-subscription-clash-rule-set.yaml` | `2-subscription-clash-rule-set.yaml` | `mihomo.yaml` | `Ayanami0_config_geo-lite.yaml` | `Ayanami0_config.yaml` | `Clash.yaml` | `mihomoconfig.yaml` | `mihomoConfigLite.yaml` | `GeoLitePro.yaml` | `GeoSmart.yaml` | `GeoLite.yaml` | `RulePro.yaml` | `RuleSmart.yaml` | `RuleLitePro.yaml` | `Rule.yaml` | `RuleLite.yaml` | `GeoPro.yaml` | `Geo.yaml` | `RuleBeta.yaml` | `GeoBeta.yaml` | `Clash-Template-Config.yml` | `config.yaml` |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **大小** | 6.2 KB | 18.5 KB | 17.5 KB | 15.7 KB | 19.6 KB | 20.3 KB | 14.6 KB | 17.3 KB | 16.3 KB | 18.6 KB | 17.2 KB | 15.9 KB | 23.1 KB | 25.7 KB | 28.3 KB | 26.2 KB | 49.3 KB | 22.1 KB | 24.7 KB | 55.2 KB | 34.5 KB | 28.5 KB | 18.7 KB | 13.9 KB | 14.9 KB | 13.2 KB | 4.7 KB | 12.1 KB | 22.2 KB | 11.0 KB | 15.4 KB | 6.4 KB | 10.8 KB | 11.0 KB | 18.6 KB | 35.4 KB | 34.9 KB | 12.5 KB | 8.4 KB | 20.3 KB | 25.3 KB | 14.5 KB | 8.0 KB | 4.1 KB | 2.9 KB | 26.5 KB | 30.4 KB | 12.4 KB | 12.7 KB | 697.2 KB | 697.4 KB | 697.4 KB | 2054.2 KB | 697.4 KB | 697.2 KB | 2054.2 KB | 697.2 KB | 697.4 KB | 2054.2 KB | 697.4 KB | 697.4 KB | 25.3 KB | 27.9 KB | 27.0 KB | 44.6 KB | 3.9 KB | 12.6 KB | 27.3 KB | 28.2 KB | 18.8 KB | 39.4 KB | 45.6 KB | 35.0 KB | 61.1 KB | 53.6 KB | 43.0 KB | 48.2 KB | 38.5 KB | 53.6 KB | 42.1 KB | 70.3 KB | 59.4 KB | 45.5 KB | 13.8 KB |
+| **大小** | 6.2 KB | 18.5 KB | 17.5 KB | 15.7 KB | 19.7 KB | 20.3 KB | 14.6 KB | 17.3 KB | 16.3 KB | 18.6 KB | 17.2 KB | 15.9 KB | 23.1 KB | 25.7 KB | 28.3 KB | 26.2 KB | 49.3 KB | 22.1 KB | 24.7 KB | 55.2 KB | 34.5 KB | 28.5 KB | 18.7 KB | 13.9 KB | 14.9 KB | 13.2 KB | 4.7 KB | 12.1 KB | 22.2 KB | 11.0 KB | 15.4 KB | 6.4 KB | 10.8 KB | 11.0 KB | 18.6 KB | 35.4 KB | 34.9 KB | 12.5 KB | 8.4 KB | 19.4 KB | 24.5 KB | 13.6 KB | 8.0 KB | 4.1 KB | 2.9 KB | 26.5 KB | 30.4 KB | 12.4 KB | 12.7 KB | 697.2 KB | 697.4 KB | 697.4 KB | 2054.2 KB | 697.4 KB | 697.2 KB | 2054.2 KB | 697.2 KB | 697.4 KB | 2054.2 KB | 697.4 KB | 697.4 KB | 25.5 KB | 28.5 KB | 27.5 KB | 44.6 KB | 3.9 KB | 12.6 KB | 27.3 KB | 28.4 KB | 19.0 KB | 37.5 KB | 45.6 KB | 33.7 KB | 61.1 KB | 53.6 KB | 41.0 KB | 48.2 KB | 37.2 KB | 53.6 KB | 42.1 KB | 70.3 KB | 59.4 KB | 45.5 KB | 13.8 KB |
 | **混合端口** | 7890 | - | - | 7890 | 7893 | 7893 | 0 | 7893 | 7893 | 7893 | 7893 | 7893 | 1080 | 7893 | 7893 | 7893 | 7892 | 7893 | 7893 | 7254 | 7890 | 7893 | 7892 | 7890 | 7890 | 7890 | 7893 | 7893 | 7893 | 7893 | 7893 | 8899 | 7890 | 7890 | 7890 | 7890 | 7890 | 7892 | 7892 | 7890 | 7890 | 7890 | 7893 | 7893 | 7893 | 7890 | 7890 | 7897 | 7897 | 7890 | 7890 | 7890 | 7890 | 7890 | 7890 | 7890 | 7890 | 7890 | 7890 | 7890 | 7890 | - | - | - | 7890 | 7890 | 7890 | 7890 | 7890 | 7890 | 7893 | 7893 | 7893 | 7893 | 7893 | 7893 | 7893 | 7893 | 7893 | 7893 | 7893 | 7893 | - | 7890 |
 | **面板地址** | 127.0.0.1:9090 | 127.0.0.1:9092 | 127.0.0.1:9092 | 0.0.0.0:9090 | 127.0.0.1:9092 | 127.0.0.1:9092 | - | 0.0.0.0:9090 | 0.0.0.0:9090 | 0.0.0.0:9090 | 0.0.0.0:9090 | 0.0.0.0:9090 | 127.0.0.1:9090 | 127.0.0.1:9090 | 127.0.0.1:9090 | 127.0.0.1:9090 | 0.0.0.0:9090 | 0.0.0.0:9090 | 0.0.0.0:9090 | 0.0.0.0:9090 | 127.0.0.1:9090 | 127.0.0.1:9090 | 127.0.0.1:9090 | 0.0.0.0:9090 | - | - | 127.0.0.1:9090 | 127.0.0.1:9090 | 127.0.0.1:9090 | 127.0.0.1:9090 | 127.0.0.1:9090 | - | 0.0.0.0:9090 | 0.0.0.0:9090 | 0.0.0.0:9090 | 0.0.0.0:9090 | 0.0.0.0:9090 | 0.0.0.0:9090 | 0.0.0.0:9090 | 127.0.0.1:9090 | 127.0.0.1:9090 | 127.0.0.1:9090 | - | - | - | 0.0.0.0:9090 | 0.0.0.0:7891 | - | - | 127.0.0.1:9090 | 127.0.0.1:9090 | 127.0.0.1:9090 | 127.0.0.1:9090 | 127.0.0.1:9090 | 127.0.0.1:9090 | 127.0.0.1:9090 | 127.0.0.1:9090 | 127.0.0.1:9090 | 127.0.0.1:9090 | 127.0.0.1:9090 | 127.0.0.1:9090 | - | - | - | 0.0.0.0:9090 | 127.0.0.1:9090 | 127.0.0.1:9090 | :9090 | 127.0.0.1:9090 | 127.0.0.1:9090 | 0.0.0.0:9090 | 0.0.0.0:9090 | 0.0.0.0:9090 | 0.0.0.0:9090 | 0.0.0.0:9090 | 0.0.0.0:9090 | 0.0.0.0:9090 | 0.0.0.0:9090 | 0.0.0.0:9090 | 0.0.0.0:9090 | 0.0.0.0:9090 | 0.0.0.0:9090 | 0.0.0.0:9090 | :9090 |
 | **运行模式** | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | Rule | Rule | Rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule |
 | **TUN** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🚫 | 🚫 | 🚫 | 🚫 | 🚫 | ✅ | ✅ | ✅ | 🚫 | ✅ | 🚫 | ✅ | ✅ | ✅ | 🚫 | 🚫 | 🚫 | 🚫 | 🚫 | 🚫 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🚫 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🚫 | 🚫 | 🚫 | ✅ | 🚫 | 🚫 | 🚫 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🚫 | 🚫 |
 | **策略组** | **8** | **15** | **23** | **19** | **31** | **31** | **35** | **36** | **35** | **61** | **53** | **34** | **59** | **54** | **61** | **54** | **62** | **41** | **41** | **28** | **16** | **25** | **13** | **28** | **28** | **28** | **3** | **14** | **51** | **18** | **37** | **10** | **23** | **24** | **47** | **62** | **59** | **22** | **15** | **33** | **33** | **14** | **17** | **5** | **1** | **52** | **80** | **33** | **33** | **145** | **155** | **153** | **177** | **156** | **143** | **176** | **144** | **154** | **175** | **154** | **155** | **32** | **43** | **41** | **96** | **1** | **21** | **27** | **47** | **28** | **64** | **82** | **48** | **130** | **88** | **64** | **68** | **48** | **130** | **68** | **177** | **160** | **52** | **29** |
-| **规则数** | **17** | **34** | **36** | **27** | **34** | **34** | **17** | **43** | **43** | **53** | **42** | **43** | **35** | **45** | **52** | **44** | **62** | **28** | **28** | **157** | **175** | **35** | **37** | **28** | **28** | **28** | **7** | **22** | **39** | **20** | **29** | **13** | **34** | **34** | **38** | **96** | **95** | **25** | **11** | **74** | **192** | **74** | **24** | **12** | **16** | **42** | **59** | **22** | **22** | **188** | **229** | **226** | **233** | **235** | **181** | **227** | **182** | **228** | **226** | **227** | **233** | **53** | **53** | **53** | **1** | **11** | **30** | **68** | **53** | **28** | **30** | **61** | **30** | **62** | **62** | **31** | **51** | **31** | **61** | **50** | **64** | **61** | **51** | **33** |
+| **规则数** | **18** | **34** | **36** | **27** | **34** | **34** | **17** | **43** | **43** | **53** | **42** | **43** | **35** | **45** | **52** | **44** | **62** | **28** | **28** | **157** | **175** | **35** | **37** | **28** | **28** | **28** | **7** | **22** | **39** | **20** | **29** | **13** | **34** | **34** | **38** | **96** | **95** | **25** | **11** | **69** | **187** | **69** | **24** | **12** | **16** | **42** | **59** | **22** | **22** | **188** | **229** | **226** | **233** | **235** | **181** | **227** | **182** | **228** | **226** | **227** | **233** | **53** | **53** | **53** | **1** | **11** | **30** | **68** | **53** | **28** | **30** | **61** | **30** | **62** | **62** | **31** | **51** | **31** | **61** | **50** | **64** | **61** | **51** | **33** |
 
 ## 📄 配置详情
 
@@ -151,7 +151,7 @@
 ### 👤 AIsouler
 
 #### 📝 mihomoconfig.yaml
-- **路径**: `AIsouler/mihomoconfig.yaml` | **大小**: 28.2 KB | [查看源码](https://github.com/HenryChiao/MIHOMO_YAMLS/blob/main/THEYAMLS/General_Config/AIsouler/mihomoconfig.yaml)
+- **路径**: `AIsouler/mihomoconfig.yaml` | **大小**: 28.4 KB | [查看源码](https://github.com/HenryChiao/MIHOMO_YAMLS/blob/main/THEYAMLS/General_Config/AIsouler/mihomoconfig.yaml)
 - **模式**: rule | **TUN**: ✅ | **IPv6**: ✅
 <details>
 <summary>🔍 策略组 (47个)</summary>
@@ -182,7 +182,7 @@
 </details>
 
 #### 📝 mihomoConfigLite.yaml
-- **路径**: `AIsouler/mihomoConfigLite.yaml` | **大小**: 18.8 KB | [查看源码](https://github.com/HenryChiao/MIHOMO_YAMLS/blob/main/THEYAMLS/General_Config/AIsouler/mihomoConfigLite.yaml)
+- **路径**: `AIsouler/mihomoConfigLite.yaml` | **大小**: 19.0 KB | [查看源码](https://github.com/HenryChiao/MIHOMO_YAMLS/blob/main/THEYAMLS/General_Config/AIsouler/mihomoConfigLite.yaml)
 - **模式**: rule | **TUN**: ✅ | **IPv6**: ✅
 <details>
 <summary>🔍 策略组 (28个)</summary>
@@ -670,7 +670,7 @@
 ### 👤 From_clash_by_hako
 
 #### 📝 region-dual-provider.yaml
-- **路径**: `From_clash_by_hako/region-dual-provider.yaml` | **大小**: 20.3 KB | [查看源码](https://github.com/HenryChiao/MIHOMO_YAMLS/blob/main/THEYAMLS/General_Config/From_clash_by_hako/region-dual-provider.yaml)
+- **路径**: `From_clash_by_hako/region-dual-provider.yaml` | **大小**: 19.4 KB | [查看源码](https://github.com/HenryChiao/MIHOMO_YAMLS/blob/main/THEYAMLS/General_Config/From_clash_by_hako/region-dual-provider.yaml)
 - **模式**: rule | **TUN**: ✅ | **IPv6**: ✅
 <details>
 <summary>🔍 策略组 (33个)</summary>
@@ -701,7 +701,7 @@
 </details>
 
 #### 📝 service-single-provider.yaml
-- **路径**: `From_clash_by_hako/service-single-provider.yaml` | **大小**: 25.3 KB | [查看源码](https://github.com/HenryChiao/MIHOMO_YAMLS/blob/main/THEYAMLS/General_Config/From_clash_by_hako/service-single-provider.yaml)
+- **路径**: `From_clash_by_hako/service-single-provider.yaml` | **大小**: 24.5 KB | [查看源码](https://github.com/HenryChiao/MIHOMO_YAMLS/blob/main/THEYAMLS/General_Config/From_clash_by_hako/service-single-provider.yaml)
 - **模式**: rule | **TUN**: ✅ | **IPv6**: ✅
 <details>
 <summary>🔍 策略组 (33个)</summary>
@@ -732,7 +732,7 @@
 </details>
 
 #### 📝 region-single-provider.yaml
-- **路径**: `From_clash_by_hako/region-single-provider.yaml` | **大小**: 14.5 KB | [查看源码](https://github.com/HenryChiao/MIHOMO_YAMLS/blob/main/THEYAMLS/General_Config/From_clash_by_hako/region-single-provider.yaml)
+- **路径**: `From_clash_by_hako/region-single-provider.yaml` | **大小**: 13.6 KB | [查看源码](https://github.com/HenryChiao/MIHOMO_YAMLS/blob/main/THEYAMLS/General_Config/From_clash_by_hako/region-single-provider.yaml)
 - **模式**: rule | **TUN**: ✅ | **IPv6**: ✅
 <details>
 <summary>🔍 策略组 (14个)</summary>
@@ -1076,7 +1076,7 @@
 ### 👤 Pililink
 
 #### 📝 base-clash-ruleset.yaml
-- **路径**: `Pililink/base-clash-ruleset.yaml` | **大小**: 25.3 KB | [查看源码](https://github.com/HenryChiao/MIHOMO_YAMLS/blob/main/THEYAMLS/General_Config/Pililink/base-clash-ruleset.yaml)
+- **路径**: `Pililink/base-clash-ruleset.yaml` | **大小**: 25.5 KB | [查看源码](https://github.com/HenryChiao/MIHOMO_YAMLS/blob/main/THEYAMLS/General_Config/Pililink/base-clash-ruleset.yaml)
 - **模式**: rule | **TUN**: 🚫 | **IPv6**: 🚫
 <details>
 <summary>🔍 策略组 (32个)</summary>
@@ -1107,7 +1107,7 @@
 </details>
 
 #### 📝 3-subscription-clash-rule-set.yaml
-- **路径**: `Pililink/3-subscription-clash-rule-set.yaml` | **大小**: 27.9 KB | [查看源码](https://github.com/HenryChiao/MIHOMO_YAMLS/blob/main/THEYAMLS/General_Config/Pililink/3-subscription-clash-rule-set.yaml)
+- **路径**: `Pililink/3-subscription-clash-rule-set.yaml` | **大小**: 28.5 KB | [查看源码](https://github.com/HenryChiao/MIHOMO_YAMLS/blob/main/THEYAMLS/General_Config/Pililink/3-subscription-clash-rule-set.yaml)
 - **模式**: rule | **TUN**: 🚫 | **IPv6**: 🚫
 <details>
 <summary>🔍 策略组 (43个)</summary>
@@ -1138,7 +1138,7 @@
 </details>
 
 #### 📝 2-subscription-clash-rule-set.yaml
-- **路径**: `Pililink/2-subscription-clash-rule-set.yaml` | **大小**: 27.0 KB | [查看源码](https://github.com/HenryChiao/MIHOMO_YAMLS/blob/main/THEYAMLS/General_Config/Pililink/2-subscription-clash-rule-set.yaml)
+- **路径**: `Pililink/2-subscription-clash-rule-set.yaml` | **大小**: 27.5 KB | [查看源码](https://github.com/HenryChiao/MIHOMO_YAMLS/blob/main/THEYAMLS/General_Config/Pililink/2-subscription-clash-rule-set.yaml)
 - **模式**: rule | **TUN**: 🚫 | **IPv6**: 🚫
 <details>
 <summary>🔍 策略组 (41个)</summary>
@@ -1493,7 +1493,7 @@
 ### 👤 bgpeer
 
 #### 📝 Clashmi-fx.yaml
-- **路径**: `bgpeer/Clashmi-fx.yaml` | **大小**: 19.6 KB | [查看源码](https://github.com/HenryChiao/MIHOMO_YAMLS/blob/main/THEYAMLS/General_Config/bgpeer/Clashmi-fx.yaml)
+- **路径**: `bgpeer/Clashmi-fx.yaml` | **大小**: 19.7 KB | [查看源码](https://github.com/HenryChiao/MIHOMO_YAMLS/blob/main/THEYAMLS/General_Config/bgpeer/Clashmi-fx.yaml)
 - **模式**: rule | **TUN**: ✅ | **IPv6**: ✅
 <details>
 <summary>🔍 策略组 (31个)</summary>
@@ -1626,7 +1626,7 @@
 ### 👤 gogyt
 
 #### 📝 GeoLitePro.yaml
-- **路径**: `gogyt/GeoLitePro.yaml` | **大小**: 39.4 KB | [查看源码](https://github.com/HenryChiao/MIHOMO_YAMLS/blob/main/THEYAMLS/General_Config/gogyt/GeoLitePro.yaml)
+- **路径**: `gogyt/GeoLitePro.yaml` | **大小**: 37.5 KB | [查看源码](https://github.com/HenryChiao/MIHOMO_YAMLS/blob/main/THEYAMLS/General_Config/gogyt/GeoLitePro.yaml)
 - **模式**: rule | **TUN**: ✅ | **IPv6**: ✅
 <details>
 <summary>🔍 策略组 (64个)</summary>
@@ -1688,7 +1688,7 @@
 </details>
 
 #### 📝 GeoLite.yaml
-- **路径**: `gogyt/GeoLite.yaml` | **大小**: 35.0 KB | [查看源码](https://github.com/HenryChiao/MIHOMO_YAMLS/blob/main/THEYAMLS/General_Config/gogyt/GeoLite.yaml)
+- **路径**: `gogyt/GeoLite.yaml` | **大小**: 33.7 KB | [查看源码](https://github.com/HenryChiao/MIHOMO_YAMLS/blob/main/THEYAMLS/General_Config/gogyt/GeoLite.yaml)
 - **模式**: rule | **TUN**: ✅ | **IPv6**: ✅
 <details>
 <summary>🔍 策略组 (48个)</summary>
@@ -1781,7 +1781,7 @@
 </details>
 
 #### 📝 RuleLitePro.yaml
-- **路径**: `gogyt/RuleLitePro.yaml` | **大小**: 43.0 KB | [查看源码](https://github.com/HenryChiao/MIHOMO_YAMLS/blob/main/THEYAMLS/General_Config/gogyt/RuleLitePro.yaml)
+- **路径**: `gogyt/RuleLitePro.yaml` | **大小**: 41.0 KB | [查看源码](https://github.com/HenryChiao/MIHOMO_YAMLS/blob/main/THEYAMLS/General_Config/gogyt/RuleLitePro.yaml)
 - **模式**: rule | **TUN**: ✅ | **IPv6**: ✅
 <details>
 <summary>🔍 策略组 (64个)</summary>
@@ -1843,7 +1843,7 @@
 </details>
 
 #### 📝 RuleLite.yaml
-- **路径**: `gogyt/RuleLite.yaml` | **大小**: 38.5 KB | [查看源码](https://github.com/HenryChiao/MIHOMO_YAMLS/blob/main/THEYAMLS/General_Config/gogyt/RuleLite.yaml)
+- **路径**: `gogyt/RuleLite.yaml` | **大小**: 37.2 KB | [查看源码](https://github.com/HenryChiao/MIHOMO_YAMLS/blob/main/THEYAMLS/General_Config/gogyt/RuleLite.yaml)
 - **模式**: rule | **TUN**: ✅ | **IPv6**: ✅
 <details>
 <summary>🔍 策略组 (48个)</summary>

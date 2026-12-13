@@ -8,18 +8,18 @@
 
 | 特性 | `region-dual-provider.yaml` | `service-single-provider.yaml` | `region-single-provider.yaml` |
 | :--- | :--- | :--- | :--- |
-| **大小** | 20.3 KB | 25.3 KB | 14.5 KB |
+| **大小** | 19.4 KB | 24.5 KB | 13.6 KB |
 | **混合端口** | 7890 | 7890 | 7890 |
 | **面板地址** | 127.0.0.1:9090 | 127.0.0.1:9090 | 127.0.0.1:9090 |
 | **运行模式** | rule | rule | rule |
 | **TUN** | ✅ | ✅ | ✅ |
 | **策略组** | **33** | **33** | **14** |
-| **规则数** | **74** | **192** | **74** |
+| **规则数** | **69** | **187** | **69** |
 
 ## 📄 配置详情
 
 #### 📝 region-dual-provider.yaml
-- **路径**: `region-dual-provider.yaml` | **大小**: 20.3 KB | [查看源码](https://github.com/HenryChiao/MIHOMO_YAMLS/blob/main/THEYAMLS/General_Config/From_clash_by_hako/region-dual-provider.yaml)
+- **路径**: `region-dual-provider.yaml` | **大小**: 19.4 KB | [查看源码](https://github.com/HenryChiao/MIHOMO_YAMLS/blob/main/THEYAMLS/General_Config/From_clash_by_hako/region-dual-provider.yaml)
 - **模式**: rule | **TUN**: ✅ | **IPv6**: ✅
 <details>
 <summary>🔍 策略组 (33个)</summary>
@@ -50,7 +50,7 @@
 </details>
 
 #### 📝 service-single-provider.yaml
-- **路径**: `service-single-provider.yaml` | **大小**: 25.3 KB | [查看源码](https://github.com/HenryChiao/MIHOMO_YAMLS/blob/main/THEYAMLS/General_Config/From_clash_by_hako/service-single-provider.yaml)
+- **路径**: `service-single-provider.yaml` | **大小**: 24.5 KB | [查看源码](https://github.com/HenryChiao/MIHOMO_YAMLS/blob/main/THEYAMLS/General_Config/From_clash_by_hako/service-single-provider.yaml)
 - **模式**: rule | **TUN**: ✅ | **IPv6**: ✅
 <details>
 <summary>🔍 策略组 (33个)</summary>
@@ -81,7 +81,7 @@
 </details>
 
 #### 📝 region-single-provider.yaml
-- **路径**: `region-single-provider.yaml` | **大小**: 14.5 KB | [查看源码](https://github.com/HenryChiao/MIHOMO_YAMLS/blob/main/THEYAMLS/General_Config/From_clash_by_hako/region-single-provider.yaml)
+- **路径**: `region-single-provider.yaml` | **大小**: 13.6 KB | [查看源码](https://github.com/HenryChiao/MIHOMO_YAMLS/blob/main/THEYAMLS/General_Config/From_clash_by_hako/region-single-provider.yaml)
 - **模式**: rule | **TUN**: ✅ | **IPv6**: ✅
 <details>
 <summary>🔍 策略组 (14个)</summary>
