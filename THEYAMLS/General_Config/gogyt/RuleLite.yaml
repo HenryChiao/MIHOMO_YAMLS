@@ -19,11 +19,7 @@
 # ──────────────────────────────────────────────────────────
 
 # 配置说明
-# 1) 本配置最多采用五层策略,略有套娃,但层次功能分明,可实现长时免维护稳定运行；
-# 2) 自定义故障转移，是指故障转移策略组优先“全球手动”的策略组或节点，当“全球手动”节点不可用时自动切换下一策略组节点，策略层级逻辑：故障转移 → 全球手动 → 地区策略 → 均衡or散列or自动or手动 → 该地区某节点,例如：故障转移 → 全球手动 → 日本策略 → 日本自动(所有机场节点) → 某具体的日本节点(所有机场当中ping最低的日本节点),当"全球手动"节点失联时,自动切换至下一策略组“狮城策略”，依此类推；
-# 3) 需要全防泄漏,使用时将分流策略的"漏网之鱼"、“网络测试”和“默认直连”选择为任意代理节点即可(实际意义并不大)。
-# 4) 关于"默认直连"策略组,主要挂载了geolocation-!cn非中国域名,它包含了gfw被墙域名,以及其他几乎未被墙的境外域名,含有如cloudflare、cloudfront、fastly等CDN站点，由于先滤掉了gfw被墙域名，剩下的几乎未被墙，可根据使用情况切换代理。
-# 5) 如果你不熟悉配置，仅将你的机场链接填入“1.2 机场配置”的url即可使用。如果需个性化配置，配置前仔细阅读配置中的相关说明,根据需要自行调整。
+# 本配置FakeIP过滤器采用白名单模式，建议仅内核运行。
 
 # 配置区
 
@@ -102,7 +98,7 @@ geox-url:
 #  - mihomo:mihomo                                                                                            # 账号:密码，客户端连接代理需要填写该凭据
 
 # 3.4管理面板配置
-external-ui-url: https://github.chenc.dev/github.com/Zephyruso/zashboard/releases/latest/download/dist.zip       # 前端面板Zashboard的远程下载地址
+external-ui-url: https://github.chenc.dev/github.com/Zephyruso/zashboard/releases/latest/download/dist.zip   # 前端面板Zashboard的远程下载地址
 external-controller: 0.0.0.0:9090                                                                            # 外部控制器API监听地址，用于管理面板和远程调用
 external-ui-name: zashboard                                                                                  # 指定使用的外部UI面板名称
 external-ui: ui                                                                                              # 前端静态网页文件存放的本地目录

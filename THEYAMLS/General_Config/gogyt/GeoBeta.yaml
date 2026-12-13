@@ -37,9 +37,9 @@ ProxyAnchor:  &ProxyAnchor {type: http, interval: 86400, proxy: DIRECT, health-c
 #     2) 本配置默认为2个机场，如果需增加机场，可同步修订4.6、4.7、4.8，若不修订，除Airport1、Airport1外的机场节点只能混合出站，无法指定机场出站。
 #     3) 如果只有1个机场,建议使用Rule.yaml或Geo.yaml配置文件。或将本配置的2.4、4.3-4.9替换为Rule.yaml对应的2.4、4.3-4.8,否则会报错。
 proxy-providers: 
-  # Airport1订阅源 - 主机场节点集合，注意：修改机场名称Airport1，4.6-4.9机场名称也需保持一致，否则会报错，也可以保持机场默认名称Airport1
+  # Airport1订阅源 - 主机场节点集合，注意：修改机场名称Airport1，4.4-4.7机场名称也需保持一致，否则会报错，也可以保持机场默认名称Airport1
   Airport1: {<<: *ProxyAnchor, url: 'Airport1订阅源地址', override: {additional-prefix: '[主] '}}
-  # Airport2订阅源 - 备用机场节点集合，注意：修改机场名称Airport2，4.6-4.9机场名称也需保持一致，否则会报错，也可以保持机场默认名称Airport2
+  # Airport2订阅源 - 备用机场节点集合，注意：修改机场名称Airport2，4.4-4.7机场名称也需保持一致，否则会报错，也可以保持机场默认名称Airport2
   Airport2: {<<: *ProxyAnchor, url: 'Airport2订阅源地址', override: {additional-prefix: '[备] '}}
 
 # 2 锚点配置 
@@ -107,7 +107,7 @@ geox-url:
 #  - mihomo:mihomo                                                                                            # 账号:密码，客户端连接代理需要填写该凭据
 
 # 3.4管理面板配置
-external-ui-url: https://github.chenc.dev/github.com/Zephyruso/zashboard/releases/latest/download/dist.zip       # 前端面板Zashboard的远程下载地址
+external-ui-url: https://github.chenc.dev/github.com/Zephyruso/zashboard/releases/latest/download/dist.zip   # 前端面板Zashboard的远程下载地址
 external-controller: 0.0.0.0:9090                                                                            # 外部控制器API监听地址，用于管理面板和远程调用
 external-ui-name: zashboard                                                                                  # 指定使用的外部UI面板名称
 external-ui: ui                                                                                              # 前端静态网页文件存放的本地目录
@@ -308,32 +308,32 @@ proxy-groups:
   - {name: '[备] 其他轮询', <<: *StrategyCR, use: [ Airport2 ], filter: *FilterOT, icon: *round}
 
   # 4.6 全部机场混合负载均衡粘性(需更改机场名称,与1.2小节机场名称一致)
-  - {name: '[全] 香港粘滞', <<: *StrategyCR, include-all: true, filter: *FilterHK, icon: *sticky}
-  - {name: '[全] 台湾粘滞', <<: *StrategyCR, include-all: true, filter: *FilterTW, icon: *sticky}
-  - {name: '[全] 狮城粘滞', <<: *StrategyCR, include-all: true, filter: *FilterSG, icon: *sticky}
-  - {name: '[全] 日本粘滞', <<: *StrategyCR, include-all: true, filter: *FilterJP, icon: *sticky}
-  - {name: '[全] 韩国粘滞', <<: *StrategyCR, include-all: true, filter: *FilterKR, icon: *sticky}
-  - {name: '[全] 美国粘滞', <<: *StrategyCR, include-all: true, filter: *FilterUS, icon: *sticky}
-  - {name: '[全] 欧洲粘滞', <<: *StrategyCR, include-all: true, filter: *FilterEU, icon: *sticky}
-  - {name: '[全] 其他粘滞', <<: *StrategyCR, include-all: true, filter: *FilterOT, icon: *sticky}
+  - {name: '[全] 香港粘滞', <<: *StrategySS, include-all: true, filter: *FilterHK, icon: *sticky}
+  - {name: '[全] 台湾粘滞', <<: *StrategySS, include-all: true, filter: *FilterTW, icon: *sticky}
+  - {name: '[全] 狮城粘滞', <<: *StrategySS, include-all: true, filter: *FilterSG, icon: *sticky}
+  - {name: '[全] 日本粘滞', <<: *StrategySS, include-all: true, filter: *FilterJP, icon: *sticky}
+  - {name: '[全] 韩国粘滞', <<: *StrategySS, include-all: true, filter: *FilterKR, icon: *sticky}
+  - {name: '[全] 美国粘滞', <<: *StrategySS, include-all: true, filter: *FilterUS, icon: *sticky}
+  - {name: '[全] 欧洲粘滞', <<: *StrategySS, include-all: true, filter: *FilterEU, icon: *sticky}
+  - {name: '[全] 其他粘滞', <<: *StrategySS, include-all: true, filter: *FilterOT, icon: *sticky}
 
-  - {name: '[主] 香港粘滞', <<: *StrategyCR, use: [ Airport1 ], filter: *FilterHK, icon: *sticky}
-  - {name: '[主] 台湾粘滞', <<: *StrategyCR, use: [ Airport1 ], filter: *FilterTW, icon: *sticky}
-  - {name: '[主] 狮城粘滞', <<: *StrategyCR, use: [ Airport1 ], filter: *FilterSG, icon: *sticky}
-  - {name: '[主] 日本粘滞', <<: *StrategyCR, use: [ Airport1 ], filter: *FilterJP, icon: *sticky}
-  - {name: '[主] 韩国粘滞', <<: *StrategyCR, use: [ Airport1 ], filter: *FilterKR, icon: *sticky}
-  - {name: '[主] 美国粘滞', <<: *StrategyCR, use: [ Airport1 ], filter: *FilterUS, icon: *sticky}
-  - {name: '[主] 欧洲粘滞', <<: *StrategyCR, use: [ Airport1 ], filter: *FilterEU, icon: *sticky}
-  - {name: '[主] 其他粘滞', <<: *StrategyCR, use: [ Airport1 ], filter: *FilterOT, icon: *sticky}
+  - {name: '[主] 香港粘滞', <<: *StrategySS, use: [ Airport1 ], filter: *FilterHK, icon: *sticky}
+  - {name: '[主] 台湾粘滞', <<: *StrategySS, use: [ Airport1 ], filter: *FilterTW, icon: *sticky}
+  - {name: '[主] 狮城粘滞', <<: *StrategySS, use: [ Airport1 ], filter: *FilterSG, icon: *sticky}
+  - {name: '[主] 日本粘滞', <<: *StrategySS, use: [ Airport1 ], filter: *FilterJP, icon: *sticky}
+  - {name: '[主] 韩国粘滞', <<: *StrategySS, use: [ Airport1 ], filter: *FilterKR, icon: *sticky}
+  - {name: '[主] 美国粘滞', <<: *StrategySS, use: [ Airport1 ], filter: *FilterUS, icon: *sticky}
+  - {name: '[主] 欧洲粘滞', <<: *StrategySS, use: [ Airport1 ], filter: *FilterEU, icon: *sticky}
+  - {name: '[主] 其他粘滞', <<: *StrategySS, use: [ Airport1 ], filter: *FilterOT, icon: *sticky}
 
-  - {name: '[备] 香港粘滞', <<: *StrategyCR, use: [ Airport2 ], filter: *FilterHK, icon: *sticky}
-  - {name: '[备] 台湾粘滞', <<: *StrategyCR, use: [ Airport2 ], filter: *FilterTW, icon: *sticky}
-  - {name: '[备] 狮城粘滞', <<: *StrategyCR, use: [ Airport2 ], filter: *FilterSG, icon: *sticky}
-  - {name: '[备] 日本粘滞', <<: *StrategyCR, use: [ Airport2 ], filter: *FilterJP, icon: *sticky}
-  - {name: '[备] 韩国粘滞', <<: *StrategyCR, use: [ Airport2 ], filter: *FilterKR, icon: *sticky}
-  - {name: '[备] 美国粘滞', <<: *StrategyCR, use: [ Airport2 ], filter: *FilterUS, icon: *sticky}
-  - {name: '[备] 欧洲粘滞', <<: *StrategyCR, use: [ Airport2 ], filter: *FilterEU, icon: *sticky}
-  - {name: '[备] 其他粘滞', <<: *StrategyCR, use: [ Airport2 ], filter: *FilterOT, icon: *sticky}
+  - {name: '[备] 香港粘滞', <<: *StrategySS, use: [ Airport2 ], filter: *FilterHK, icon: *sticky}
+  - {name: '[备] 台湾粘滞', <<: *StrategySS, use: [ Airport2 ], filter: *FilterTW, icon: *sticky}
+  - {name: '[备] 狮城粘滞', <<: *StrategySS, use: [ Airport2 ], filter: *FilterSG, icon: *sticky}
+  - {name: '[备] 日本粘滞', <<: *StrategySS, use: [ Airport2 ], filter: *FilterJP, icon: *sticky}
+  - {name: '[备] 韩国粘滞', <<: *StrategySS, use: [ Airport2 ], filter: *FilterKR, icon: *sticky}
+  - {name: '[备] 美国粘滞', <<: *StrategySS, use: [ Airport2 ], filter: *FilterUS, icon: *sticky}
+  - {name: '[备] 欧洲粘滞', <<: *StrategySS, use: [ Airport2 ], filter: *FilterEU, icon: *sticky}
+  - {name: '[备] 其他粘滞', <<: *StrategySS, use: [ Airport2 ], filter: *FilterOT, icon: *sticky}
 
   # 4.7 自动测速组  (需更改机场名称,与1.2小节机场名称一致)
   - {name: '[全] 香港自动', <<: *StrategyUT, include-all: true, filter: *FilterHK, icon: *url-test}

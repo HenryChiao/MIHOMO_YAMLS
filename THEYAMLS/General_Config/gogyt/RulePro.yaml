@@ -109,7 +109,7 @@ geox-url:
 #  - mihomo:mihomo                                                                                            # 账号:密码，客户端连接代理需要填写该凭据
 
 # 3.4管理面板配置
-external-ui-url: https://github.chenc.dev/github.com/Zephyruso/zashboard/releases/latest/download/dist.zip       # 前端面板Zashboard的远程下载地址
+external-ui-url: https://github.chenc.dev/github.com/Zephyruso/zashboard/releases/latest/download/dist.zip   # 前端面板Zashboard的远程下载地址
 external-controller: 0.0.0.0:9090                                                                            # 外部控制器API监听地址，用于管理面板和远程调用
 external-ui-name: zashboard                                                                                  # 指定使用的外部UI面板名称
 external-ui: ui                                                                                              # 前端静态网页文件存放的本地目录

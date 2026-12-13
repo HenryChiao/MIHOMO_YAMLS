@@ -1,5 +1,5 @@
 pr: &pr {type: select, proxies: [香港, 新加坡, 日本, 美国, 其他]}
-p: &p {type: http, interval: 86400, proxy: DIRECT, header: {User-Agent: ["clash-verge/v2.5.8"]}, health-check: {enable: true, url: "https://www.apple.com/library/test/success.html", interval: 600, timeout: 3000, lazy: false}}
+p: &p {type: http, interval: 86400, proxy: DIRECT, header: {User-Agent: ["clash-verge/v2.5.10"]}, health-check: {enable: true, url: "https://www.apple.com/library/test/success.html", interval: 600, timeout: 3000, lazy: false}}
 check: &check {url: "https://www.apple.com/library/test/success.html", interval: 600, timeout: 3000, lazy: false}
 
 proxy-providers:
@@ -26,13 +26,11 @@ profile:
 
 tun:
   enable: true
-  stack: mips
   dns-hijack:
     - "udp://any:53"
     - "tcp://any:53"
   auto-route: true
   auto-detect-interface: true
-  disable-icmp-forwarding: true
 
 dns:
   enable: true
@@ -73,7 +71,7 @@ proxy-groups:
   - {name: TG, <<: [*pr, *check], default-selected: 香港, icon: "https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/Telegram.svg"}
 
 rules:
-  - AND,((NETWORK,UDP),(DST-PORT,443),(RULE-SET,youtube)),REJECT  # 屏蔽YouTube QUIC流量
+  - AND,((NETWORK,UDP),(DST-PORT,443),(RULE-SET,youtube)),REJECT  # 屏蔽 YouTube QUIC 流量
   - DOMAIN,abyss.cyapi.cn,REJECT  # 彩云天气去广告(以下三条)
   - DOMAIN,ad.cyapi.cn,REJECT
   - DOMAIN,gather.colorfulclouds.net,REJECT
@@ -90,6 +88,7 @@ rules:
   - RULE-SET,cn,DIRECT
   - RULE-SET,cn_ip,DIRECT
   - MATCH,代理
+  - NETWORK,UDP,REJECT  # 节点不支持传输 UDP 流量时，使其拒绝
 
 rule-anchor:
   ip: &ip {type: http, interval: 86400, behavior: ipcidr, format: mrs, proxy: 代理}

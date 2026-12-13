@@ -596,15 +596,11 @@ rules:
   - DOMAIN-SUFFIX,raw.githubusercontent.com,PROXY-Gate
 
   # ④ Apple 通用规则
-  - RULE-SET,Apple,DIRECT
-  - RULE-SET,Apple_Domain,DIRECT
+  - RULE-SET,geosite-apple,DIRECT
 
 
   # ⑤ 广告 / 隐私拦截
-  - RULE-SET,AdvertisingLite,REJECT
-  - RULE-SET,AdvertisingLite_Domain,REJECT
-  - RULE-SET,Privacy,REJECT
-  - RULE-SET,Privacy_Domain,REJECT
+  - RULE-SET,geosite-category-ads-all,REJECT
   - RULE-SET,ACL4SSR_BanAD,REJECT
   - RULE-SET,ACL4SSR_BanProgramAD,REJECT
 
@@ -671,14 +667,12 @@ rules:
 
 
   # ⑪ 中国大陆直连
-  # ChinaMax 三套规则共同使用：
-  # ChinaMax         → 综合规则
-  # ChinaMax_Domain  → 域名规则
-  # ChinaMax_IP      → IP 规则
+  # 国内直连两套规则：
+  # geosite-cn  → 域名规则
+  # geoip-cn    → IP 规则
   # GEOIP,CN/GEOSITE,CN直连兜底
-  - RULE-SET,ChinaMax,DIRECT
-  - RULE-SET,ChinaMax_Domain,DIRECT
-  - RULE-SET,ChinaMax_IP,DIRECT
+  - RULE-SET,geosite-cn,DIRECT
+  - RULE-SET,geoip-cn,DIRECT
   - GEOSITE,CN,DIRECT
   - GEOIP,CN,DIRECT,no-resolve
 
@@ -690,47 +684,19 @@ rules:
 
 rule-providers:
 
-  Apple:
-    type: http
-    behavior: classical
-    format: yaml
-    interval: 86400
-    url: https://clash.md/rules/Apple.yaml
-
-  Apple_Domain:
+  geosite-apple:
     type: http
     behavior: domain
     format: mrs
     interval: 86400
-    url: https://clash.md/rules/Apple_Domain.mrs
+    url: https://clash.md/rules/geosite-apple.mrs
 
-  AdvertisingLite:
-    type: http
-    behavior: classical
-    format: yaml
-    interval: 86400
-    url: https://clash.md/rules/AdvertisingLite.yaml
-
-  AdvertisingLite_Domain:
+  geosite-category-ads-all:
     type: http
     behavior: domain
     format: mrs
     interval: 86400
-    url: https://clash.md/rules/AdvertisingLite_Domain.mrs
-
-  Privacy:
-    type: http
-    behavior: classical
-    format: yaml
-    interval: 86400
-    url: https://clash.md/rules/Privacy.yaml
-
-  Privacy_Domain:
-    type: http
-    behavior: domain
-    format: mrs
-    interval: 86400
-    url: https://clash.md/rules/Privacy_Domain.mrs
+    url: https://clash.md/rules/geosite-category-ads-all.mrs
 
   ACL4SSR_BanAD:
     type: http
@@ -746,23 +712,15 @@ rule-providers:
     interval: 86400
     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/mrs/BanProgramAD_domain.mrs
 
-  ChinaMax:
-    type: http
-    behavior: classical
-    format: yaml
-    interval: 86400
-    url: https://clash.md/rules/ChinaMax.yaml
-
-  ChinaMax_Domain:
+  geosite-cn:
     type: http
     behavior: domain
     format: mrs
     interval: 86400
-    url: https://clash.md/rules/ChinaMax_Domain.mrs
-
-  ChinaMax_IP:
+    url: https://clash.md/rules/geosite-cn.mrs
+  geoip-cn:
     type: http
     behavior: ipcidr
     format: mrs
     interval: 86400
-    url: https://clash.md/rules/ChinaMax_IP.mrs
+    url: https://clash.md/rules/geoip-cn.mrs

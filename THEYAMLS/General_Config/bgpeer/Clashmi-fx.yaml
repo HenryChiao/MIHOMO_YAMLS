@@ -86,7 +86,7 @@ dns:
   direct-nameserver: ["system"]
   default-nameserver: ["223.5.5.5", "119.29.29.29"]
   nameserver: ["https://223.5.5.5/dns-query#🎯直连", "https://doh.pub/dns-query#🎯直连", "https://1.1.1.1/dns-query#🌍全球加速", "https://8.8.8.8/dns-query#🌐Google服务", "https://9.9.9.9/dns-query#🌍全球加速", "tls://1.1.1.1:853#🌍全球加速", "tls://8.8.8.8:853#🌐Google服务"]
-  proxy-server-nameserver: ["https://1.1.1.1/dns-query", "https://8.8.8.8/dns-query", "https://9.9.9.9/dns-query"]
+  proxy-server-nameserver: ["https://1.1.1.1/dns-query", "https://8.8.8.8/dns-query", "https://9.9.9.9/dns-query", "https://223.5.5.5/dns-query#🎯直连"]
   direct-nameserver-follow-policy: true
   nameserver-policy:
     "rule-set:private": ["system"]
