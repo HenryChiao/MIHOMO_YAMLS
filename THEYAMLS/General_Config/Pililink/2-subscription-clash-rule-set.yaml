@@ -216,7 +216,7 @@ proxy-groups:
       max-failed-times: 2,
       lazy: true,
       use: [A机场],
-      filter: "(?i)(美国|美|US|USA|United States|America|洛杉矶|硅谷|圣何塞|西雅图|达拉斯|凤凰城|纽约|芝加哥)",
+      filter: "(?i)(美国|美西|美东|US|USA|United States|America|洛杉矶|硅谷|圣何塞|西雅图|达拉斯|凤凰城|纽约|芝加哥)",
       exclude-filter: "(?i)(直连|CTCM)",
     }
   - {
@@ -255,7 +255,7 @@ proxy-groups:
       max-failed-times: 2,
       lazy: true,
       use: [A机场],
-      exclude-filter: "(?i)(香港|HK|HKG|Hong Kong|HongKong|日本|JP|Japan|东京|大阪|韩国|韩|KR|Korea|首尔|新加坡|狮城|坡|SG|Singapore|美国|美|US|USA|United States|America|洛杉矶|硅谷|圣何塞|西雅图|达拉斯|凤凰城|纽约|芝加哥|台湾|TW|Taiwan|台北|新北|欧洲|EU|Europe|英国|UK|London|德国|DE|Germany|法国|FR|France|荷兰|NL|Netherlands|意大利|Italy|西班牙|Spain|(?-i:(?:^|[^A-Za-z])(?:IT|ES)(?:[^A-Za-z]|$))|直连|CTCM)",
+      exclude-filter: "(?i)(香港|HK|HKG|Hong Kong|HongKong|日本|JP|Japan|东京|大阪|韩国|韩|KR|Korea|首尔|新加坡|狮城|坡|SG|Singapore|美国|美西|美东|US|USA|United States|America|洛杉矶|硅谷|圣何塞|西雅图|达拉斯|凤凰城|纽约|芝加哥|台湾|TW|Taiwan|台北|新北|欧洲|EU|Europe|英国|UK|London|德国|DE|Germany|法国|FR|France|荷兰|NL|Netherlands|意大利|Italy|西班牙|Spain|(?-i:(?:^|[^A-Za-z])(?:IT|ES)(?:[^A-Za-z]|$))|直连|CTCM)",
     }
 
   # --- B 机场线路层：地区组 ---
@@ -270,7 +270,7 @@ proxy-groups:
       lazy: true,
       use: [B机场],
       filter: "(?i)(香港|HK|HKG|Hong Kong|HongKong)",
-      exclude-filter: "(?i)(免费|下载专用)",
+      exclude-filter: "(?i)(免费|下载专用|直连|V6|剩余流量|套餐到期|官网|建议)",
     }
   - {
       name: B-日本节点,
@@ -283,7 +283,7 @@ proxy-groups:
       lazy: true,
       use: [B机场],
       filter: "(?i)(日本|JP|Japan|东京|大阪)",
-      exclude-filter: "(?i)(免费|下载专用)",
+      exclude-filter: "(?i)(免费|下载专用|直连|V6|剩余流量|套餐到期|官网|建议)",
     }
   - {
       name: B-韩国节点,
@@ -296,7 +296,7 @@ proxy-groups:
       lazy: true,
       use: [B机场],
       filter: "(?i)(韩国|韩|KR|Korea|首尔)",
-      exclude-filter: "(?i)(免费|下载专用)",
+      exclude-filter: "(?i)(免费|下载专用|直连|V6|剩余流量|套餐到期|官网|建议)",
     }
   - {
       name: B-新加坡节点,
@@ -309,7 +309,7 @@ proxy-groups:
       lazy: true,
       use: [B机场],
       filter: "(?i)(新加坡|狮城|坡|SG|Singapore)",
-      exclude-filter: "(?i)(免费|下载专用)",
+      exclude-filter: "(?i)(免费|下载专用|直连|V6|剩余流量|套餐到期|官网|建议)",
     }
   - {
       name: B-美国节点,
@@ -321,8 +321,8 @@ proxy-groups:
       max-failed-times: 2,
       lazy: true,
       use: [B机场],
-      filter: "(?i)(美国|美|US|USA|United States|America|洛杉矶|硅谷|圣何塞|西雅图|达拉斯|凤凰城|纽约|芝加哥)",
-      exclude-filter: "(?i)(免费|下载专用)",
+      filter: "(?i)(美国|美西|美东|US|USA|United States|America|洛杉矶|硅谷|圣何塞|西雅图|达拉斯|凤凰城|纽约|芝加哥)",
+      exclude-filter: "(?i)(免费|下载专用|直连|V6|剩余流量|套餐到期|官网|建议)",
     }
   - {
       name: B-台湾节点,
@@ -335,7 +335,7 @@ proxy-groups:
       lazy: true,
       use: [B机场],
       filter: "(?i)(台湾|TW|Taiwan|台北|新北)",
-      exclude-filter: "(?i)(免费|下载专用)",
+      exclude-filter: "(?i)(免费|下载专用|直连|V6|剩余流量|套餐到期|官网|建议)",
     }
   - {
       name: B-欧洲节点,
@@ -348,7 +348,7 @@ proxy-groups:
       lazy: true,
       use: [B机场],
       filter: "(?i)(欧洲|EU|Europe|英国|UK|London|德国|DE|Germany|法国|FR|France|荷兰|NL|Netherlands|意大利|Italy|西班牙|Spain|(?-i:(?:^|[^A-Za-z])(?:IT|ES)(?:[^A-Za-z]|$)))",
-      exclude-filter: "(?i)(免费|下载专用)",
+      exclude-filter: "(?i)(免费|下载专用|直连|V6|剩余流量|套餐到期|官网|建议)",
     }
   - {
       name: B-其他地区,
@@ -360,7 +360,7 @@ proxy-groups:
       max-failed-times: 2,
       lazy: true,
       use: [B机场],
-      exclude-filter: "(?i)(香港|HK|HKG|Hong Kong|HongKong|日本|JP|Japan|东京|大阪|韩国|韩|KR|Korea|首尔|新加坡|狮城|坡|SG|Singapore|美国|美|US|USA|United States|America|洛杉矶|硅谷|圣何塞|西雅图|达拉斯|凤凰城|纽约|芝加哥|台湾|TW|Taiwan|台北|新北|欧洲|EU|Europe|英国|UK|London|德国|DE|Germany|法国|FR|France|荷兰|NL|Netherlands|意大利|Italy|西班牙|Spain|(?-i:(?:^|[^A-Za-z])(?:IT|ES)(?:[^A-Za-z]|$))|免费|下载专用)",
+      exclude-filter: "(?i)(香港|HK|HKG|Hong Kong|HongKong|日本|JP|Japan|东京|大阪|韩国|韩|KR|Korea|首尔|新加坡|狮城|坡|SG|Singapore|美国|美西|美东|US|USA|United States|America|洛杉矶|硅谷|圣何塞|西雅图|达拉斯|凤凰城|纽约|芝加哥|台湾|TW|Taiwan|台北|新北|欧洲|EU|Europe|英国|UK|London|德国|DE|Germany|法国|FR|France|荷兰|NL|Netherlands|意大利|Italy|西班牙|Spain|(?-i:(?:^|[^A-Za-z])(?:IT|ES)(?:[^A-Za-z]|$))|免费|下载专用|直连|V6|剩余流量|套餐到期|官网|建议)",
     }
 
 rule-providers:

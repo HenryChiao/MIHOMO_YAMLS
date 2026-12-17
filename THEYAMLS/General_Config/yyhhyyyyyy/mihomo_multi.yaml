@@ -31,15 +31,15 @@ dns:
   fake-ip-range: 198.18.0.1/16
   # fake-ip-filter start
   fake-ip-filter:
+    - "+.lan"
     - "+.m2m"
-    - "injections.adguard.org"
-    - "local.adguard.org"
     - "+.bogon"
     - "+.local"
-    - "+.lan"
     - "+.internal"
+    - "+.home.arpa"
     - "+.localdomain"
-    - "home.arpa"
+    - "local.adguard.org"
+    - "injections.adguard.org"
     - "dns.msftncsi.com"
     - "*.srv.nintendo.net"
     - "*.stun.playstation.net"
