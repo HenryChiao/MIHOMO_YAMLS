@@ -88,7 +88,6 @@ rules:
   - RULE-SET,cn,DIRECT
   - RULE-SET,cn_ip,DIRECT
   - MATCH,代理
-  - NETWORK,UDP,REJECT  # 节点不支持传输 UDP 流量时，使其拒绝
 
 rule-anchor:
   ip: &ip {type: http, interval: 86400, behavior: ipcidr, format: mrs, proxy: 代理}
