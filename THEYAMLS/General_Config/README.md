@@ -8,12 +8,12 @@
 
 | 特性 | `Clash-Airport.yaml` | `us_la.yaml` | `Ayanami0_config_geo-lite.yaml` | `Ayanami0_config.yaml` | `config.yaml` | `mihomo_single.yaml` | `mihomo_multi.yaml` | `Mini_en.yaml` | `Lite_en.yaml` | `MihomoPro_Config.yaml` | `Pro_en.yaml` | `OneTouch_Config.yaml` | `Seven1_fallback_Geo.yaml` | `Seven1_fallback_Rule-Set.yaml` | `mihomo.yaml` | `Clash-Template-Config.yml` | `mihomo.yaml` | `mihomo.yaml` | `mihomo.yaml` | `config_lite.yaml` | `config.yaml` | `config.yaml` | `Clashmi-fx.yaml` | `Clashmi.yaml` | `configfull_NoAd.yaml` | `configfull.yaml` | `configfull_lite.yaml` | `config.yaml` | `GeoLitePro.yaml` | `RuleLite.yaml` | `RulePro.yaml` | `RuleLitePro.yaml` | `GeoLite.yaml` | `RuleSmart.yaml` | `GeoBeta.yaml` | `Rule.yaml` | `Geo.yaml` | `RuleBeta.yaml` | `GeoPro.yaml` | `GeoSmart.yaml` | `[Mobile]-WhiteList-03-Non.AntiAD.yaml` | `[Desktop]-WhiteList-03-Non.AntiAD.yaml` | `BlackList-01.yaml` | `[通用模版]-WhiteList-02-Min.AntiAD.yaml` | `[Mobile]-WhiteList-02-Min.AntiAD.yaml` | `[Mobile]-WhiteList-01.yaml` | `[Desktop]-WhiteList-02-Min.AntiAD.yaml` | `[通用模版]-WhiteList-03-Non.AntiAD.yaml` | `[通用模版]-WhiteList-01.yaml` | `BlackList-03-Non.AntiAD.yaml` | `BlackList-02-Min.AntiAD.yaml` | `[Desktop]-WhiteList-01.yaml` | `service-single-provider.yaml` | `region-dual-provider.yaml` | `region-single-provider.yaml` | `AIO.yaml` | `AIB.yaml` | `proxychain.yaml` | `fuxie.yaml` | `config.yaml` | `Proxy-override.yaml` | `MihomoProPlus.yaml` | `MihomoAIO.yaml` | `MihomoProMax.yaml` | `ConfigForClash.yaml` | `mihomoConfigLite.yaml` | `mihomoconfig.yaml` | `base-clash-ruleset.yaml` | `2-subscription-clash-rule-set.yaml` | `3-subscription-clash-rule-set.yaml` | `mihomo.yaml` | `config.yaml` | `mihomo.yaml` | `Clash.yaml` | `Clash_Sample.yaml` | `backup.yaml` | `mihomo.yaml` | `clash-fallback-std.yaml` | `clash-fallback.yaml` | `clash-fallback-dialer.yaml` | `clash-all-fallback.yaml` | `clash-fallback-all.yaml` | `mihomo.yaml` | `mihomo.yaml` |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **大小** | 17.5 KB | 18.5 KB | 3.9 KB | 12.6 KB | 13.8 KB | 12.4 KB | 12.7 KB | 4.7 KB | 11.0 KB | 22.2 KB | 15.4 KB | 12.1 KB | 22.1 KB | 24.7 KB | 30.4 KB | 45.5 KB | 23.1 KB | 14.6 KB | 4.1 KB | 2.9 KB | 8.0 KB | 18.7 KB | 19.7 KB | 20.3 KB | 34.9 KB | 35.4 KB | 18.6 KB | 28.5 KB | 37.5 KB | 37.2 KB | 61.1 KB | 41.0 KB | 33.7 KB | 53.6 KB | 59.4 KB | 48.2 KB | 42.1 KB | 70.3 KB | 53.6 KB | 45.6 KB | 697.4 KB | 697.4 KB | 697.2 KB | 2054.2 KB | 697.4 KB | 697.4 KB | 697.4 KB | 2054.2 KB | 2054.2 KB | 697.2 KB | 697.2 KB | 697.4 KB | 24.5 KB | 19.4 KB | 13.6 KB | 10.8 KB | 11.0 KB | 14.9 KB | 13.2 KB | 13.9 KB | 34.5 KB | 26.2 KB | 28.3 KB | 25.7 KB | 49.3 KB | 18.9 KB | 28.2 KB | 25.6 KB | 27.9 KB | 28.9 KB | 15.7 KB | 26.5 KB | 55.2 KB | 27.3 KB | 8.4 KB | 12.5 KB | 44.6 KB | 17.3 KB | 15.9 KB | 16.3 KB | 17.2 KB | 18.6 KB | 6.4 KB | 6.1 KB |
+| **大小** | 17.5 KB | 18.5 KB | 3.9 KB | 12.6 KB | 13.8 KB | 12.4 KB | 12.7 KB | 4.7 KB | 11.0 KB | 22.2 KB | 15.4 KB | 12.1 KB | 22.1 KB | 24.7 KB | 30.4 KB | 45.5 KB | 23.1 KB | 14.6 KB | 4.1 KB | 2.9 KB | 8.0 KB | 18.7 KB | 19.7 KB | 20.3 KB | 34.9 KB | 35.4 KB | 18.6 KB | 28.5 KB | 37.5 KB | 37.2 KB | 61.1 KB | 41.0 KB | 33.7 KB | 53.6 KB | 59.4 KB | 48.2 KB | 42.1 KB | 70.3 KB | 53.6 KB | 45.6 KB | 697.4 KB | 697.4 KB | 697.2 KB | 2054.2 KB | 697.4 KB | 697.4 KB | 697.4 KB | 2054.2 KB | 2054.2 KB | 697.2 KB | 697.2 KB | 697.4 KB | 24.5 KB | 19.4 KB | 13.6 KB | 10.8 KB | 11.0 KB | 14.9 KB | 13.2 KB | 13.9 KB | 34.5 KB | 26.2 KB | 28.3 KB | 25.7 KB | 49.3 KB | 18.4 KB | 27.2 KB | 25.6 KB | 27.9 KB | 28.9 KB | 15.7 KB | 26.5 KB | 55.2 KB | 27.3 KB | 8.4 KB | 12.5 KB | 44.6 KB | 17.3 KB | 15.9 KB | 16.3 KB | 17.2 KB | 18.6 KB | 6.4 KB | 6.0 KB |
 | **混合端口** | - | - | 7890 | 7890 | 7890 | 7897 | 7897 | 7893 | 7893 | 7893 | 7893 | 7893 | 7893 | 7893 | 7890 | - | 1080 | 0 | 7893 | 7893 | 7893 | 7892 | 7893 | 7893 | 7890 | 7890 | 7890 | 7893 | 7893 | 7893 | 7893 | 7893 | 7893 | 7893 | 7893 | 7893 | 7893 | 7893 | 7893 | 7893 | 7890 | 7890 | 7890 | 7890 | 7890 | 7890 | 7890 | 7890 | 7890 | 7890 | 7890 | 7890 | 7890 | 7890 | 7890 | 7890 | 7890 | 7890 | 7890 | 7890 | 7890 | 7893 | 7893 | 7893 | 7892 | 7890 | 7890 | - | - | - | 7890 | 7890 | 7254 | 7890 | 7892 | 7892 | 7890 | 7893 | 7893 | 7893 | 7893 | 7893 | 8899 | 7890 |
 | **面板地址** | 127.0.0.1:9092 | 127.0.0.1:9092 | 127.0.0.1:9090 | 127.0.0.1:9090 | :9090 | - | - | 127.0.0.1:9090 | 127.0.0.1:9090 | 127.0.0.1:9090 | 127.0.0.1:9090 | 127.0.0.1:9090 | 0.0.0.0:9090 | 0.0.0.0:9090 | 0.0.0.0:7891 | 0.0.0.0:9090 | 127.0.0.1:9090 | - | - | - | - | 127.0.0.1:9090 | 127.0.0.1:9092 | 127.0.0.1:9092 | 0.0.0.0:9090 | 0.0.0.0:9090 | 0.0.0.0:9090 | 127.0.0.1:9090 | 0.0.0.0:9090 | 0.0.0.0:9090 | 0.0.0.0:9090 | 0.0.0.0:9090 | 0.0.0.0:9090 | 0.0.0.0:9090 | 0.0.0.0:9090 | 0.0.0.0:9090 | 0.0.0.0:9090 | 0.0.0.0:9090 | 0.0.0.0:9090 | 0.0.0.0:9090 | 127.0.0.1:9090 | 127.0.0.1:9090 | 127.0.0.1:9090 | 127.0.0.1:9090 | 127.0.0.1:9090 | 127.0.0.1:9090 | 127.0.0.1:9090 | 127.0.0.1:9090 | 127.0.0.1:9090 | 127.0.0.1:9090 | 127.0.0.1:9090 | 127.0.0.1:9090 | 127.0.0.1:9090 | 127.0.0.1:9090 | 127.0.0.1:9090 | 0.0.0.0:9090 | 0.0.0.0:9090 | - | - | 0.0.0.0:9090 | 127.0.0.1:9090 | 127.0.0.1:9090 | 127.0.0.1:9090 | 127.0.0.1:9090 | 0.0.0.0:9090 | 127.0.0.1:9090 | 127.0.0.1:9090 | - | - | - | 0.0.0.0:9090 | 0.0.0.0:9090 | 0.0.0.0:9090 | :9090 | 0.0.0.0:9090 | 0.0.0.0:9090 | 0.0.0.0:9090 | 0.0.0.0:9090 | 0.0.0.0:9090 | 0.0.0.0:9090 | 0.0.0.0:9090 | 0.0.0.0:9090 | - | 127.0.0.1:9090 |
 | **运行模式** | rule | rule | Rule | Rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | Rule | rule | rule | rule | rule | rule | rule | rule | rule | rule | rule |
 | **TUN** | ✅ | ✅ | 🚫 | 🚫 | 🚫 | ✅ | ✅ | 🚫 | 🚫 | 🚫 | 🚫 | 🚫 | ✅ | ✅ | ✅ | 🚫 | 🚫 | ✅ | ✅ | ✅ | ✅ | 🚫 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🚫 | 🚫 | 🚫 | 🚫 | 🚫 | ✅ | ✅ | 🚫 | 🚫 | 🚫 | ✅ | 🚫 | ✅ | 🚫 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🚫 | ✅ |
-| **策略组** | **23** | **15** | **1** | **21** | **29** | **33** | **33** | **3** | **18** | **51** | **37** | **14** | **41** | **41** | **80** | **52** | **59** | **35** | **5** | **1** | **17** | **13** | **31** | **31** | **59** | **62** | **47** | **25** | **64** | **48** | **130** | **64** | **48** | **88** | **160** | **68** | **68** | **177** | **130** | **82** | **153** | **154** | **145** | **176** | **154** | **155** | **155** | **175** | **177** | **143** | **144** | **156** | **33** | **33** | **14** | **23** | **24** | **28** | **28** | **28** | **16** | **54** | **61** | **54** | **62** | **28** | **47** | **32** | **41** | **43** | **19** | **52** | **28** | **27** | **15** | **22** | **96** | **36** | **34** | **35** | **53** | **61** | **10** | **8** |
+| **策略组** | **23** | **15** | **1** | **21** | **29** | **33** | **33** | **3** | **18** | **51** | **37** | **14** | **41** | **41** | **80** | **52** | **59** | **35** | **5** | **1** | **17** | **13** | **31** | **31** | **59** | **62** | **47** | **25** | **64** | **48** | **130** | **64** | **48** | **88** | **160** | **68** | **68** | **177** | **130** | **82** | **153** | **154** | **145** | **176** | **154** | **155** | **155** | **175** | **177** | **143** | **144** | **156** | **33** | **33** | **14** | **23** | **24** | **28** | **28** | **28** | **16** | **54** | **61** | **54** | **62** | **28** | **46** | **32** | **41** | **43** | **19** | **52** | **28** | **27** | **15** | **22** | **96** | **36** | **34** | **35** | **53** | **61** | **10** | **8** |
 | **规则数** | **36** | **34** | **11** | **30** | **33** | **22** | **22** | **7** | **20** | **39** | **29** | **22** | **28** | **28** | **59** | **51** | **35** | **17** | **12** | **16** | **24** | **37** | **34** | **34** | **95** | **96** | **38** | **35** | **30** | **31** | **62** | **31** | **30** | **62** | **61** | **51** | **50** | **64** | **61** | **61** | **226** | **228** | **188** | **227** | **227** | **233** | **229** | **226** | **233** | **181** | **182** | **235** | **187** | **69** | **69** | **34** | **34** | **28** | **28** | **28** | **175** | **44** | **52** | **45** | **62** | **25** | **50** | **53** | **53** | **53** | **27** | **42** | **157** | **68** | **11** | **25** | **1** | **43** | **43** | **43** | **42** | **53** | **13** | **17** |
 
 ## 📄 配置详情
@@ -151,7 +151,7 @@
 ### 👤 AIsouler
 
 #### 📝 mihomoConfigLite.yaml
-- **路径**: `AIsouler/mihomoConfigLite.yaml` | **大小**: 18.9 KB | [查看源码](https://github.com/HenryChiao/MIHOMO_YAMLS/blob/main/THEYAMLS/General_Config/AIsouler/mihomoConfigLite.yaml)
+- **路径**: `AIsouler/mihomoConfigLite.yaml` | **大小**: 18.4 KB | [查看源码](https://github.com/HenryChiao/MIHOMO_YAMLS/blob/main/THEYAMLS/General_Config/AIsouler/mihomoConfigLite.yaml)
 - **模式**: rule | **TUN**: ✅ | **IPv6**: ✅
 <details>
 <summary>🔍 策略组 (28个)</summary>
@@ -182,17 +182,16 @@
 </details>
 
 #### 📝 mihomoconfig.yaml
-- **路径**: `AIsouler/mihomoconfig.yaml` | **大小**: 28.2 KB | [查看源码](https://github.com/HenryChiao/MIHOMO_YAMLS/blob/main/THEYAMLS/General_Config/AIsouler/mihomoconfig.yaml)
+- **路径**: `AIsouler/mihomoconfig.yaml` | **大小**: 27.2 KB | [查看源码](https://github.com/HenryChiao/MIHOMO_YAMLS/blob/main/THEYAMLS/General_Config/AIsouler/mihomoconfig.yaml)
 - **模式**: rule | **TUN**: ✅ | **IPv6**: ✅
 <details>
-<summary>🔍 策略组 (47个)</summary>
+<summary>🔍 策略组 (46个)</summary>
 
 | 名称 | 类型 |
 | :--- | :--- |
 | 👆 默认代理 | `select` |
 | 👆 手动选择 | `select` |
 | ♻️ 自动选择 | `url-test` |
-| ⚖️ 负载均衡 | `load-balance` |
 | 👆 FCM | `select` |
 | 👆 YouTube | `select` |
 | 👆 Google | `select` |
@@ -209,7 +208,8 @@
 | 👆 Line | `select` |
 | 👆 Netflix | `select` |
 | 👆 Emby | `select` |
-| ... | 还有 27 个 |
+| 👆 PikPak | `select` |
+| ... | 还有 26 个 |
 </details>
 
 ---
@@ -1449,8 +1449,8 @@
 ### 👤 YiXuanZX
 
 #### 📝 mihomo.yaml
-- **路径**: `YiXuanZX/mihomo.yaml` | **大小**: 6.1 KB | [查看源码](https://github.com/HenryChiao/MIHOMO_YAMLS/blob/main/THEYAMLS/General_Config/YiXuanZX/mihomo.yaml)
-- **模式**: rule | **TUN**: ✅ | **IPv6**: ✅
+- **路径**: `YiXuanZX/mihomo.yaml` | **大小**: 6.0 KB | [查看源码](https://github.com/HenryChiao/MIHOMO_YAMLS/blob/main/THEYAMLS/General_Config/YiXuanZX/mihomo.yaml)
+- **模式**: rule | **TUN**: ✅ | **IPv6**: 🚫
 <details>
 <summary>🔍 策略组 (8个)</summary>
 
