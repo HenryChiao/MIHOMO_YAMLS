@@ -12,8 +12,8 @@ proxy_providers_common:
     type: http,
     interval: 86400,
     proxy: DIRECT,
-    exclude-type: 'DIRECT|REJECT|REMATCH',
-    health-check: { enable: true, url: https://www.apple.com/library/test/success.html, interval: 600, lazy: true },
+    exclude-type: 'direct|reject|rematch|dns',
+    health-check: { enable: true, url: https://captive.apple.com, interval: 600, lazy: true },
   }
 
 # 全局过滤节点
@@ -91,7 +91,6 @@ dns:
   nameserver-policy:
     '*': 'system'
     'rule-set:private': 'system'
-    'rule-set:douyin': ['180.184.1.1#DIRECT', '180.184.2.2#DIRECT']
     'rule-set:cn': *chinaDNS
   direct-nameserver: *chinaDNS
   direct-nameserver-follow-policy: true
@@ -102,12 +101,6 @@ hosts:
 
   # 解决谷歌商店无法下载的问题
   'services.googleapis.cn': 'services.googleapis.com'
-
-  # 屏蔽哔哩哔哩PCDN，解决访问视频卡顿/直播问题
-  '+.mcdn.bilivideo.com': ['0.0.0.0']
-  '+.mcdn.bilivideo.cn': ['0.0.0.0']
-  '+.edge.mountaintoys.cn': ['0.0.0.0']
-  '+.h2.smtcdns.net': ['0.0.0.0']
 
 ntp:
   enable: true
@@ -247,11 +240,6 @@ rule-providers:
     url: 'https://fastly.jsdelivr.net/gh/appshubcc/bett-rules@meta/geo/geosite/cn.mrs'
     path: './ruleset/cn.mrs'
     path-in-bundle: 'geo/geosite/cn.mrs'
-  douyin:
-    <<: *rule_providers_domain
-    url: 'https://fastly.jsdelivr.net/gh/appshubcc/bett-rules@meta/geo/geosite/douyin.mrs'
-    path: './ruleset/douyin.mrs'
-    path-in-bundle: 'geo/geosite/douyin.mrs'
 
 # --- 策略组 (Proxy Groups) ---
 
@@ -262,7 +250,7 @@ group_common_select:
     timeout: 5000,
     max-failed-times: 3,
     empty-fallback: REJECT,
-    url: 'https://www.apple.com/library/test/success.html',
+    url: 'https://captive.apple.com',
   }
 
 group_common_auto:
@@ -272,16 +260,16 @@ group_common_auto:
     timeout: 5000,
     max-failed-times: 3,
     empty-fallback: REJECT,
-    url: 'https://www.apple.com/library/test/success.html',
+    url: 'https://captive.apple.com',
     lazy: true,
-    tolerance: 50,
+    tolerance: 30,
     include-all: true,
-    exclude-type: 'DIRECT',
+    exclude-type: 'direct',
     icon: 'https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Auto.svg',
     hidden: true,
   }
 
-# 通用代理节点组
+# 通用策略组成员列表
 proxies_default:
   &proxies_default {
     proxies:
@@ -323,7 +311,7 @@ proxies_direct:
 
 proxies_reject: &proxies_reject { proxies: ['REJECT', 'REJECT-DROP', 'PASS'] }
 
-# 地区过滤器正则表达式定义
+# 节点过滤器正则表达式定义
 HK_filter: &HK_filter { filter: '(?i)(🇭🇰|香港|(?<![A-Za-z])HKG?(?![A-Za-z])|hong\s*kong)' }
 JP_filter: &JP_filter { filter: '(?i)(🇯🇵|日本|东京|大阪|京都|(?<![A-Za-z])JPN?(?![A-Za-z])|japan)' }
 US_filter:
@@ -334,7 +322,7 @@ SG_filter: &SG_filter { filter: '(?i)(🇸🇬|新加坡|狮城|(?<![A-Za-z])SGP
 TW_filter: &TW_filter { filter: '(?i)(🇹🇼|台湾|台北|高雄|(?<![A-Za-z])TWN?(?![A-Za-z])|taiwan)' }
 low_filter:
   &low_filter {
-    filter: '(?i)(^(?!.*(?:剩|期)).*(?:(?<![\d.])0(\.[0-5]|[*×✕✖⨯⨉x倍]))|(?:[*×✕✖⨯⨉x]0)|^(?!.*(?:客户端|软件)).*下载|低倍|免费|实验性|(?<![A-Za-z])free(?![A-Za-z]))',
+    filter: '(?i)(^(?!.*(?:剩|期)).*(?:(?<![\d.])0(\.[0-5]|[*×✕✖⨯⨉x倍]))|(?:[*×✕✖⨯⨉x]0(?!\.))|^(?!.*(?:客户端|软件)).*下载|低倍|实验性|(?<![A-Za-z])free(?![A-Za-z]))',
   }
 high_filter:
   &high_filter {
@@ -346,7 +334,7 @@ exclude_filter:
     exclude-filter: '(?i)(🇭🇰|香港|(?<![A-Za-z])HKG?(?![A-Za-z])|hong\s*kong|🇯🇵|日本|东京|大阪|京都|(?<![A-Za-z])JPN?(?![A-Za-z])|japan|🇺🇸|美国|纽约|洛杉矶|旧金山|芝加哥|休斯顿|迈阿密|西雅图|波士顿|华盛顿|拉斯维加斯|圣何塞|(?<![A-Za-z])USA?(?![A-Za-z])|america|united\s*states|🇸🇬|新加坡|狮城|(?<![A-Za-z])SGP?(?![A-Za-z])|singapore|🇹🇼|台湾|台北|高雄|(?<![A-Za-z])TWN?(?![A-Za-z])|taiwan)',
   }
 
-# 定义分流策略组
+# 定义策略组（基础 / 分流 / 节点）
 proxy-groups:
   - name: '默认代理'
     <<: *group_common_select
@@ -369,7 +357,7 @@ proxy-groups:
   - name: '手动选择'
     <<: *group_common_select
     include-all: true
-    exclude-type: 'DIRECT'
+    exclude-type: 'direct'
     icon: 'https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Static.svg'
 
   - name: '自动选择'
@@ -405,7 +393,7 @@ proxy-groups:
     proxies: ['🇨🇳 直连 | 双栈', '🇨🇳 直连 | IPv4优先', '🇨🇳 直连 | IPv6优先', '🇨🇳 直连 | 仅IPv4', '🇨🇳 直连 | 仅IPv6']
     icon: 'https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/China.svg'
 
-  # 定义地区策略组
+  # 定义节点策略组（地区 / 倍率 / 家宽 / 其他）
   - name: '香港'
     <<: [*group_common_select, *HK_filter]
     include-all: true
@@ -473,7 +461,7 @@ proxy-groups:
   - name: '其他节点'
     <<: [*group_common_select, *exclude_filter]
     include-all: true
-    exclude-type: 'DIRECT'
+    exclude-type: 'direct'
     proxies: ['其他节点-自动选择']
     icon: 'https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/WorldMap.svg'
   - name: '其他节点-自动选择'

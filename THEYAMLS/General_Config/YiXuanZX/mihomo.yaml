@@ -1,6 +1,6 @@
 pr: &pr {type: select, proxies: [香港, 新加坡, 日本, 美国, 其他]}
-p: &p {type: http, interval: 86400, proxy: DIRECT, header: {User-Agent: ["clash-verge/v2.5.10"]}, health-check: {enable: true, url: "https://www.apple.com/library/test/success.html", interval: 600, timeout: 3000, lazy: false}}
-check: &check {url: "https://www.apple.com/library/test/success.html", interval: 600, timeout: 3000, lazy: false}
+p: &p {type: http, interval: 86400, proxy: DIRECT, health-check: {enable: true, url: "https://www.apple.com/library/test/success.html", interval: 600, lazy: false}}
+check: &check {url: "https://www.apple.com/library/test/success.html", interval: 600, lazy: false}
 
 proxy-providers:
   provider1:
@@ -10,8 +10,6 @@ proxy-providers:
 
 mixed-port: 7890
 log-level: error
-ipv6: true
-allow-lan: false
 
 external-controller: "127.0.0.1:9090"
 external-ui: ui
@@ -20,17 +18,11 @@ external-ui-url: "https://github.com/Zephyruso/zashboard/releases/latest/downloa
 unified-delay: false
 tcp-concurrent: true
 
-profile:
-  store-selected: true
-  store-fake-ip: true
+profile: {store-fake-ip: true}
 
 tun:
   enable: true
-  dns-hijack:
-    - "udp://any:53"
-    - "tcp://any:53"
-  auto-route: true
-  auto-detect-interface: true
+  dns-hijack: ["udp://any:53", "tcp://any:53"]
 
 dns:
   enable: true
@@ -132,11 +124,11 @@ rule-providers:
   gfw:
     <<: *domain
     path: ./rule_providers/gfw.mrs
-    url: "https://raw.githubusercontent.com/wwqgtxx/clash-rules/release/gfw.mrs"
+    url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/gfw.mrs"
   china-list:
     <<: *domain
     path: ./rule_providers/china-list.mrs
-    url: "https://raw.githubusercontent.com/wwqgtxx/clash-rules/release/direct.mrs"
+    url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/cn.mrs"
   cn:
     <<: *domain
     path: ./rule_providers/cn.mrs
