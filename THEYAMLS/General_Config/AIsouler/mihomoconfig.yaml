@@ -52,7 +52,7 @@ proxies:
 # --- 基础全局配置 ---
 
 mixed-port: 7890
-allow-lan: true
+allow-lan: false
 ipv6: true
 mode: rule
 log-level: info
@@ -272,11 +272,6 @@ rule-providers:
     url: 'https://fastly.jsdelivr.net/gh/appshubcc/bett-rules@meta/geo/geoip/twitter.mrs'
     path: './ruleset/twitter_ip.mrs'
     path-in-bundle: 'geo/geoip/twitter.mrs'
-  reddit:
-    <<: *rule_providers_domain
-    url: 'https://fastly.jsdelivr.net/gh/appshubcc/bett-rules@meta/geo/geosite/reddit.mrs'
-    path: './ruleset/reddit.mrs'
-    path-in-bundle: 'geo/geosite/reddit.mrs'
   meta:
     <<: *rule_providers_domain
     url: 'https://fastly.jsdelivr.net/gh/appshubcc/bett-rules@meta/geo/geosite/meta.mrs'
@@ -287,11 +282,6 @@ rule-providers:
     url: 'https://fastly.jsdelivr.net/gh/appshubcc/bett-rules@meta/geo/geoip/facebook.mrs'
     path: './ruleset/facebook_ip.mrs'
     path-in-bundle: 'geo/geoip/facebook.mrs'
-  line:
-    <<: *rule_providers_domain
-    url: 'https://fastly.jsdelivr.net/gh/appshubcc/bett-rules@meta/geo/geosite/line.mrs'
-    path: './ruleset/line.mrs'
-    path-in-bundle: 'geo/geosite/line.mrs'
   netflix:
     <<: *rule_providers_domain
     url: 'https://fastly.jsdelivr.net/gh/appshubcc/bett-rules@meta/geo/geosite/netflix.mrs'
@@ -307,11 +297,6 @@ rule-providers:
     url: 'https://fastly.jsdelivr.net/gh/appshubcc/bett-rules@meta/geo/geosite/category-emby.mrs'
     path: './ruleset/emby.mrs'
     path-in-bundle: 'geo/geosite/category-emby.mrs'
-  pikpak:
-    <<: *rule_providers_domain
-    url: 'https://fastly.jsdelivr.net/gh/appshubcc/bett-rules@meta/geo/geosite/pikpak.mrs'
-    path: './ruleset/pikpak.mrs'
-    'path-in-bundle': 'geo/geosite/pikpak.mrs'
   spotify:
     <<: *rule_providers_domain
     url: 'https://fastly.jsdelivr.net/gh/appshubcc/bett-rules@meta/geo/geosite/spotify.mrs'
@@ -322,26 +307,6 @@ rule-providers:
     url: 'https://fastly.jsdelivr.net/gh/appshubcc/bett-rules@meta/geo/geoip/spotify.mrs'
     path: './ruleset/spotify_ip.mrs'
     path-in-bundle: 'geo/geoip/spotify.mrs'
-  cryptocurrency:
-    <<: *rule_providers_domain
-    url: 'https://fastly.jsdelivr.net/gh/appshubcc/bett-rules@meta/geo/geosite/category-cryptocurrency.mrs'
-    path: './ruleset/cryptocurrency.mrs'
-    path-in-bundle: 'geo/geosite/category-cryptocurrency.mrs'
-  paypal:
-    <<: *rule_providers_domain
-    url: 'https://fastly.jsdelivr.net/gh/appshubcc/bett-rules@meta/geo/geosite/paypal.mrs'
-    path: './ruleset/paypal.mrs'
-    path-in-bundle: 'geo/geosite/paypal.mrs'
-  patreon:
-    <<: *rule_providers_domain
-    url: 'https://fastly.jsdelivr.net/gh/appshubcc/bett-rules@meta/geo/geosite/patreon.mrs'
-    path: './ruleset/patreon.mrs'
-    path-in-bundle: 'geo/geosite/patreon.mrs'
-  ehentai:
-    <<: *rule_providers_domain
-    url: 'https://fastly.jsdelivr.net/gh/appshubcc/bett-rules@meta/geo/geosite/ehentai.mrs'
-    path: './ruleset/ehentai.mrs'
-    path-in-bundle: 'geo/geosite/ehentai.mrs'
   geolocation-!cn:
     <<: *rule_providers_domain
     url: 'https://fastly.jsdelivr.net/gh/appshubcc/bett-rules@meta/geo/geosite/geolocation-!cn.mrs'
@@ -447,7 +412,7 @@ SG_filter: &SG_filter { filter: '(?i)(🇸🇬|新加坡|狮城|(?<![A-Za-z])SGP
 TW_filter: &TW_filter { filter: '(?i)(🇹🇼|台湾|台北|高雄|(?<![A-Za-z])TWN?(?![A-Za-z])|taiwan)' }
 low_filter:
   &low_filter {
-    filter: '(?i)(^(?!.*(?:剩|期)).*(?:(?<![\d.])0(\.[0-5]|[*×✕✖⨯⨉x倍]))|(?:[*×✕✖⨯⨉x]0(?!\.))|^(?!.*(?:客户端|软件)).*下载|低倍|实验性|(?<![A-Za-z])free(?![A-Za-z]))',
+    filter: '(?i)(^(?!.*(?:剩|期)).*(?:(?<![\d.])0(\.[0-5]|[*×✕✖⨯⨉x倍]))|(?:[*×✕✖⨯⨉x]0(?:\s|$))|^(?!.*(?:客户端|软件)).*下载|低倍|实验性|(?<![A-Za-z])free(?![A-Za-z]))',
   }
 high_filter:
   &high_filter {
@@ -535,17 +500,9 @@ proxy-groups:
     <<: [*group_common_select, *proxies_default]
     icon: 'https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Twitter.svg'
 
-  - name: 'Reddit'
-    <<: [*group_common_select, *proxies_default]
-    icon: 'https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Reddit.svg'
-
   - name: 'Meta'
     <<: [*group_common_select, *proxies_default]
     icon: 'https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Meta.svg'
-
-  - name: 'Line'
-    <<: [*group_common_select, *proxies_default]
-    icon: 'https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Line.svg'
 
   - name: 'Netflix'
     <<: [*group_common_select, *proxies_default]
@@ -555,33 +512,9 @@ proxy-groups:
     <<: [*group_common_select, *proxies_direct]
     icon: 'https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Emby.svg'
 
-  - name: 'PikPak'
-    <<: [*group_common_select, *proxies_direct]
-    icon: 'https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/PikPak.svg'
-
   - name: 'Spotify'
     <<: [*group_common_select, *proxies_direct]
     icon: 'https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Spotify.svg'
-
-  - name: 'Crypto'
-    default-selected: '日本'
-    <<: [*group_common_select, *proxies_default]
-    icon: 'https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Bitcoin.svg'
-
-  - name: 'PayPal'
-    default-selected: '美国'
-    <<: [*group_common_select, *proxies_default]
-    icon: 'https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/PayPal.svg'
-
-  - name: 'Patreon'
-    default-selected: '香港'
-    <<: [*group_common_select, *proxies_default]
-    icon: 'https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Patreon.svg'
-
-  - name: 'EHentai'
-    default-selected: '美国'
-    <<: [*group_common_select, *proxies_direct]
-    icon: 'https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/EHentai.svg'
 
   - name: 'AdBlock'
     <<: [*group_common_select, *proxies_reject]
@@ -707,17 +640,20 @@ rules:
   - RULE-SET,steam,Steam
   - RULE-SET,tiktok,TikTok
   - RULE-SET,twitter,Twitter
-  - RULE-SET,reddit,Reddit
   - RULE-SET,meta,Meta
-  - RULE-SET,line,Line
   - RULE-SET,netflix,Netflix
+  - PROCESS-NAME,com.mountains.hills,Emby
+  - PROCESS-NAME,com.hamhub.app,Emby
+  - PROCESS-NAME,com.oumi.utility.media.hub,Emby
+  - PROCESS-NAME,com.feifeiduck.capyplayer,Emby
+  - PROCESS-NAME,com.attempt.afusekt,Emby
+  - PROCESS-NAME,com.hush.yamby,Emby
+  - PROCESS-NAME,com.railux.mobile,Emby
+  - PROCESS-NAME,com.yumilo.player,Emby
+  - PROCESS-NAME,HillsLite.exe,Emby
+  - PROCESS-NAME,HillsPlayer.exe,Emby
   - RULE-SET,emby,Emby
-  - RULE-SET,pikpak,PikPak
   - RULE-SET,spotify,Spotify
-  - RULE-SET,cryptocurrency,Crypto
-  - RULE-SET,paypal,PayPal
-  - RULE-SET,patreon,Patreon
-  - RULE-SET,ehentai,EHentai
   - RULE-SET,geolocation-!cn,默认代理
 
   # IP规则（直连）
